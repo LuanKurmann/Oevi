@@ -2,12 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:oevi/app/home_shell.dart';
 import 'package:oevi/app/routes.dart';
+import 'package:oevi/features/departures/presentation/departure_board_screen.dart';
 import 'package:oevi/features/disruptions/presentation/disruptions_screen.dart';
 import 'package:oevi/features/more/presentation/about_screen.dart';
 import 'package:oevi/features/more/presentation/more_screen.dart';
 import 'package:oevi/features/more/presentation/privacy_screen.dart';
 import 'package:oevi/features/search/presentation/search_screen.dart';
 import 'package:oevi/features/settings/presentation/appearance_screen.dart';
+import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/today/presentation/today_screen.dart';
 
 /// Router mit vier Tabs; jeder Tab behält seinen eigenen Navigationsstapel.
@@ -23,6 +25,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: Routes.today,
                 builder: (_, _) => const TodayScreen(),
+                routes: [_stopRoute()],
               ),
             ],
           ),
@@ -31,6 +34,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: Routes.search,
                 builder: (_, _) => const SearchScreen(),
+                routes: [_stopRoute()],
               ),
             ],
           ),
@@ -71,3 +75,21 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// Abfahrtstafel: Die Haltestelle kommt als `extra` mit (inkl.
+/// Verkehrsmitteln), sonst aus Pfad und Query (z. B. nach Neustart).
+GoRoute _stopRoute() => GoRoute(
+  path: Routes.stopSegment,
+  builder: (_, state) {
+    final extra = state.extra;
+    final stop = extra is Stop
+        ? extra
+        : Stop(
+            id: state.pathParameters['id']!,
+            name:
+                state.uri.queryParameters['name'] ??
+                state.pathParameters['id']!,
+          );
+    return DepartureBoardScreen(stop: stop);
+  },
+);

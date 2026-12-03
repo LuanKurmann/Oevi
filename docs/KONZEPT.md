@@ -624,7 +624,7 @@ on tag:
 | Phase | Inhalt | Ergebnis |
 |---|---|---|
 | **0 – Fundament** ✅ | Repo-Setup, CI, Lints, Design-Tokens, `ojp_client`-Paket mit Fixtures, Architektur-Gerüst, l10n-Gerüst | Grüne Pipeline, leere App mit Theme |
-| **1 – Abfahrten** | Haltestellensuche, Abfahrtstafel, Favoriten, Offline-Cache | Benutzbare App ohne Widgets |
+| **1 – Abfahrten** ✅ | Haltestellensuche, Abfahrtstafel, Favoriten, Offline-Cache | Benutzbare App ohne Widgets |
 | **2 – Lebendigkeit** | Maskottchen Övi, Header-Szene (Tageszeit, Saison, Feiertage, Wetter), animierte Piktogramme, funktionsspezifische Animationen, Onboarding, Dark Mode, Haptik, Abzeichen, Golden- & Performance-Tests | Lebendige, schöne App |
 | **3 – Widgets** | Snapshot-Format, iOS WidgetKit + Android Glance (Abfahrten, Sperrbildschirm) | Widgets auf beiden Plattformen |
 | **4 – Störungen & Routinen** | SIRI-SX, Routinen, Hintergrundprüfung, lokale Notifications, Pendel- und Störungs-Widget | MVP komplett |

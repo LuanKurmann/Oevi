@@ -127,7 +127,15 @@ jobs:
           channel: stable
           cache: true
       - name: APK bauen
-        run: flutter build apk --release
+        # Mit Secret OJP_API_KEY echte Fahrplandaten, sonst Demo-Fahrplan.
+        env:
+          OJP_API_KEY: ${{ secrets.OJP_API_KEY }}
+        run: |
+          if [ -n "$OJP_API_KEY" ]; then
+            flutter build apk --release --dart-define=OJP_API_KEY="$OJP_API_KEY"
+          else
+            flutter build apk --release
+          fi
       - name: APK hochladen
         uses: actions/upload-artifact@v4
         with:

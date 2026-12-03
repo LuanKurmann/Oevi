@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:oevi/design_system/tokens/emoji.dart';
 
 /// Wird von `flutter test` automatisch vor allen Tests ausgeführt.
 ///
@@ -40,6 +41,10 @@ Future<void> _loadFonts() async {
   if (flutterRoot != null) {
     families['MaterialIcons'] = [
       '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    ];
+    // Farbige Emojis für Favoriten-Symbole (liegt dem Flutter-SDK bei).
+    families[emojiFontFamily] = [
+      '$flutterRoot/engine/src/flutter/txt/third_party/fonts/NotoColorEmoji.ttf',
     ];
   }
   for (final MapEntry(key: family, value: paths) in families.entries) {

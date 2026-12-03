@@ -1,0 +1,221 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:oevi/core/failure.dart';
+import 'package:oevi/features/departures/domain/departure.dart';
+import 'package:oevi/features/departures/domain/departure_board.dart';
+import 'package:oevi/features/departures/domain/departure_filter.dart';
+import 'package:oevi/features/departures/domain/departure_time.dart';
+import 'package:oevi/features/stops/domain/stop.dart';
+
+final _t0 = DateTime.utc(2026, 7, 14, 8);
+
+Departure dep({
+  String line = '9',
+  TransitMode mode = TransitMode.tram,
+  int inMinutes = 5,
+  int? delaySeconds,
+  String? quay,
+  String? newQuay,
+  bool cancelled = false,
+  bool disruption = false,
+}) {
+  final planned = _t0.add(Duration(minutes: inMinutes));
+  return Departure(
+    id: '$line|$inMinutes',
+    line: line,
+    mode: mode,
+    destination: 'Wabern',
+    plannedTime: planned,
+    estimatedTime: delaySeconds == null
+        ? null
+        : planned.add(Duration(seconds: delaySeconds)),
+    plannedQuay: quay,
+    estimatedQuay: newQuay,
+    cancelled: cancelled,
+    hasDisruption: disruption,
+  );
+}
+
+void main() {
+  group('Departure', () {
+    test('Verspätung in ganzen Minuten, nie negativ', () {
+      expect(dep().delayMinutes, 0);
+      expect(dep().hasRealtime, isFalse);
+      expect(dep(delaySeconds: 179).delayMinutes, 2);
+      expect(dep(delaySeconds: -60).delayMinutes, 0);
+      expect(dep(delaySeconds: 60).hasRealtime, isTrue);
+      expect(
+        dep(delaySeconds: 120).effectiveTime,
+        _t0.add(const Duration(minutes: 7)),
+      );
+    });
+
+    test('Gleisänderung', () {
+      expect(dep(quay: '7').quayChanged, isFalse);
+      expect(dep(quay: '7', newQuay: '7').quayChanged, isFalse);
+      expect(dep(quay: '7', newQuay: '8').quayChanged, isTrue);
+      expect(dep(quay: '7', newQuay: '8').quay, '8');
+      expect(dep(newQuay: '8').quayChanged, isFalse);
+    });
+
+    test('ist weg nach einer halben Minute', () {
+      final d = dep(inMinutes: 0);
+      expect(d.hasLeft(_t0.add(const Duration(seconds: 29))), isFalse);
+      expect(d.hasLeft(_t0.add(const Duration(seconds: 31))), isTrue);
+    });
+
+    test('JSON hin und zurück', () {
+      for (final d in [
+        dep(),
+        dep(
+          delaySeconds: 90,
+          quay: '7',
+          newQuay: '8',
+          cancelled: true,
+          disruption: true,
+          mode: TransitMode.train,
+        ),
+      ]) {
+        final back = Departure.fromJson(d.toJson());
+        expect(back, d);
+        expect(back.hashCode, d.hashCode);
+      }
+      expect(dep().toString(), contains('9 → Wabern'));
+    });
+
+    test('unvollständiges JSON wirft FormatException', () {
+      expect(
+        () => Departure.fromJson(const {'id': 'x'}),
+        throwsFormatException,
+      );
+      expect(
+        () => Departure.fromJson(const {
+          'id': 'x',
+          'line': '9',
+          'planned': 'kaputt',
+          'to': 'A',
+        }),
+        throwsFormatException,
+      );
+    });
+  });
+
+  group('Anzeigezeit', () {
+    test('jetzt, Countdown, Uhrzeit', () {
+      expect(departureTime(dep(inMinutes: 0), _t0), isA<DepartsNow>());
+      expect(
+        departureTime(dep(inMinutes: 0), _t0.add(const Duration(minutes: 2))),
+        isA<DepartsNow>(),
+      );
+      final soon = departureTime(
+        dep(inMinutes: 1),
+        _t0.add(const Duration(seconds: 25)),
+      );
+      expect((soon as DepartsIn).minutes, 1);
+      final mid = departureTime(dep(inMinutes: 14), _t0);
+      expect((mid as DepartsIn).minutes, 14);
+      expect((departureTime(dep(inMinutes: 59), _t0) as DepartsIn).minutes, 59);
+      final later = departureTime(dep(inMinutes: 75), _t0);
+      expect(
+        (later as DepartsAt).time,
+        _t0.add(const Duration(minutes: 75)).toLocal(),
+      );
+    });
+
+    test('Countdown zählt die Verspätung mit', () {
+      final d = dep(inMinutes: 3, delaySeconds: 240);
+      expect((departureTime(d, _t0) as DepartsIn).minutes, 7);
+    });
+
+    test('kurz vor Abfahrt mindestens 1 Minute', () {
+      final d = dep(inMinutes: 1);
+      final t = departureTime(d, _t0.add(const Duration(seconds: 29)));
+      expect((t as DepartsIn).minutes, 1);
+    });
+  });
+
+  group('DepartureBoard', () {
+    final board = DepartureBoard(
+      stopId: '1',
+      fetchedAt: _t0,
+      departures: [
+        dep(inMinutes: 0),
+        dep(inMinutes: 10, line: '7'),
+      ],
+    );
+
+    test('JSON hin und zurück', () {
+      final back = DepartureBoard.fromJson(board.toJson());
+      expect(back, board);
+      expect(back.hashCode, board.hashCode);
+      expect(
+        () => DepartureBoard.fromJson(const {'stop': '1'}),
+        throwsFormatException,
+      );
+    });
+
+    test('kommende Abfahrten und veralteter Stand', () {
+      final later = board.upcoming(_t0.add(const Duration(minutes: 2)));
+      expect(later.departures.map((d) => d.line), ['7']);
+      expect(board.isStale, isFalse);
+      final stale = board.asStale(Failure.offline);
+      expect(stale.isStale, isTrue);
+      expect(stale.staleBecause, Failure.offline);
+      expect(stale.upcoming(_t0).staleBecause, Failure.offline);
+      expect(stale, isNot(board));
+    });
+  });
+
+  group('DepartureFilter', () {
+    final list = [
+      dep(),
+      dep(line: 'S1', mode: TransitMode.sbahn),
+      dep(line: '10', mode: TransitMode.bus),
+    ];
+
+    test('ohne Filter alles', () {
+      expect(DepartureFilter.none.isActive, isFalse);
+      expect(DepartureFilter.none.apply(list), list);
+    });
+
+    test('nach Verkehrsmittel und Linie', () {
+      final tramAndBus = DepartureFilter.none
+          .toggleMode(TransitMode.tram)
+          .toggleMode(TransitMode.bus);
+      expect(tramAndBus.apply(list).map((d) => d.line), ['9', '10']);
+      expect(
+        tramAndBus.toggleMode(TransitMode.bus).apply(list).map((d) => d.line),
+        ['9'],
+      );
+      final line = DepartureFilter.none.toggleLine('S1');
+      expect(line.isActive, isTrue);
+      expect(line.apply(list).single.line, 'S1');
+      expect(line.toggleLine('S1'), DepartureFilter.none);
+    });
+
+    test('JSON hin und zurück, Gleichheit ohne Reihenfolge', () {
+      const f = DepartureFilter(
+        modes: {TransitMode.tram, TransitMode.bus},
+        lines: {'9'},
+      );
+      expect(DepartureFilter.fromJson(f.toJson()), f);
+      expect(
+        f,
+        const DepartureFilter(
+          modes: {TransitMode.bus, TransitMode.tram},
+          lines: {'9'},
+        ),
+      );
+      expect(f.hashCode, DepartureFilter.fromJson(f.toJson()).hashCode);
+      expect(DepartureFilter.fromJson(const {}), DepartureFilter.none);
+      expect(DepartureFilter.none.toJson(), isEmpty);
+    });
+
+    test('Verkehrsmittel einer Tafel in fester Reihenfolge', () {
+      expect(modesOf(list.reversed), [
+        TransitMode.sbahn,
+        TransitMode.tram,
+        TransitMode.bus,
+      ]);
+    });
+  });
+}

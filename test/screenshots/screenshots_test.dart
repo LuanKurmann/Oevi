@@ -3,6 +3,7 @@ library;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:oevi/features/favorites/domain/favorite.dart';
 
 import '../app/appearance_test.dart' show openAppearance;
 import '../helpers/pump_app.dart';
@@ -105,5 +106,49 @@ void main() {
     await settle(tester);
     await openTab(tester, 'Heute');
     await shot('10_heute_gewitter');
+  });
+
+  testWidgets('11 Heute mit Favoriten', (tester) async {
+    await pumpOeviApp(
+      tester,
+      size: size,
+      devicePixelRatio: dpr,
+      now: DateTime(2026, 12, 3, 7, 42),
+      prefs: favoritePrefs([
+        Favorite(
+          stop: demoStop('Bern, Zytglogge'),
+          label: 'Zuhause',
+          emoji: '🏠',
+        ),
+        Favorite(stop: demoStop('Zürich HB'), label: 'Büro', emoji: '💼'),
+        Favorite(stop: demoStop('Luzern, Bahnhofquai')),
+      ]),
+    );
+    await shot('11_heute_favoriten');
+  });
+
+  testWidgets('12 Suche mit Treffern', (tester) async {
+    await pumpOeviApp(tester, size: size, devicePixelRatio: dpr);
+    await openTab(tester, 'Suchen');
+    await tester.enterText(find.byType(TextField), 'zür');
+    await tester.pump(const Duration(milliseconds: 400));
+    await settle(tester);
+    await shot('12_suche');
+  });
+
+  testWidgets('13 Abfahrtstafel', (tester) async {
+    await pumpOeviApp(
+      tester,
+      size: size,
+      devicePixelRatio: dpr,
+      now: DateTime(2026, 12, 3, 7, 42),
+    );
+    await openTab(tester, 'Suchen');
+    await tester.enterText(find.byType(TextField), 'Zürich HB');
+    await tester.pump(const Duration(milliseconds: 400));
+    await settle(tester);
+    await tester.tap(find.widgetWithText(ListTile, 'Zürich HB'));
+    await settle(tester);
+    await shot('13_abfahrtstafel');
   });
 }

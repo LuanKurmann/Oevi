@@ -180,18 +180,6 @@ abstract class AppLocalizations {
   /// **'Haltestelle suchen'**
   String get emptyFavoritesAction;
 
-  /// Platzhalter Suche (Titel)
-  ///
-  /// In de, this message translates to:
-  /// **'Die Suche ist bald da'**
-  String get searchComingTitle;
-
-  /// Platzhalter Suche (Text)
-  ///
-  /// In de, this message translates to:
-  /// **'Övi lernt gerade alle Haltestellen der Schweiz kennen.'**
-  String get searchComingMessage;
-
   /// Leerzustand: keine Störungen (Titel)
   ///
   /// In de, this message translates to:
@@ -303,7 +291,7 @@ abstract class AppLocalizations {
   /// Kurzfassung Datenschutz
   ///
   /// In de, this message translates to:
-  /// **'Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten und Einstellungen werden nur auf diesem Gerät gespeichert. Für Fahrplanabfragen werden Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar.'**
+  /// **'Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar.'**
   String get privacyBody;
 
   /// Hinweis auf die Datenquelle
@@ -383,6 +371,438 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Schnee'**
   String get weatherSnow;
+
+  /// Platzhalter im Suchfeld
+  ///
+  /// In de, this message translates to:
+  /// **'Haltestelle suchen'**
+  String get searchHint;
+
+  /// Button: Suchfeld leeren
+  ///
+  /// In de, this message translates to:
+  /// **'Eingabe löschen'**
+  String get searchClear;
+
+  /// Überschrift Suchverlauf
+  ///
+  /// In de, this message translates to:
+  /// **'Zuletzt gesucht'**
+  String get searchRecentTitle;
+
+  /// Button: Suchverlauf löschen
+  ///
+  /// In de, this message translates to:
+  /// **'Verlauf löschen'**
+  String get searchRecentClear;
+
+  /// Titel der leeren Suche
+  ///
+  /// In de, this message translates to:
+  /// **'Wohin geht’s?'**
+  String get searchIdleTitle;
+
+  /// Text der leeren Suche
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe den Namen einer Haltestelle ein – Övi hält Ausschau.'**
+  String get searchIdleMessage;
+
+  /// Suche läuft
+  ///
+  /// In de, this message translates to:
+  /// **'Övi hält Ausschau …'**
+  String get searchLoading;
+
+  /// Titel: keine Treffer
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts gefunden'**
+  String get searchNoResultsTitle;
+
+  /// Text: keine Treffer
+  ///
+  /// In de, this message translates to:
+  /// **'Zu «{query}» kennt Övi keine Haltestelle. Vielleicht ein Tippfehler?'**
+  String searchNoResultsMessage(String query);
+
+  /// Button: Favorit hinzufügen
+  ///
+  /// In de, this message translates to:
+  /// **'Als Favorit speichern'**
+  String get favoriteAdd;
+
+  /// Button: Favorit entfernen
+  ///
+  /// In de, this message translates to:
+  /// **'Favorit entfernen'**
+  String get favoriteRemove;
+
+  /// Meldung: Favorit hinzugefügt
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist jetzt ein Favorit'**
+  String favoriteAdded(String name);
+
+  /// Meldung: Favorit entfernt
+  ///
+  /// In de, this message translates to:
+  /// **'{name} entfernt'**
+  String favoriteRemoved(String name);
+
+  /// Button: rückgängig machen
+  ///
+  /// In de, this message translates to:
+  /// **'Rückgängig'**
+  String get undo;
+
+  /// Überschrift Favoriten auf der Startseite
+  ///
+  /// In de, this message translates to:
+  /// **'Meine Haltestellen'**
+  String get favoritesTitle;
+
+  /// Menü: Favorit bearbeiten
+  ///
+  /// In de, this message translates to:
+  /// **'Bearbeiten'**
+  String get favoriteEdit;
+
+  /// Titel Dialog Favorit bearbeiten
+  ///
+  /// In de, this message translates to:
+  /// **'Favorit bearbeiten'**
+  String get favoriteEditTitle;
+
+  /// Feld: eigener Name
+  ///
+  /// In de, this message translates to:
+  /// **'Eigener Name'**
+  String get favoriteNameLabel;
+
+  /// Überschrift Symbolwahl
+  ///
+  /// In de, this message translates to:
+  /// **'Symbol'**
+  String get favoriteIconLabel;
+
+  /// Symbolwahl: kein Symbol
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne'**
+  String get favoriteNoIcon;
+
+  /// Semantik: Menü eines Favoriten
+  ///
+  /// In de, this message translates to:
+  /// **'Optionen für {name}'**
+  String favoriteOptions(String name);
+
+  /// Aktion: Favorit nach oben
+  ///
+  /// In de, this message translates to:
+  /// **'Nach oben'**
+  String get favoriteMoveUp;
+
+  /// Aktion: Favorit nach unten
+  ///
+  /// In de, this message translates to:
+  /// **'Nach unten'**
+  String get favoriteMoveDown;
+
+  /// Link zur Tafel
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Abfahrten'**
+  String get favoriteAllDepartures;
+
+  /// Button: speichern
+  ///
+  /// In de, this message translates to:
+  /// **'Speichern'**
+  String get save;
+
+  /// Button: abbrechen
+  ///
+  /// In de, this message translates to:
+  /// **'Abbrechen'**
+  String get cancel;
+
+  /// Button: erneut versuchen
+  ///
+  /// In de, this message translates to:
+  /// **'Nochmals versuchen'**
+  String get retry;
+
+  /// Button/Semantik: aktualisieren
+  ///
+  /// In de, this message translates to:
+  /// **'Aktualisieren'**
+  String get refresh;
+
+  /// Tafel lädt
+  ///
+  /// In de, this message translates to:
+  /// **'Övi holt die Abfahrten …'**
+  String get boardLoading;
+
+  /// Zeitstempel der Tafel
+  ///
+  /// In de, this message translates to:
+  /// **'Stand {time}'**
+  String boardUpdatedAt(String time);
+
+  /// Hinweis: veralteter Stand
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Verbindung – das ist der Stand von {time}.'**
+  String boardOfflineBanner(String time);
+
+  /// Titel: leere Tafel
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade fährt hier nichts'**
+  String get boardEmptyTitle;
+
+  /// Text: leere Tafel
+  ///
+  /// In de, this message translates to:
+  /// **'Övi macht ein Nickerchen. Schau später nochmals vorbei.'**
+  String get boardEmptyMessage;
+
+  /// Text: Filter ohne Treffer
+  ///
+  /// In de, this message translates to:
+  /// **'Mit diesem Filter fährt gerade nichts.'**
+  String get boardFilteredEmpty;
+
+  /// Filter: alle Verkehrsmittel
+  ///
+  /// In de, this message translates to:
+  /// **'Alle'**
+  String get filterAll;
+
+  /// Button: Filter zurücksetzen
+  ///
+  /// In de, this message translates to:
+  /// **'Filter zurücksetzen'**
+  String get filterReset;
+
+  /// Fehler: offline
+  ///
+  /// In de, this message translates to:
+  /// **'Funkloch'**
+  String get failureOfflineTitle;
+
+  /// Fehlertext offline
+  ///
+  /// In de, this message translates to:
+  /// **'Övi steckt im Funkloch. Prüfe deine Verbindung.'**
+  String get failureOfflineMessage;
+
+  /// Fehler: Kontingent
+  ///
+  /// In de, this message translates to:
+  /// **'Kurz verschnaufen'**
+  String get failureRateLimitedTitle;
+
+  /// Fehlertext Kontingent
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade fragen sehr viele nach. Versuch es in einer Minute nochmals.'**
+  String get failureRateLimitedMessage;
+
+  /// Fehler: Zugang
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Zugang'**
+  String get failureUnauthorizedTitle;
+
+  /// Fehlertext Zugang
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zugang zum Fahrplan klemmt. Ein App-Update behebt das.'**
+  String get failureUnauthorizedMessage;
+
+  /// Fehler: Dienst
+  ///
+  /// In de, this message translates to:
+  /// **'Fahrplan gestört'**
+  String get failureServiceTitle;
+
+  /// Fehlertext Dienst
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fahrplandienst hat gerade Mühe. Versuch es gleich nochmals.'**
+  String get failureServiceMessage;
+
+  /// Fehler: Daten
+  ///
+  /// In de, this message translates to:
+  /// **'Unerwartete Antwort'**
+  String get failureInvalidTitle;
+
+  /// Fehlertext Daten
+  ///
+  /// In de, this message translates to:
+  /// **'Övi versteht die Antwort des Fahrplans nicht.'**
+  String get failureInvalidMessage;
+
+  /// Fehler: unbekannt
+  ///
+  /// In de, this message translates to:
+  /// **'Övi hat sich verfahren'**
+  String get failureUnknownTitle;
+
+  /// Fehlertext unbekannt
+  ///
+  /// In de, this message translates to:
+  /// **'Da lief etwas schief. Versuch es nochmals.'**
+  String get failureUnknownMessage;
+
+  /// Abfahrt jetzt (kurz)
+  ///
+  /// In de, this message translates to:
+  /// **'jetzt'**
+  String get departureNow;
+
+  /// Countdown kurz
+  ///
+  /// In de, this message translates to:
+  /// **'in {minutes}′'**
+  String departureInMinutes(int minutes);
+
+  /// Abfahrt fällt aus
+  ///
+  /// In de, this message translates to:
+  /// **'Fällt aus'**
+  String get departureCancelled;
+
+  /// Verspätung kurz
+  ///
+  /// In de, this message translates to:
+  /// **'+{minutes}′'**
+  String departureDelay(int minutes);
+
+  /// Gleis (Bahn)
+  ///
+  /// In de, this message translates to:
+  /// **'Gl. {quay}'**
+  String departureQuay(String quay);
+
+  /// Kante (Bus/Tram)
+  ///
+  /// In de, this message translates to:
+  /// **'Kante {quay}'**
+  String departureEdge(String quay);
+
+  /// Hinweis Gleisänderung
+  ///
+  /// In de, this message translates to:
+  /// **'Gleisänderung'**
+  String get departureQuayChanged;
+
+  /// Hinweis Störung
+  ///
+  /// In de, this message translates to:
+  /// **'Störung'**
+  String get departureDisruption;
+
+  /// Screenreader: Linie und Ziel
+  ///
+  /// In de, this message translates to:
+  /// **'{mode} {line} nach {destination}'**
+  String departureSemantics(String mode, String line, String destination);
+
+  /// Screenreader: Countdown
+  ///
+  /// In de, this message translates to:
+  /// **'{minutes, plural, =1{in 1 Minute} other{in {minutes} Minuten}}'**
+  String departureInMinutesLong(int minutes);
+
+  /// Screenreader: Uhrzeit
+  ///
+  /// In de, this message translates to:
+  /// **'um {time}'**
+  String departureAtLong(String time);
+
+  /// Screenreader: Verspätung
+  ///
+  /// In de, this message translates to:
+  /// **'{minutes, plural, =1{1 Minute später} other{{minutes} Minuten später}}'**
+  String departureDelayLong(int minutes);
+
+  /// Screenreader: Gleisänderung
+  ///
+  /// In de, this message translates to:
+  /// **'Gleisänderung, neu {quay}'**
+  String departureQuayChangedLong(String quay);
+
+  /// Verkehrsmittel
+  ///
+  /// In de, this message translates to:
+  /// **'Zug'**
+  String get modeTrain;
+
+  /// Verkehrsmittel
+  ///
+  /// In de, this message translates to:
+  /// **'S-Bahn'**
+  String get modeSbahn;
+
+  /// Verkehrsmittel
+  ///
+  /// In de, this message translates to:
+  /// **'Tram'**
+  String get modeTram;
+
+  /// Verkehrsmittel
+  ///
+  /// In de, this message translates to:
+  /// **'Bus'**
+  String get modeBus;
+
+  /// Verkehrsmittel
+  ///
+  /// In de, this message translates to:
+  /// **'Schiff'**
+  String get modeShip;
+
+  /// Verkehrsmittel
+  ///
+  /// In de, this message translates to:
+  /// **'Luftseilbahn'**
+  String get modeCablecar;
+
+  /// Verkehrsmittel
+  ///
+  /// In de, this message translates to:
+  /// **'Standseilbahn'**
+  String get modeFunicular;
+
+  /// Verkehrsmittel
+  ///
+  /// In de, this message translates to:
+  /// **'Zahnradbahn'**
+  String get modeCogwheel;
+
+  /// Verkehrsmittel
+  ///
+  /// In de, this message translates to:
+  /// **'Metro'**
+  String get modeMetro;
+
+  /// Verkehrsmittel
+  ///
+  /// In de, this message translates to:
+  /// **'Anderes'**
+  String get modeOther;
+
+  /// Hinweis Demo-Modus
+  ///
+  /// In de, this message translates to:
+  /// **'Demo-Fahrplan: Övi zeigt erfundene Abfahrten, weil dieser Version der Zugang zur Fahrplan-API fehlt.'**
+  String get demoBanner;
 }
 
 class _AppLocalizationsDelegate

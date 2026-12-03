@@ -15,7 +15,12 @@ flutter run --dart-define-from-file=config/dev.local.json
 ```
 
 Den API-Key gibt es kostenlos bei [opentransportdata.swiss](https://api-manager.opentransportdata.swiss).
-Ohne Key startet die App trotzdem, sie kann dann aber keine Fahrplandaten laden.
+Ohne Key läuft die App mit einem **Demo-Fahrplan**: erfundene, aber
+plausible Haltestellen und Abfahrten (mit Verspätungen, Ausfällen,
+Gleisänderungen; nachts fährt nichts). Ein Hinweis in Suche und Tafel macht
+das sichtbar. In GitHub Actions wird das APK mit dem Repository-Secret
+`OJP_API_KEY` gebaut, falls es gesetzt ist. Achtung: Wer das APK-Artefakt
+herunterladen kann, kann den Key daraus auslesen.
 
 ## Projektaufbau
 

@@ -52,14 +52,6 @@
   "@emptyFavoritesAction": {
     "description": "Button: zur Suche"
   },
-  "searchComingTitle": "Die Suche ist bald da",
-  "@searchComingTitle": {
-    "description": "Platzhalter Suche (Titel)"
-  },
-  "searchComingMessage": "Övi lernt gerade alle Haltestellen der Schweiz kennen.",
-  "@searchComingMessage": {
-    "description": "Platzhalter Suche (Text)"
-  },
   "noDisruptionsTitle": "Alles im Lot",
   "@noDisruptionsTitle": {
     "description": "Leerzustand: keine Störungen (Titel)"
@@ -142,7 +134,7 @@
   "@privacyTitle": {
     "description": "Titel Datenschutz-Seite"
   },
-  "privacyBody": "Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten und Einstellungen werden nur auf diesem Gerät gespeichert. Für Fahrplanabfragen werden Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar.",
+  "privacyBody": "Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar.",
   "@privacyBody": {
     "description": "Kurzfassung Datenschutz"
   },
@@ -202,5 +194,374 @@
   "weatherSnow": "Schnee",
   "@weatherSnow": {
     "description": "Wetter: Schnee"
+  },
+  "searchHint": "Haltestelle suchen",
+  "@searchHint": {
+    "description": "Platzhalter im Suchfeld"
+  },
+  "searchClear": "Eingabe löschen",
+  "@searchClear": {
+    "description": "Button: Suchfeld leeren"
+  },
+  "searchRecentTitle": "Zuletzt gesucht",
+  "@searchRecentTitle": {
+    "description": "Überschrift Suchverlauf"
+  },
+  "searchRecentClear": "Verlauf löschen",
+  "@searchRecentClear": {
+    "description": "Button: Suchverlauf löschen"
+  },
+  "searchIdleTitle": "Wohin geht’s?",
+  "@searchIdleTitle": {
+    "description": "Titel der leeren Suche"
+  },
+  "searchIdleMessage": "Tippe den Namen einer Haltestelle ein – Övi hält Ausschau.",
+  "@searchIdleMessage": {
+    "description": "Text der leeren Suche"
+  },
+  "searchLoading": "Övi hält Ausschau …",
+  "@searchLoading": {
+    "description": "Suche läuft"
+  },
+  "searchNoResultsTitle": "Nichts gefunden",
+  "@searchNoResultsTitle": {
+    "description": "Titel: keine Treffer"
+  },
+  "searchNoResultsMessage": "Zu «{query}» kennt Övi keine Haltestelle. Vielleicht ein Tippfehler?",
+  "@searchNoResultsMessage": {
+    "description": "Text: keine Treffer",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "favoriteAdd": "Als Favorit speichern",
+  "@favoriteAdd": {
+    "description": "Button: Favorit hinzufügen"
+  },
+  "favoriteRemove": "Favorit entfernen",
+  "@favoriteRemove": {
+    "description": "Button: Favorit entfernen"
+  },
+  "favoriteAdded": "{name} ist jetzt ein Favorit",
+  "@favoriteAdded": {
+    "description": "Meldung: Favorit hinzugefügt",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "favoriteRemoved": "{name} entfernt",
+  "@favoriteRemoved": {
+    "description": "Meldung: Favorit entfernt",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Rückgängig",
+  "@undo": {
+    "description": "Button: rückgängig machen"
+  },
+  "favoritesTitle": "Meine Haltestellen",
+  "@favoritesTitle": {
+    "description": "Überschrift Favoriten auf der Startseite"
+  },
+  "favoriteEdit": "Bearbeiten",
+  "@favoriteEdit": {
+    "description": "Menü: Favorit bearbeiten"
+  },
+  "favoriteEditTitle": "Favorit bearbeiten",
+  "@favoriteEditTitle": {
+    "description": "Titel Dialog Favorit bearbeiten"
+  },
+  "favoriteNameLabel": "Eigener Name",
+  "@favoriteNameLabel": {
+    "description": "Feld: eigener Name"
+  },
+  "favoriteIconLabel": "Symbol",
+  "@favoriteIconLabel": {
+    "description": "Überschrift Symbolwahl"
+  },
+  "favoriteNoIcon": "Ohne",
+  "@favoriteNoIcon": {
+    "description": "Symbolwahl: kein Symbol"
+  },
+  "favoriteOptions": "Optionen für {name}",
+  "@favoriteOptions": {
+    "description": "Semantik: Menü eines Favoriten",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "favoriteMoveUp": "Nach oben",
+  "@favoriteMoveUp": {
+    "description": "Aktion: Favorit nach oben"
+  },
+  "favoriteMoveDown": "Nach unten",
+  "@favoriteMoveDown": {
+    "description": "Aktion: Favorit nach unten"
+  },
+  "favoriteAllDepartures": "Alle Abfahrten",
+  "@favoriteAllDepartures": {
+    "description": "Link zur Tafel"
+  },
+  "save": "Speichern",
+  "@save": {
+    "description": "Button: speichern"
+  },
+  "cancel": "Abbrechen",
+  "@cancel": {
+    "description": "Button: abbrechen"
+  },
+  "retry": "Nochmals versuchen",
+  "@retry": {
+    "description": "Button: erneut versuchen"
+  },
+  "refresh": "Aktualisieren",
+  "@refresh": {
+    "description": "Button/Semantik: aktualisieren"
+  },
+  "boardLoading": "Övi holt die Abfahrten …",
+  "@boardLoading": {
+    "description": "Tafel lädt"
+  },
+  "boardUpdatedAt": "Stand {time}",
+  "@boardUpdatedAt": {
+    "description": "Zeitstempel der Tafel",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "boardOfflineBanner": "Keine Verbindung – das ist der Stand von {time}.",
+  "@boardOfflineBanner": {
+    "description": "Hinweis: veralteter Stand",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "boardEmptyTitle": "Gerade fährt hier nichts",
+  "@boardEmptyTitle": {
+    "description": "Titel: leere Tafel"
+  },
+  "boardEmptyMessage": "Övi macht ein Nickerchen. Schau später nochmals vorbei.",
+  "@boardEmptyMessage": {
+    "description": "Text: leere Tafel"
+  },
+  "boardFilteredEmpty": "Mit diesem Filter fährt gerade nichts.",
+  "@boardFilteredEmpty": {
+    "description": "Text: Filter ohne Treffer"
+  },
+  "filterAll": "Alle",
+  "@filterAll": {
+    "description": "Filter: alle Verkehrsmittel"
+  },
+  "filterReset": "Filter zurücksetzen",
+  "@filterReset": {
+    "description": "Button: Filter zurücksetzen"
+  },
+  "failureOfflineTitle": "Funkloch",
+  "@failureOfflineTitle": {
+    "description": "Fehler: offline"
+  },
+  "failureOfflineMessage": "Övi steckt im Funkloch. Prüfe deine Verbindung.",
+  "@failureOfflineMessage": {
+    "description": "Fehlertext offline"
+  },
+  "failureRateLimitedTitle": "Kurz verschnaufen",
+  "@failureRateLimitedTitle": {
+    "description": "Fehler: Kontingent"
+  },
+  "failureRateLimitedMessage": "Gerade fragen sehr viele nach. Versuch es in einer Minute nochmals.",
+  "@failureRateLimitedMessage": {
+    "description": "Fehlertext Kontingent"
+  },
+  "failureUnauthorizedTitle": "Kein Zugang",
+  "@failureUnauthorizedTitle": {
+    "description": "Fehler: Zugang"
+  },
+  "failureUnauthorizedMessage": "Der Zugang zum Fahrplan klemmt. Ein App-Update behebt das.",
+  "@failureUnauthorizedMessage": {
+    "description": "Fehlertext Zugang"
+  },
+  "failureServiceTitle": "Fahrplan gestört",
+  "@failureServiceTitle": {
+    "description": "Fehler: Dienst"
+  },
+  "failureServiceMessage": "Der Fahrplandienst hat gerade Mühe. Versuch es gleich nochmals.",
+  "@failureServiceMessage": {
+    "description": "Fehlertext Dienst"
+  },
+  "failureInvalidTitle": "Unerwartete Antwort",
+  "@failureInvalidTitle": {
+    "description": "Fehler: Daten"
+  },
+  "failureInvalidMessage": "Övi versteht die Antwort des Fahrplans nicht.",
+  "@failureInvalidMessage": {
+    "description": "Fehlertext Daten"
+  },
+  "failureUnknownTitle": "Övi hat sich verfahren",
+  "@failureUnknownTitle": {
+    "description": "Fehler: unbekannt"
+  },
+  "failureUnknownMessage": "Da lief etwas schief. Versuch es nochmals.",
+  "@failureUnknownMessage": {
+    "description": "Fehlertext unbekannt"
+  },
+  "departureNow": "jetzt",
+  "@departureNow": {
+    "description": "Abfahrt jetzt (kurz)"
+  },
+  "departureInMinutes": "in {minutes}′",
+  "@departureInMinutes": {
+    "description": "Countdown kurz",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "departureCancelled": "Fällt aus",
+  "@departureCancelled": {
+    "description": "Abfahrt fällt aus"
+  },
+  "departureDelay": "+{minutes}′",
+  "@departureDelay": {
+    "description": "Verspätung kurz",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "departureQuay": "Gl. {quay}",
+  "@departureQuay": {
+    "description": "Gleis (Bahn)",
+    "placeholders": {
+      "quay": {
+        "type": "String"
+      }
+    }
+  },
+  "departureEdge": "Kante {quay}",
+  "@departureEdge": {
+    "description": "Kante (Bus/Tram)",
+    "placeholders": {
+      "quay": {
+        "type": "String"
+      }
+    }
+  },
+  "departureQuayChanged": "Gleisänderung",
+  "@departureQuayChanged": {
+    "description": "Hinweis Gleisänderung"
+  },
+  "departureDisruption": "Störung",
+  "@departureDisruption": {
+    "description": "Hinweis Störung"
+  },
+  "departureSemantics": "{mode} {line} nach {destination}",
+  "@departureSemantics": {
+    "description": "Screenreader: Linie und Ziel",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      },
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "departureInMinutesLong": "{minutes, plural, =1{in 1 Minute} other{in {minutes} Minuten}}",
+  "@departureInMinutesLong": {
+    "description": "Screenreader: Countdown",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "departureAtLong": "um {time}",
+  "@departureAtLong": {
+    "description": "Screenreader: Uhrzeit",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "departureDelayLong": "{minutes, plural, =1{1 Minute später} other{{minutes} Minuten später}}",
+  "@departureDelayLong": {
+    "description": "Screenreader: Verspätung",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "departureQuayChangedLong": "Gleisänderung, neu {quay}",
+  "@departureQuayChangedLong": {
+    "description": "Screenreader: Gleisänderung",
+    "placeholders": {
+      "quay": {
+        "type": "String"
+      }
+    }
+  },
+  "modeTrain": "Zug",
+  "@modeTrain": {
+    "description": "Verkehrsmittel"
+  },
+  "modeSbahn": "S-Bahn",
+  "@modeSbahn": {
+    "description": "Verkehrsmittel"
+  },
+  "modeTram": "Tram",
+  "@modeTram": {
+    "description": "Verkehrsmittel"
+  },
+  "modeBus": "Bus",
+  "@modeBus": {
+    "description": "Verkehrsmittel"
+  },
+  "modeShip": "Schiff",
+  "@modeShip": {
+    "description": "Verkehrsmittel"
+  },
+  "modeCablecar": "Luftseilbahn",
+  "@modeCablecar": {
+    "description": "Verkehrsmittel"
+  },
+  "modeFunicular": "Standseilbahn",
+  "@modeFunicular": {
+    "description": "Verkehrsmittel"
+  },
+  "modeCogwheel": "Zahnradbahn",
+  "@modeCogwheel": {
+    "description": "Verkehrsmittel"
+  },
+  "modeMetro": "Metro",
+  "@modeMetro": {
+    "description": "Verkehrsmittel"
+  },
+  "modeOther": "Anderes",
+  "@modeOther": {
+    "description": "Verkehrsmittel"
+  },
+  "demoBanner": "Demo-Fahrplan: Övi zeigt erfundene Abfahrten, weil dieser Version der Zugang zur Fahrplan-API fehlt.",
+  "@demoBanner": {
+    "description": "Hinweis Demo-Modus"
   }
 }

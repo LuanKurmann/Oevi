@@ -25,10 +25,11 @@ Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss).
 </p>
 
 <p>
-  <img src="docs/screenshots/01_heute.png" width="200" alt="Heute">
+  <img src="docs/screenshots/11_heute_favoriten.png" width="200" alt="Heute mit Favoriten">
+  <img src="docs/screenshots/12_suche.png" width="200" alt="Haltestellensuche">
+  <img src="docs/screenshots/13_abfahrtstafel.png" width="200" alt="Abfahrtstafel">
   <img src="docs/screenshots/02_heute_nacht_dunkel.png" width="200" alt="Heute, Nacht, dunkel">
   <img src="docs/screenshots/07_darstellung.png" width="200" alt="Darstellung">
-  <img src="docs/screenshots/05_stoerungen.png" width="200" alt="Störungen">
 </p>
 
 ## Entwicklung

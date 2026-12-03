@@ -51,13 +51,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyFavoritesAction => 'Find a stop';
 
   @override
-  String get searchComingTitle => 'Search is coming soon';
-
-  @override
-  String get searchComingMessage =>
-      'Övi is learning every stop in Switzerland.';
-
-  @override
   String get noDisruptionsTitle => 'All good';
 
   @override
@@ -117,7 +110,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Övi needs no account and collects no usage data. Favourites and settings are stored only on this device. For timetable queries, stop identifiers are sent to opentransportdata.swiss; your IP address is technically visible to it.';
+      'Övi needs no account and collects no usage data. Favourites, search history, settings and cached departures stay on this device only. For timetable requests, search terms and stop identifiers are sent to opentransportdata.swiss; your IP address is technically visible in the process.';
 
   @override
   String get aboutDataSource => 'Timetable data: opentransportdata.swiss';
@@ -161,4 +154,269 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weatherSnow => 'Snow';
+
+  @override
+  String get searchHint => 'Search for a stop';
+
+  @override
+  String get searchClear => 'Clear';
+
+  @override
+  String get searchRecentTitle => 'Recently searched';
+
+  @override
+  String get searchRecentClear => 'Clear history';
+
+  @override
+  String get searchIdleTitle => 'Where to?';
+
+  @override
+  String get searchIdleMessage =>
+      'Type the name of a stop – Övi keeps a lookout.';
+
+  @override
+  String get searchLoading => 'Övi is looking …';
+
+  @override
+  String get searchNoResultsTitle => 'Nothing found';
+
+  @override
+  String searchNoResultsMessage(String query) {
+    return 'Övi doesn’t know a stop called “$query”. Maybe a typo?';
+  }
+
+  @override
+  String get favoriteAdd => 'Save as favourite';
+
+  @override
+  String get favoriteRemove => 'Remove favourite';
+
+  @override
+  String favoriteAdded(String name) {
+    return '$name is now a favourite';
+  }
+
+  @override
+  String favoriteRemoved(String name) {
+    return '$name removed';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get favoritesTitle => 'My stops';
+
+  @override
+  String get favoriteEdit => 'Edit';
+
+  @override
+  String get favoriteEditTitle => 'Edit favourite';
+
+  @override
+  String get favoriteNameLabel => 'Custom name';
+
+  @override
+  String get favoriteIconLabel => 'Icon';
+
+  @override
+  String get favoriteNoIcon => 'None';
+
+  @override
+  String favoriteOptions(String name) {
+    return 'Options for $name';
+  }
+
+  @override
+  String get favoriteMoveUp => 'Move up';
+
+  @override
+  String get favoriteMoveDown => 'Move down';
+
+  @override
+  String get favoriteAllDepartures => 'All departures';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get boardLoading => 'Övi is fetching departures …';
+
+  @override
+  String boardUpdatedAt(String time) {
+    return 'As of $time';
+  }
+
+  @override
+  String boardOfflineBanner(String time) {
+    return 'No connection – this is the state as of $time.';
+  }
+
+  @override
+  String get boardEmptyTitle => 'Nothing leaving right now';
+
+  @override
+  String get boardEmptyMessage => 'Övi is taking a nap. Check back later.';
+
+  @override
+  String get boardFilteredEmpty => 'Nothing leaves with this filter.';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterReset => 'Reset filter';
+
+  @override
+  String get failureOfflineTitle => 'No signal';
+
+  @override
+  String get failureOfflineMessage =>
+      'Övi is stuck in a dead zone. Check your connection.';
+
+  @override
+  String get failureRateLimitedTitle => 'Catching breath';
+
+  @override
+  String get failureRateLimitedMessage =>
+      'Lots of requests right now. Try again in a minute.';
+
+  @override
+  String get failureUnauthorizedTitle => 'No access';
+
+  @override
+  String get failureUnauthorizedMessage =>
+      'Access to the timetable is stuck. An app update will fix it.';
+
+  @override
+  String get failureServiceTitle => 'Timetable unavailable';
+
+  @override
+  String get failureServiceMessage =>
+      'The timetable service is struggling. Try again shortly.';
+
+  @override
+  String get failureInvalidTitle => 'Unexpected answer';
+
+  @override
+  String get failureInvalidMessage =>
+      'Övi doesn’t understand the timetable’s answer.';
+
+  @override
+  String get failureUnknownTitle => 'Övi took a wrong turn';
+
+  @override
+  String get failureUnknownMessage => 'Something went wrong. Please try again.';
+
+  @override
+  String get departureNow => 'now';
+
+  @override
+  String departureInMinutes(int minutes) {
+    return 'in $minutes′';
+  }
+
+  @override
+  String get departureCancelled => 'Cancelled';
+
+  @override
+  String departureDelay(int minutes) {
+    return '+$minutes′';
+  }
+
+  @override
+  String departureQuay(String quay) {
+    return 'Pl. $quay';
+  }
+
+  @override
+  String departureEdge(String quay) {
+    return 'Stand $quay';
+  }
+
+  @override
+  String get departureQuayChanged => 'Platform change';
+
+  @override
+  String get departureDisruption => 'Disruption';
+
+  @override
+  String departureSemantics(String mode, String line, String destination) {
+    return '$mode $line to $destination';
+  }
+
+  @override
+  String departureInMinutesLong(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'in $minutes minutes',
+      one: 'in 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String departureAtLong(String time) {
+    return 'at $time';
+  }
+
+  @override
+  String departureDelayLong(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes late',
+      one: '1 minute late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String departureQuayChangedLong(String quay) {
+    return 'Platform change, now $quay';
+  }
+
+  @override
+  String get modeTrain => 'Train';
+
+  @override
+  String get modeSbahn => 'S-Bahn';
+
+  @override
+  String get modeTram => 'Tram';
+
+  @override
+  String get modeBus => 'Bus';
+
+  @override
+  String get modeShip => 'Boat';
+
+  @override
+  String get modeCablecar => 'Cable car';
+
+  @override
+  String get modeFunicular => 'Funicular';
+
+  @override
+  String get modeCogwheel => 'Cog railway';
+
+  @override
+  String get modeMetro => 'Metro';
+
+  @override
+  String get modeOther => 'Other';
+
+  @override
+  String get demoBanner =>
+      'Demo timetable: Övi shows made-up departures because this build has no access to the timetable API.';
 }

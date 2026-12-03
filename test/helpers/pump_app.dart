@@ -1,8 +1,16 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oevi/app/app.dart';
 import 'package:oevi/core/providers.dart';
+import 'package:oevi/features/favorites/domain/favorite.dart';
+import 'package:oevi/features/stops/domain/stop.dart';
+import 'package:oevi/features/transit/application/transit_providers.dart';
+import 'package:oevi/features/transit/data/demo_transit_gateway.dart';
+import 'package:oevi/features/transit/data/shared_prefs_stores.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Fester Zeitpunkt für Tests: Sommer, mitten am Tag.
@@ -25,6 +33,7 @@ Future<ProviderContainer> pumpOeviApp(
   Size size = const Size(390, 844),
   double textScale = 1,
   double? devicePixelRatio,
+  List<Override> overrides = const [],
 }) async {
   disableAnimations(tester);
   if (devicePixelRatio != null) tester.view.devicePixelRatio = devicePixelRatio;
@@ -42,6 +51,16 @@ Future<ProviderContainer> pumpOeviApp(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(sharedPrefs),
       clockProvider.overrideWithValue(() => now ?? fixedNow),
+      // Demo-Fahrplan ohne künstliche Wartezeit (ausser der Test setzt
+      // einen eigenen Fahrplan).
+      if (overrides.isEmpty)
+        transitGatewayProvider.overrideWithValue(
+          DemoTransitGateway(
+            clock: () => now ?? fixedNow,
+            latency: Duration.zero,
+          ),
+        ),
+      ...overrides,
     ],
   );
   addTearDown(container.dispose);
@@ -58,3 +77,14 @@ Future<void> settle(WidgetTester tester) async {
   await tester.runAsync(() => Future<void>.delayed(Duration.zero));
   await tester.pumpAndSettle();
 }
+
+/// Gespeicherte Favoriten für [pumpOeviApp] (`prefs`).
+Map<String, Object> favoritePrefs(List<Favorite> favorites) => {
+  SharedPrefsFavoritesRepository.key: jsonEncode([
+    for (final f in favorites) f.toJson(),
+  ]),
+};
+
+/// Demo-Haltestelle nach Name.
+Stop demoStop(String name) =>
+    DemoTransitGateway.stops.firstWhere((s) => s.name == name);
