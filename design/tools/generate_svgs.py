@@ -515,6 +515,114 @@ def empty_offline() -> str:
 
 
 # --------------------------------------------------------------------------
+# Störungsursachen (viewBox 0 0 280 220): Övi wartet geduldig links,
+# rechts das Motiv. Bewusst freundlich, beim Unfall ohne Drastik.
+# --------------------------------------------------------------------------
+
+def _disruption_frame(backdrop: str, prop: str, title: str, mood: str = "worried") -> str:
+    acc = TOKENS["accents"]["options"]["petrol"]
+    rail = P["rail"]
+    sleepers = "".join(f'<rect x="{x}" y="186" width="12" height="5" rx="1.5" fill="{P["sleeper"]}"/>' for x in range(8, 280, 22))
+    body = f'''<defs><clipPath id="c"><rect width="280" height="220" rx="28"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="280" height="220" fill="{backdrop}"/>
+<path d="M0 168 L46 128 L84 152 L132 112 L186 158 L240 126 L280 146 V220 H0Z" fill="{P["mountain"]}" opacity=".45"/>
+<rect y="178" width="280" height="42" fill="{P["meadow"]}" opacity=".55"/>
+<g id="track">{sleepers}<path d="M0 184 H280" stroke="{rail}" stroke-width="4"/></g>
+<g id="oevi"><g transform="translate(14 {184 - 110 * 0.5:.1f}) scale(0.5)">{mascot_side(mood, acc, "dz" + title[:3])}</g></g>
+<g id="prop">{prop}</g>
+</g>'''
+    return svg(280, 220, body, title)
+
+
+def _barrier(x: float, y: float) -> str:
+    stripes = "".join(f'<path d="M{x + 6 + i * 14} {y} l8 0 l-6 14 l-8 0Z" fill="#fff"/>' for i in range(5))
+    return f'''<g id="barrier"><rect x="{x}" y="{y}" width="76" height="14" rx="3" fill="{TOKENS["status"]["light"]["cancelled"]}"/>{stripes}
+<path d="M{x + 10} {y + 14} V{y + 50} M{x + 66} {y + 14} V{y + 50}" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>
+<circle cx="{x + 10}" cy="{y - 6}" r="6" fill="{P["sun"]}"/><circle cx="{x + 10}" cy="{y - 6}" r="11" fill="{P["sun"]}" opacity=".3"/></g>'''
+
+
+def _cone(x: float, y: float) -> str:
+    return f'''<g><path d="M{x} {y} L{x + 9} {y - 26} L{x + 18} {y}Z" fill="{P["apricot"]}"/>
+<path d="M{x + 4} {y - 9} H{x + 14} M{x + 6.5} {y - 17} H{x + 11.5}" stroke="#fff" stroke-width="3"/>
+<rect x="{x - 3}" y="{y - 2}" width="24" height="4" rx="2" fill="{INK}"/></g>'''
+
+
+def disruption_construction() -> str:
+    excavator = f'''<g id="excavator"><g transform="translate(206 98)">
+  <rect x="0" y="40" width="62" height="16" rx="8" fill="{INK}"/>
+  <circle cx="10" cy="48" r="5" fill="#6B7585"/><circle cx="31" cy="48" r="5" fill="#6B7585"/><circle cx="52" cy="48" r="5" fill="#6B7585"/>
+  <rect x="6" y="14" width="40" height="28" rx="6" fill="{P["sun"]}"/>
+  <rect x="24" y="19" width="16" height="12" rx="3" fill="#BFE6F5"/>
+  <path d="M8 22 L-18 -4 L-34 18" fill="none" stroke="#E9B44C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-34 18 l-6 10 l14 0 z" fill="#E9B44C"/>
+</g></g>'''
+    return _disruption_frame(P["skyLight"], _barrier(146, 134) + _cone(236, 184) + excavator, "Störung: Bauarbeiten")
+
+
+def disruption_weather() -> str:
+    drops = "".join(f'<path d="M{x} {y} l-4 10" stroke="#5B8FD6" stroke-width="3" stroke-linecap="round"/>' for x, y in [(150, 92), (172, 104), (196, 90), (218, 106), (240, 94), (160, 120), (206, 124), (232, 130)])
+    prop = f'''<g id="cloud"><g fill="#7F8BA3"><circle cx="170" cy="66" r="24"/><circle cx="202" cy="54" r="30"/><circle cx="236" cy="68" r="22"/><rect x="150" y="66" width="104" height="22" rx="11"/></g></g>
+<g id="lightning"><path d="M206 84 L192 112 L206 112 L196 140 L222 104 L208 104 L218 84Z" fill="{P["sun"]}" stroke="#E9B44C" stroke-width="2" stroke-linejoin="round"/></g>
+<g id="rain">{drops}</g>
+<g id="puddle"><ellipse cx="206" cy="196" rx="44" ry="7" fill="#9CC4EC" opacity=".8"/></g>'''
+    return _disruption_frame("#DCE3EE", prop, "Störung: Unwetter")
+
+
+def disruption_technical() -> str:
+    prop = f'''<g id="signal"><rect x="128" y="96" width="24" height="52" rx="10" fill="{INK}"/>
+  <circle cx="140" cy="112" r="7" fill="{TOKENS["status"]["light"]["cancelled"]}"/><circle cx="140" cy="132" r="7" fill="#4A5262"/>
+  <path d="M140 148 V184" stroke="{INK}" stroke-width="5" stroke-linecap="round"/></g>
+<g id="toolbox"><g transform="translate(176 140)">
+  <path d="M18 10 V2 H46 V10" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="0" y="10" width="64" height="34" rx="6" fill="{TOKENS["status"]["light"]["cancelled"]}"/>
+  <rect x="0" y="22" width="64" height="5" fill="#9E2635"/><rect x="27" y="19" width="10" height="11" rx="2" fill="{P["sun"]}"/>
+</g></g>
+<g id="wrench"><g transform="translate(222 92) rotate(35)">
+  <rect x="-4" y="0" width="8" height="40" rx="4" fill="#AEB8C8"/>
+  <path d="M-12 -4 a12 12 0 1 1 24 0 l-6 0 l0 8 l-12 0 l0 -8z" fill="#AEB8C8"/>
+</g></g>
+<g id="sparks" stroke="{P["sun"]}" stroke-width="3" stroke-linecap="round"><path d="M156 90 l8 -8"/><path d="M162 104 l10 -2"/><path d="M150 82 l2 -10"/></g>'''
+    return _disruption_frame(P["skyLight"], prop, "Störung: Technische Störung")
+
+
+def disruption_accident() -> str:
+    # Neutral: nur Warndreieck und Pylonen, keine beschädigten Fahrzeuge.
+    prop = f'''<g id="triangle"><g transform="translate(160 96)">
+  <path d="M40 4 L78 72 H2Z" fill="#fff" stroke="{TOKENS["status"]["light"]["cancelled"]}" stroke-width="9" stroke-linejoin="round"/>
+  <rect x="36" y="26" width="8" height="26" rx="4" fill="{INK}"/><circle cx="40" cy="61" r="5" fill="{INK}"/>
+  <path d="M40 76 V88" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>
+</g></g>
+{_cone(144, 184)}{_cone(252, 184)}'''
+    return _disruption_frame(P["skyLight"], prop, "Störung: Unfall")
+
+
+def disruption_event() -> str:
+    flags = "".join(f'<path d="M{x} {y} l8 14 l8 -14" fill="{c}"/>' for x, y, c in [(132, 70, P["apricot"]), (150, 66, P["sun"]), (168, 63, P["rose"]), (186, 62, P["lake"]), (204, 63, P["meadowDeep"]), (222, 66, P["apricot"]), (240, 70, P["sun"])])
+    confetti = "".join(f'<rect x="{x}" y="{y}" width="5" height="9" rx="1.5" fill="{c}" transform="rotate({r} {x} {y})"/>' for x, y, c, r in [(140, 100, P["rose"], 20), (250, 96, P["lake"], -30), (230, 110, P["sun"], 45), (120, 120, P["apricot"], -10)])
+    prop = f'''<g id="garland"><path d="M128 70 Q192 54 256 70" fill="none" stroke="{INK}" stroke-width="2"/>{flags}</g>
+<g id="tent"><g transform="translate(150 104)">
+  <path d="M46 0 L92 44 V80 H0 V44Z" fill="#fff"/>
+  <path d="M46 0 L0 44 H18Z M46 0 L36 44 H56Z M46 0 L74 44 H92Z" fill="{TOKENS["status"]["light"]["cancelled"]}"/>
+  <path d="M46 0 V-14" stroke="{INK}" stroke-width="3" stroke-linecap="round"/><path d="M46 -14 l14 5 l-14 5Z" fill="{P["sun"]}"/>
+  <path d="M36 80 V58 Q46 48 56 58 V80Z" fill="{INK}"/>
+</g></g>
+<g id="confetti">{confetti}</g>
+<g id="note"><path d="M118 92 V72 l14 -4 V88" fill="none" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="114" cy="92" r="5" fill="{INK}"/><circle cx="128" cy="88" r="5" fill="{INK}"/></g>'''
+    return _disruption_frame(P["skyLight"], prop, "Störung: Veranstaltung", mood="idle")
+
+
+def disruption_other() -> str:
+    prop = f'''<g id="sign"><g transform="translate(170 86)">
+  <path d="M30 60 V100" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>
+  <rect x="0" y="0" width="60" height="60" rx="14" fill="{TOKENS["status"]["light"]["info"]}"/>
+  <circle cx="30" cy="16" r="5" fill="#fff"/><rect x="25" y="25" width="10" height="24" rx="5" fill="#fff"/>
+</g></g>
+{_cone(144, 184)}'''
+    return _disruption_frame(P["skyLight"], prop, "Störung")
+
+
+# --------------------------------------------------------------------------
 # App-Icon (viewBox 0 0 1024 1024)
 # --------------------------------------------------------------------------
 
@@ -555,6 +663,15 @@ def main() -> None:
     write("empty_states/no_favorites.svg", empty_no_favorites())
     write("empty_states/no_disruptions.svg", empty_no_disruptions())
     write("empty_states/offline.svg", empty_offline())
+    for name, make in [
+        ("construction", disruption_construction),
+        ("weather", disruption_weather),
+        ("technical", disruption_technical),
+        ("accident", disruption_accident),
+        ("event", disruption_event),
+        ("other", disruption_other),
+    ]:
+        write(f"disruptions/{name}.svg", make())
     write("app_icon/app_icon.svg", app_icon())
     print("SVGs erzeugt in", OUT)
 

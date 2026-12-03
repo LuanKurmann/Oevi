@@ -16,10 +16,14 @@ class DepartureTile extends StatelessWidget {
     required this.now,
     super.key,
     this.dense = false,
+    this.onDisruptionTap,
   });
 
   final Departure departure;
   final DateTime now;
+
+  /// Öffnet die Störungsmeldung dieser Fahrt (Zeile wird antippbar).
+  final VoidCallback? onDisruptionTap;
 
   /// Kompakte Darstellung (Favoriten-Karten).
   final bool dense;
@@ -93,9 +97,10 @@ class DepartureTile extends StatelessWidget {
         ),
     ];
 
-    return MergeSemantics(
+    final tile = MergeSemantics(
       child: Semantics(
         label: semantics,
+        hint: onDisruptionTap == null ? null : l10n.disruptionOpenHint,
         excludeSemantics: true,
         child: Padding(
           padding: EdgeInsets.symmetric(
@@ -140,6 +145,8 @@ class DepartureTile extends StatelessWidget {
         ),
       ),
     );
+    final tap = onDisruptionTap;
+    return tap == null ? tile : InkWell(onTap: tap, child: tile);
   }
 }
 

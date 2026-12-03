@@ -24,4 +24,7 @@ abstract final class OeviAssets {
   static const noFavorites = '$_base/empty_states/no_favorites.svg';
   static const noDisruptions = '$_base/empty_states/no_disruptions.svg';
   static const offline = '$_base/empty_states/offline.svg';
+
+  /// Illustration zu einer Störungsursache (`construction`, `weather`, …).
+  static String disruption(String cause) => '$_base/disruptions/$cause.svg';
 }

@@ -1,6 +1,8 @@
 import 'package:ojp_client/src/models/departure.dart';
 import 'package:ojp_client/src/models/ojp_exception.dart';
+import 'package:ojp_client/src/models/situation.dart';
 import 'package:ojp_client/src/models/transport_mode.dart';
+import 'package:ojp_client/src/parsing/situation_parser.dart';
 import 'package:ojp_client/src/xml/xml_helpers.dart';
 import 'package:xml/xml.dart';
 
@@ -9,7 +11,12 @@ import 'package:xml/xml.dart';
 ///
 /// Unvollständige Einträge (ohne Fahrt-Referenz oder Fahrplanzeit) werden
 /// übersprungen statt die ganze Antwort zu verwerfen.
-List<Departure> parseStopEventResponse(String body, {String language = 'de'}) {
+List<Departure> parseStopEventResponse(String body, {String language = 'de'}) =>
+    parseStopEvents(body, language: language).departures;
+
+/// Wie [parseStopEventResponse], zusätzlich mit den Störungsmeldungen aus
+/// dem `StopEventResponseContext`.
+StopEvents parseStopEvents(String body, {String language = 'de'}) {
   final doc = parseOjpDocument(body);
   final delivery = doc.rootElement
       .descendantsNamed('OJPStopEventDelivery')
@@ -17,7 +24,9 @@ List<Departure> parseStopEventResponse(String body, {String language = 'de'}) {
   if (delivery == null) {
     throw const OjpParseException('OJPStopEventDelivery fehlt');
   }
-  if (checkDelivery(delivery) == DeliveryStatus.noResults) return const [];
+  if (checkDelivery(delivery) == DeliveryStatus.noResults) {
+    return const StopEvents(departures: []);
+  }
 
   final departures = <Departure>[];
   final seen = <String>{};
@@ -31,7 +40,10 @@ List<Departure> parseStopEventResponse(String body, {String language = 'de'}) {
     final byTime = a.timetabledTime.compareTo(b.timetabledTime);
     return byTime != 0 ? byTime : a.lineName.compareTo(b.lineName);
   });
-  return departures;
+  return StopEvents(
+    departures: departures,
+    situations: parseSituations(delivery, language: language),
+  );
 }
 
 Departure? _parseStopEvent(XmlElement event, String language) {

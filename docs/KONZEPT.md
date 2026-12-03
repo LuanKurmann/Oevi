@@ -82,6 +82,7 @@ ein Blick aufs Widget, und du weisst Bescheid.
 - Störungs-Badge auf Abfahrten und Favoriten
 - Detailansicht: Beschreibung, betroffene Linien/Abschnitte, Gültigkeit, Empfehlungen (falls vorhanden)
 - Übersicht „Alles im Lot 🌞“ als illustrierter Leerzustand, wenn keine Störung vorliegt
+- Umgesetzt mit den Meldungen aus den Abfahrtsantworten (ADR 0009); schweizweit über SIRI-SX siehe [TODO.md](TODO.md)
 
 #### D) Pendel-Routinen & Benachrichtigungen
 
@@ -657,7 +658,8 @@ on tag:
 - [x] Illustrationsstil: Swiss-Pastell, flach & rund
 - [x] Akzentfarben und Schriften festgelegt (Petrol als Standard, wählbar; Nunito + Inter)
 - [ ] Wer erstellt Illustrationen und Rive-Animationen (selbst, Freelancer, Budget)?
-- [ ] Wetterquelle final: MeteoSchweiz-OGD vs. Open-Meteo (Lizenz, Verfügbarkeit, Hosting prüfen)
+- [x] Wetterquelle: Open-Meteo (ADR 0008)
+- [ ] Störungen schweizweit über SIRI-SX (Variante B), siehe [TODO.md](TODO.md)
 - [ ] Aktuelle Rate-Limits und Nutzungsbedingungen von opentransportdata.swiss prüfen und dokumentieren
 - [ ] Verantwortliche Stelle für Impressum und Datenschutzerklärung (Privatperson oder Firma)
 - [ ] Vorgehen GPL ↔ App Store klären

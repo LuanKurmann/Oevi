@@ -38,7 +38,9 @@ void main() {
 
   group('Abfahrten', () {
     test('sortiert, nur kommende, höchstens 30, deterministisch', () async {
-      final list = (await gateway.departures('8503000')).valueOrNull!;
+      final list = (await gateway.departures('8503000'))
+          .valueOrNull!
+          .departures;
       expect(list, hasLength(30));
       for (var i = 1; i < list.length; i++) {
         expect(
@@ -47,7 +49,9 @@ void main() {
         );
       }
       expect(list.any((d) => d.hasLeft(morning)), isFalse);
-      final again = (await gateway.departures('8503000')).valueOrNull!;
+      final again = (await gateway.departures('8503000'))
+          .valueOrNull!
+          .departures;
       expect(again, list);
     });
 
@@ -85,8 +89,14 @@ void main() {
         clock: () => DateTime(2026, 7, 14, 2, 30),
         latency: Duration.zero,
       );
-      expect((await night.departures('8503000')).valueOrNull, isEmpty);
-      expect((await gateway.departures('gibts-nicht')).valueOrNull, isEmpty);
+      expect(
+        (await night.departures('8503000')).valueOrNull!.departures,
+        isEmpty,
+      );
+      expect(
+        (await gateway.departures('gibts-nicht')).valueOrNull!.departures,
+        isEmpty,
+      );
     });
   });
 

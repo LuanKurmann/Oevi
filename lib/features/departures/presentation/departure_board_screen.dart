@@ -16,6 +16,9 @@ import 'package:oevi/features/departures/domain/departure_filter.dart';
 import 'package:oevi/features/departures/presentation/departure_tile.dart';
 import 'package:oevi/features/departures/presentation/status_views.dart';
 import 'package:oevi/features/departures/presentation/transit_visuals.dart';
+import 'package:oevi/features/disruptions/domain/disruption.dart';
+import 'package:oevi/features/disruptions/presentation/disruption_card.dart';
+import 'package:oevi/features/disruptions/presentation/disruption_sheet.dart';
 import 'package:oevi/features/favorites/application/favorites_controller.dart';
 import 'package:oevi/features/favorites/presentation/favorite_toggle.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
@@ -130,6 +133,16 @@ class _DepartureBoardScreenState extends ConsumerState<DepartureBoardScreen> {
     );
   }
 
+  void _showDisruption(Disruption d, DepartureBoard board, DateTime now) =>
+      unawaited(
+        showDisruptionDetail(
+          context,
+          d,
+          now: now,
+          lineModes: {for (final dep in board.departures) dep.line: dep.mode},
+        ),
+      );
+
   List<Widget> _boardSlivers(
     BuildContext context,
     DepartureBoard board,
@@ -147,6 +160,33 @@ class _DepartureBoardScreenState extends ConsumerState<DepartureBoardScreen> {
             icon: Icons.cloud_off_rounded,
             warning: true,
             message: l10n.boardOfflineBanner(stamp),
+          ),
+        ),
+      if (board.disruptions.isNotEmpty)
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              OeviSpacing.lg,
+              OeviSpacing.md,
+              OeviSpacing.lg,
+              0,
+            ),
+            child: Column(
+              children: [
+                for (final (i, d) in board.disruptions.indexed)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: OeviSpacing.sm),
+                    child: StaggeredEntrance(
+                      index: i,
+                      child: DisruptionCard(
+                        disruption: d,
+                        now: now,
+                        onTap: () => _showDisruption(d, board, now),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       if (modes.length > 1 || _filter.isActive)
@@ -189,7 +229,15 @@ class _DepartureBoardScreenState extends ConsumerState<DepartureBoardScreen> {
               const Divider(height: 1, indent: OeviSpacing.lg),
           itemBuilder: (context, i) => StaggeredEntrance(
             index: i,
-            child: DepartureTile(departure: shown[i], now: now),
+            child: DepartureTile(
+              departure: shown[i],
+              now: now,
+              onDisruptionTap: switch (shown[i].disruptionIds.firstOrNull) {
+                final id? when board.disruption(id) != null =>
+                  () => _showDisruption(board.disruption(id)!, board, now),
+                _ => null,
+              },
+            ),
           ),
         ),
         SliverToBoxAdapter(

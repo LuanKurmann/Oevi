@@ -1,5 +1,6 @@
 import 'package:ojp_client/src/models/departure.dart';
 import 'package:ojp_client/src/models/geo_position.dart';
+import 'package:ojp_client/src/models/situation.dart';
 import 'package:ojp_client/src/models/stop_place.dart';
 import 'package:ojp_client/src/parsing/location_parser.dart';
 import 'package:ojp_client/src/parsing/stop_event_parser.dart';
@@ -35,7 +36,11 @@ class OjpClient {
   }) async {
     if (query.trim().isEmpty) return const [];
     final body = await _transport.send(
-      _builder.locationsByName(query, maxResults: maxResults),
+      _builder.locationsByName(
+        query,
+        maxResults: maxResults,
+        language: language,
+      ),
     );
     return parseLocationResponse(body, language: language);
   }
@@ -51,6 +56,7 @@ class OjpClient {
         position.rounded(coordinateDecimals),
         radiusMeters: radiusMeters,
         maxResults: maxResults,
+        language: language,
       ),
     );
     return parseLocationResponse(body, language: language);
@@ -61,10 +67,26 @@ class OjpClient {
     String stopPlaceRef, {
     DateTime? from,
     int maxResults = 20,
+  }) async => (await stopEvents(
+    stopPlaceRef,
+    from: from,
+    maxResults: maxResults,
+  )).departures;
+
+  /// Abfahrten samt Störungsmeldungen (in [language]) an [stopPlaceRef].
+  Future<StopEvents> stopEvents(
+    String stopPlaceRef, {
+    DateTime? from,
+    int maxResults = 20,
   }) async {
     final body = await _transport.send(
-      _builder.departures(stopPlaceRef, from: from, maxResults: maxResults),
+      _builder.departures(
+        stopPlaceRef,
+        from: from,
+        maxResults: maxResults,
+        language: language,
+      ),
     );
-    return parseStopEventResponse(body, language: language);
+    return parseStopEvents(body, language: language);
   }
 }

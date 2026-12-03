@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:oevi/core/failure.dart';
 import 'package:oevi/core/result.dart';
-import 'package:oevi/features/departures/domain/departure.dart';
+import 'package:oevi/features/departures/domain/departure_repository.dart';
 import 'package:oevi/features/nearby/application/nearby_controller.dart';
 import 'package:oevi/features/nearby/data/platform_location_source.dart';
 import 'package:oevi/features/nearby/domain/location.dart';
@@ -34,8 +34,8 @@ class _NearGateway implements TransitGateway {
       const Result.ok([]);
 
   @override
-  Future<Result<List<Departure>>> departures(String stopId) async =>
-      const Result.ok([]);
+  Future<Result<StopDepartures>> departures(String stopId) async =>
+      const Result.ok((departures: [], disruptions: []));
 }
 
 const _bellevue = Stop(

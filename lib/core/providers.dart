@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:oevi/core/config/app_config.dart';
 import 'package:ojp_client/ojp_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -29,10 +30,13 @@ final ojpTransportProvider = Provider<OjpTransport>((ref) {
   return transport;
 });
 
-/// OJP-Client für Haltestellen und Abfahrten.
-final ojpClientProvider = Provider<OjpClient>(
-  (ref) => OjpClient(
-    transport: ref.watch(ojpTransportProvider),
-    requestBuilder: OjpRequestBuilder(clock: ref.watch(clockProvider)),
-  ),
-);
+/// OJP-Client für Haltestellen und Abfahrten, je Sprache der Texte (vor
+/// allem der Störungsmeldungen, z. B. `fr`).
+final ProviderFamily<OjpClient, String> ojpClientProvider =
+    Provider.family<OjpClient, String>(
+      (ref, language) => OjpClient(
+        transport: ref.watch(ojpTransportProvider),
+        requestBuilder: OjpRequestBuilder(clock: ref.watch(clockProvider)),
+        language: language,
+      ),
+    );

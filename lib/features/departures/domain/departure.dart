@@ -15,7 +15,7 @@ final class Departure {
     this.plannedQuay,
     this.estimatedQuay,
     this.cancelled = false,
-    this.hasDisruption = false,
+    this.disruptionIds = const [],
   });
 
   /// Liest eine gespeicherte Abfahrt. Wirft [FormatException] bei
@@ -42,7 +42,11 @@ final class Departure {
       plannedQuay: json['quay'] as String?,
       estimatedQuay: json['newQuay'] as String?,
       cancelled: json['cancelled'] == true,
-      hasDisruption: json['disruption'] == true,
+      disruptionIds: [
+        if (json['disruptions'] case final List<Object?> ids)
+          for (final id in ids)
+            if (id is String) id,
+      ],
     );
   }
 
@@ -69,8 +73,12 @@ final class Departure {
   /// Fällt aus bzw. hält hier nicht.
   final bool cancelled;
 
+  /// Kennungen der Störungsmeldungen, die diese Fahrt betreffen (nur
+  /// solche mit Text, die gerade oder bald gelten).
+  final List<String> disruptionIds;
+
   /// Zu dieser Fahrt gibt es eine Störungsmeldung.
-  final bool hasDisruption;
+  bool get hasDisruption => disruptionIds.isNotEmpty;
 
   /// Massgebliche Zeit: Prognose, sonst Fahrplan.
   DateTime get effectiveTime => estimatedTime ?? plannedTime;
@@ -111,7 +119,7 @@ final class Departure {
     if (plannedQuay != null) 'quay': plannedQuay,
     if (estimatedQuay != null) 'newQuay': estimatedQuay,
     if (cancelled) 'cancelled': true,
-    if (hasDisruption) 'disruption': true,
+    if (hasDisruption) 'disruptions': disruptionIds,
   };
 
   @override
@@ -126,7 +134,7 @@ final class Departure {
       other.plannedQuay == plannedQuay &&
       other.estimatedQuay == estimatedQuay &&
       other.cancelled == cancelled &&
-      other.hasDisruption == hasDisruption;
+      _sameIds(other.disruptionIds, disruptionIds);
 
   @override
   int get hashCode => Object.hash(
@@ -139,9 +147,17 @@ final class Departure {
     plannedQuay,
     estimatedQuay,
     cancelled,
-    hasDisruption,
+    Object.hashAll(disruptionIds),
   );
 
   @override
   String toString() => 'Departure($line → $destination, $plannedTime)';
+}
+
+bool _sameIds(List<String> a, List<String> b) {
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
 }

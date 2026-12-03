@@ -1,0 +1,1026 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OJP xmlns:siri="http://www.siri.org.uk/siri" xmlns="http://www.vdv.de/ojp" version="2.0">
+  <OJPResponse>
+    <siri:ServiceDelivery>
+      <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+      <siri:ProducerRef>anonymisiert</siri:ProducerRef>
+      <OJPStopEventDelivery>
+        <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+        <siri:DefaultLanguage>it</siri:DefaultLanguage>
+        <CalcTime>118</CalcTime>
+        <StopEventResponseContext>
+          <Situations>
+            <PtSituation>
+              <siri:CreationTime>2026-11-20T13:36:06Z</siri:CreationTime>
+              <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+              <siri:SituationNumber>ch:1:sstid:100754:6b004cc6420db40e968954bb:-1</siri:SituationNumber>
+              <siri:Version>1</siri:Version>
+              <siri:References>
+                <siri:RelatedToRef>
+                  <siri:CreationTime>2026-11-20T13:36:06Z</siri:CreationTime>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b004cc6420db40e968954bb:</siri:SituationNumber>
+                </siri:RelatedToRef>
+              </siri:References>
+              <siri:Source>
+                <siri:SourceType>directReport</siri:SourceType>
+              </siri:Source>
+              <siri:ValidityPeriod>
+                <siri:StartTime>2026-12-02T19:30:00Z</siri:StartTime>
+                <siri:EndTime>2026-12-04T19:00:00Z</siri:EndTime>
+              </siri:ValidityPeriod>
+              <siri:PublicationWindow>
+                <siri:StartTime>2026-12-02T19:30:00Z</siri:StartTime>
+                <siri:EndTime>2026-12-04T19:05:00Z</siri:EndTime>
+              </siri:PublicationWindow>
+              <siri:AlertCause>undefinedAlertCause</siri:AlertCause>
+              <siri:Severity>normal</siri:Severity>
+              <siri:Priority>3</siri:Priority>
+              <siri:ScopeType>stopPlace</siri:ScopeType>
+              <siri:Planned>true</siri:Planned>
+              <siri:Language>DE</siri:Language>
+              <siri:PublishingActions>
+                <siri:PublishingAction>
+                  <siri:PublishAtScope>
+                    <siri:ScopeType>stopPlace</siri:ScopeType>
+                    <siri:Affects>
+                      <siri:StopPlaces>
+                        <siri:AffectedStopPlace>
+                          <siri:StopPlaceRef>ch:1:sloid:91603</siri:StopPlaceRef>
+                          <siri:PlaceName>Lugano, Centro</siri:PlaceName>
+                        </siri:AffectedStopPlace>
+                      </siri:StopPlaces>
+                    </siri:Affects>
+                  </siri:PublishAtScope>
+                  <siri:PassengerInformationAction>
+                    <siri:PublicationWindow>
+                      <siri:StartTime>2026-12-02T19:30:00Z</siri:StartTime>
+                      <siri:EndTime>2026-12-04T19:05:00Z</siri:EndTime>
+                    </siri:PublicationWindow>
+                    <siri:ActionRef>1</siri:ActionRef>
+                    <siri:RecordedAtTime>2026-11-20T13:36:06Z</siri:RecordedAtTime>
+                    <siri:Perspective>vehicleJourney</siri:Perspective>
+                    <siri:Perspective>stopPoint</siri:Perspective>
+                    <siri:Perspective>general</siri:Perspective>
+                    <siri:TextualContent>
+                      <siri:SummaryContent>
+                        <siri:SummaryText xml:lang="IT">La fermata Lugano, Centro CORSIA B.</siri:SummaryText>
+                      </siri:SummaryContent>
+                      <siri:ReasonContent>
+                        <siri:ReasonText xml:lang="IT">Motivo è una manifestazione.</siri:ReasonText>
+                      </siri:ReasonContent>
+                      <siri:ConsequenceContent>
+                        <siri:ConsequenceText xml:lang="IT">La fermata sostitutiva si trova ALLA CORSIA C.</siri:ConsequenceText>
+                      </siri:ConsequenceContent>
+                      <siri:RecommendationContent>
+                        <siri:RecommendationText xml:lang="IT">Si prega di osservare la segnalazione sul posto.</siri:RecommendationText>
+                      </siri:RecommendationContent>
+                      <siri:DurationContent>
+                        <siri:DurationText xml:lang="IT">La limitazione durerà dal 02.12.2026, ore 20:30 al 04.12.2026, ore 20:00.</siri:DurationText>
+                      </siri:DurationContent>
+                    </siri:TextualContent>
+                  </siri:PassengerInformationAction>
+                </siri:PublishingAction>
+              </siri:PublishingActions>
+            </PtSituation>
+            <PtSituation>
+              <siri:CreationTime>2026-11-30T10:24:59Z</siri:CreationTime>
+              <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+              <siri:SituationNumber>ch:1:sstid:100754:6b0d4efb420db40e96899239:-1</siri:SituationNumber>
+              <siri:Version>1</siri:Version>
+              <siri:References>
+                <siri:RelatedToRef>
+                  <siri:CreationTime>2026-11-30T10:24:59Z</siri:CreationTime>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b0d4efb420db40e96899239:</siri:SituationNumber>
+                </siri:RelatedToRef>
+              </siri:References>
+              <siri:Source>
+                <siri:SourceType>directReport</siri:SourceType>
+              </siri:Source>
+              <siri:ValidityPeriod>
+                <siri:StartTime>2026-12-02T19:30:00Z</siri:StartTime>
+                <siri:EndTime>2026-12-04T19:00:00Z</siri:EndTime>
+              </siri:ValidityPeriod>
+              <siri:PublicationWindow>
+                <siri:StartTime>2026-11-30T10:21:00Z</siri:StartTime>
+                <siri:EndTime>2026-12-04T19:05:00Z</siri:EndTime>
+              </siri:PublicationWindow>
+              <siri:AlertCause>undefinedAlertCause</siri:AlertCause>
+              <siri:Severity>normal</siri:Severity>
+              <siri:Priority>3</siri:Priority>
+              <siri:ScopeType>line</siri:ScopeType>
+              <siri:Planned>true</siri:Planned>
+              <siri:Language>DE</siri:Language>
+              <siri:PublishingActions>
+                <siri:PublishingAction>
+                  <siri:PublishAtScope>
+                    <siri:ScopeType>line</siri:ScopeType>
+                    <siri:Affects>
+                      <siri:Networks>
+                        <siri:AffectedNetwork>
+                          <siri:AffectedLine>
+                            <siri:AffectedOperator>
+                              <siri:OperatorRef>ch:1:sboid:100657</siri:OperatorRef>
+                            </siri:AffectedOperator>
+                            <siri:LineRef>85:858:419</siri:LineRef>
+                            <siri:PublishedLineName>19</siri:PublishedLineName>
+                          </siri:AffectedLine>
+                          <siri:AffectedLine>
+                            <siri:AffectedOperator>
+                              <siri:OperatorRef>ch:1:sboid:100657</siri:OperatorRef>
+                            </siri:AffectedOperator>
+                            <siri:LineRef>85:858:441</siri:LineRef>
+                            <siri:PublishedLineName>441</siri:PublishedLineName>
+                          </siri:AffectedLine>
+                          <siri:AffectedLine>
+                            <siri:AffectedOperator>
+                              <siri:OperatorRef>ch:1:sboid:100657</siri:OperatorRef>
+                            </siri:AffectedOperator>
+                            <siri:LineRef>85:858:461</siri:LineRef>
+                            <siri:PublishedLineName>461</siri:PublishedLineName>
+                          </siri:AffectedLine>
+                          <siri:AffectedLine>
+                            <siri:AffectedOperator>
+                              <siri:OperatorRef>ch:1:sboid:100657</siri:OperatorRef>
+                            </siri:AffectedOperator>
+                            <siri:LineRef>85:858:462</siri:LineRef>
+                            <siri:PublishedLineName>462</siri:PublishedLineName>
+                          </siri:AffectedLine>
+                        </siri:AffectedNetwork>
+                      </siri:Networks>
+                    </siri:Affects>
+                  </siri:PublishAtScope>
+                  <siri:PassengerInformationAction>
+                    <siri:PublicationWindow>
+                      <siri:StartTime>2026-11-30T10:21:00Z</siri:StartTime>
+                      <siri:EndTime>2026-12-04T19:05:00Z</siri:EndTime>
+                    </siri:PublicationWindow>
+                    <siri:ActionRef>1</siri:ActionRef>
+                    <siri:RecordedAtTime>2026-11-30T10:24:59Z</siri:RecordedAtTime>
+                    <siri:Perspective>vehicleJourney</siri:Perspective>
+                    <siri:Perspective>stopPoint</siri:Perspective>
+                    <siri:Perspective>general</siri:Perspective>
+                    <siri:TextualContent>
+                      <siri:SummaryContent>
+                        <siri:SummaryText xml:lang="IT">Circolazione degli autobus irregolare sulle linee 19, 441, 461 e 462.</siri:SummaryText>
+                      </siri:SummaryContent>
+                      <siri:ReasonContent>
+                        <siri:ReasonText xml:lang="IT">Motivo è una manifestazione.</siri:ReasonText>
+                      </siri:ReasonContent>
+                      <siri:DescriptionContent>
+                        <siri:DescriptionText xml:lang="IT">Le linee 19, 441, 461 e 462 sono interessate.</siri:DescriptionText>
+                      </siri:DescriptionContent>
+                      <siri:ConsequenceContent>
+                        <siri:ConsequenceText xml:lang="IT">Sono da prevedere ritardi, soppressioni e deviazioni.</siri:ConsequenceText>
+                      </siri:ConsequenceContent>
+                      <siri:RecommendationContent>
+                        <siri:RecommendationText xml:lang="IT">Raccomandiamo di consultare l’orario online poco prima di ogni viaggio.</siri:RecommendationText>
+                      </siri:RecommendationContent>
+                      <siri:DurationContent>
+                        <siri:DurationText xml:lang="IT">La limitazione durerà dal 02.12.2026, ore 20:30 al 04.12.2026, ore 20:00.</siri:DurationText>
+                      </siri:DurationContent>
+                    </siri:TextualContent>
+                  </siri:PassengerInformationAction>
+                </siri:PublishingAction>
+              </siri:PublishingActions>
+            </PtSituation>
+          </Situations>
+        </StopEventResponseContext>
+        <StopEventResult>
+          <Id>1</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:91603::400102</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="it">Lugano, Centro</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="it">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="it">B</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T15:19:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T15:26:54Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>15</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100754:b1abcf89-06a7-490d-b41e-d460e17a9fc7</JourneyRef>
+              <PublicCode>3</PublicCode>
+              <siri:LineRef>ojp:92003:C</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>bus</PtMode>
+                <siri:BusSubmode>localBus</siri:BusSubmode>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+                <ProductCategoryRef>29</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="it">3</Text>
+              </PublishedServiceName>
+              <TrainNumber>3268</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:88903::430103</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="it">Canobbio, Mercato Resega</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:955</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91795::406201</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="it">Breganzona, Posta</Text>
+              </DestinationText>
+              <SituationFullRefs>
+                <SituationFullRef>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b004cc6420db40e968954bb:-1</siri:SituationNumber>
+                </SituationFullRef>
+              </SituationFullRefs>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>2</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:91603::400101</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="it">Lugano, Centro</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="it">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="it">A</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T15:19:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T15:26:42Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>17</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100754:5e164f29-ea8e-4d05-8a43-0bd76b6963d2</JourneyRef>
+              <PublicCode>5</PublicCode>
+              <siri:LineRef>ojp:92005:D</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>bus</PtMode>
+                <siri:BusSubmode>localBus</siri:BusSubmode>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+                <ProductCategoryRef>29</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="it">5</Text>
+              </PublishedServiceName>
+              <TrainNumber>5249</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:75333:0:86094</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="it">Manno, Uovo di Manno</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:955</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:5561:0:408603</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="it">Viganello, S. Siro</Text>
+              </DestinationText>
+              <SituationFullRefs>
+                <SituationFullRef>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b004cc6420db40e968954bb:-1</siri:SituationNumber>
+                </SituationFullRef>
+              </SituationFullRefs>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>3</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:91603::400137</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="it">Lugano, Centro</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="it">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="it">S</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T15:21:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T15:26:30Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>2</Order>
+                <NoAlightingAtStop>true</NoAlightingAtStop>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100602:2a5c1c9c-8fe2-4211-b0c9-fe3b135c27e6</JourneyRef>
+              <PublicCode>431</PublicCode>
+              <siri:LineRef>ojp:96327:5</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>bus</PtMode>
+                <siri:BusSubmode>localBus</siri:BusSubmode>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+                <ProductCategoryRef>29</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="it">431</Text>
+              </PublishedServiceName>
+              <TrainNumber>4071</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:5913:0:743987</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="it">Lugano, Autosilo Balestra</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:801</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:75261:0:561252</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="it">Casoro, Paese</Text>
+              </DestinationText>
+              <SituationFullRefs>
+                <SituationFullRef>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b004cc6420db40e968954bb:-1</siri:SituationNumber>
+                </SituationFullRef>
+              </SituationFullRefs>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>4</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:91603::400102</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="it">Lugano, Centro</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="it">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="it">B</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T15:21:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T15:24:06Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>10</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100754:c78f2626-8cc2-4b52-a80f-d35bcad1ad6e</JourneyRef>
+              <PublicCode>5</PublicCode>
+              <siri:LineRef>ojp:92005:D</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>bus</PtMode>
+                <siri:BusSubmode>localBus</siri:BusSubmode>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+                <ProductCategoryRef>29</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="it">5</Text>
+              </PublishedServiceName>
+              <TrainNumber>5174</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:5561:0:408603</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="it">Viganello, S. Siro</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:955</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:75333:0:86094</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="it">Manno, Uovo di Manno</Text>
+              </DestinationText>
+              <SituationFullRefs>
+                <SituationFullRef>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b004cc6420db40e968954bb:-1</siri:SituationNumber>
+                </SituationFullRef>
+              </SituationFullRefs>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>5</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:91603::400102</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="it">Lugano, Centro</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="it">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="it">B</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T15:24:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T15:37:48Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>10</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100754:2ec9eea4-5783-400c-aea2-269b2b876244</JourneyRef>
+              <PublicCode>5</PublicCode>
+              <siri:LineRef>ojp:92005:D</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>bus</PtMode>
+                <siri:BusSubmode>localBus</siri:BusSubmode>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+                <ProductCategoryRef>29</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="it">5</Text>
+              </PublishedServiceName>
+              <TrainNumber>5178</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:5561:0:408603</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="it">Viganello, S. Siro</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:955</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:75333:0:86094</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="it">Manno, Uovo di Manno</Text>
+              </DestinationText>
+              <SituationFullRefs>
+                <SituationFullRef>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b004cc6420db40e968954bb:-1</siri:SituationNumber>
+                </SituationFullRef>
+              </SituationFullRefs>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>6</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:91603::400101</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="it">Lugano, Centro</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="it">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="it">A</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T15:25:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T15:25:00Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>13</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100754:f88a5c9b-8498-44a8-8b99-9f1609792e90</JourneyRef>
+              <PublicCode>2</PublicCode>
+              <siri:LineRef>ojp:92002:G</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>bus</PtMode>
+                <siri:BusSubmode>localBus</siri:BusSubmode>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+                <ProductCategoryRef>29</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="it">2</Text>
+              </PublishedServiceName>
+              <TrainNumber>2187</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:91631::400201</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="it">Paradiso, Carzo</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:955</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:94218::402301</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="it">Castagnola, Capolinea</Text>
+              </DestinationText>
+              <SituationFullRefs>
+                <SituationFullRef>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b004cc6420db40e968954bb:-1</siri:SituationNumber>
+                </SituationFullRef>
+              </SituationFullRefs>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>7</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:91603::400102</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="it">Lugano, Centro</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="it">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="it">B</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T15:26:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T15:26:00Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>11</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100754:1be8543d-899e-464b-803c-68fec750e89a</JourneyRef>
+              <PublicCode>2</PublicCode>
+              <siri:LineRef>ojp:92002:G</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>bus</PtMode>
+                <siri:BusSubmode>localBus</siri:BusSubmode>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+                <ProductCategoryRef>29</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="it">2</Text>
+              </PublishedServiceName>
+              <TrainNumber>2194</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:94218::402301</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="it">Castagnola, Capolinea</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:955</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91631::400201</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="it">Paradiso, Carzo</Text>
+              </DestinationText>
+              <SituationFullRefs>
+                <SituationFullRef>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b004cc6420db40e968954bb:-1</siri:SituationNumber>
+                </SituationFullRef>
+              </SituationFullRefs>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>8</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:91603::400104</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="it">Lugano, Centro</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="it">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="it">D</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T15:29:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T15:33:00Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>1</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100754:cf66f185-6814-4ab3-ac0b-53b58b3ff48a</JourneyRef>
+              <PublicCode>4</PublicCode>
+              <siri:LineRef>ojp:92004:G</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>bus</PtMode>
+                <siri:BusSubmode>localBus</siri:BusSubmode>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+                <ProductCategoryRef>29</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="it">4</Text>
+              </PublishedServiceName>
+              <TrainNumber>4173</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:91603::400104</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="it">Lugano, Centro</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:955</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:79004::465303</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="it">Canobbio, Ganna</Text>
+              </DestinationText>
+              <SituationFullRefs>
+                <SituationFullRef>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b004cc6420db40e968954bb:-1</siri:SituationNumber>
+                </SituationFullRef>
+              </SituationFullRefs>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>9</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:91603::400102</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="it">Lugano, Centro</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="it">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="it">B</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T15:29:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T15:29:00Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>15</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100754:6cdbe1e0-0dff-48dc-83ad-cc9374ecf43f</JourneyRef>
+              <PublicCode>3</PublicCode>
+              <siri:LineRef>ojp:92003:C</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>bus</PtMode>
+                <siri:BusSubmode>localBus</siri:BusSubmode>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+                <ProductCategoryRef>29</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="it">3</Text>
+              </PublishedServiceName>
+              <TrainNumber>3272</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:88903::430103</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="it">Canobbio, Mercato Resega</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:955</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91795::406201</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="it">Breganzona, Posta</Text>
+              </DestinationText>
+              <SituationFullRefs>
+                <SituationFullRef>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b004cc6420db40e968954bb:-1</siri:SituationNumber>
+                </SituationFullRef>
+              </SituationFullRefs>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>10</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:91603::400102</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="it">Lugano, Centro</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="it">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="it">B</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T15:29:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T15:31:12Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>22</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100657:33287f35-7e1f-4ac2-8b7f-fbe6509a2eee</JourneyRef>
+              <PublicCode>461</PublicCode>
+              <siri:LineRef>ojp:92461:_x0020_</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>bus</PtMode>
+                <siri:BusSubmode>localBus</siri:BusSubmode>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+                <ProductCategoryRef>29</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="it">461</Text>
+              </PublishedServiceName>
+              <TrainNumber>550</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:79010::466601</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="it">Villa Luganese, Paese</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:858</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:5389::474101</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="it">Tesserete, Stazione</Text>
+              </DestinationText>
+              <SituationFullRefs>
+                <SituationFullRef>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b004cc6420db40e968954bb:-1</siri:SituationNumber>
+                </SituationFullRef>
+                <SituationFullRef>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b0d4efb420db40e96899239:-1</siri:SituationNumber>
+                </SituationFullRef>
+              </SituationFullRefs>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>11</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:91603::400104</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="it">Lugano, Centro</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="it">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="it">D</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T15:30:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T15:30:30Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>1</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100754:695852c2-0826-43b9-9a2f-498eece29e06</JourneyRef>
+              <PublicCode>1</PublicCode>
+              <siri:LineRef>ojp:92001:G</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>bus</PtMode>
+                <siri:BusSubmode>localBus</siri:BusSubmode>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+                <ProductCategoryRef>29</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="it">1</Text>
+              </PublishedServiceName>
+              <TrainNumber>1218</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:91603::400104</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="it">Lugano, Centro</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:955</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91637::414601</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="it">Pazzallo, P+R Fornaci</Text>
+              </DestinationText>
+              <SituationFullRefs>
+                <SituationFullRef>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b004cc6420db40e968954bb:-1</siri:SituationNumber>
+                </SituationFullRef>
+              </SituationFullRefs>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>12</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:91603::400103</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="it">Lugano, Centro</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="it">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="it">C</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T15:30:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T15:33:48Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>1</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100754:ec260f8a-bca1-4337-af8f-1c4aff437276</JourneyRef>
+              <PublicCode>7</PublicCode>
+              <siri:LineRef>ojp:92007:B</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>bus</PtMode>
+                <siri:BusSubmode>localBus</siri:BusSubmode>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="it">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="it">B</Text>
+                </ShortName>
+                <ProductCategoryRef>29</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="it">7</Text>
+              </PublishedServiceName>
+              <TrainNumber>7297</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:91603::400103</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="it">Lugano, Centro</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:955</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91804::405501</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="it">Pregassona, Piazza di Giro</Text>
+              </DestinationText>
+              <SituationFullRefs>
+                <SituationFullRef>
+                  <siri:ParticipantRef>ski-ems-out-sx_prod</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100754:6b004cc6420db40e968954bb:-1</siri:SituationNumber>
+                </SituationFullRef>
+              </SituationFullRefs>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+      </OJPStopEventDelivery>
+    </siri:ServiceDelivery>
+  </OJPResponse>
+</OJP>

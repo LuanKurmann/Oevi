@@ -9,6 +9,7 @@ import 'package:oevi/features/departures/data/cached_departure_repository.dart';
 import 'package:oevi/features/departures/domain/departure.dart';
 import 'package:oevi/features/departures/domain/departure_board.dart';
 import 'package:oevi/features/departures/domain/departure_repository.dart';
+import 'package:oevi/features/disruptions/domain/disruption.dart';
 import 'package:oevi/features/stops/application/stop_providers.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/transit/application/transit_providers.dart';
@@ -23,11 +24,13 @@ class _Source implements DepartureSource {
   int calls = 0;
 
   @override
-  Future<Result<List<Departure>>> departures(String stopId) async {
+  Future<Result<StopDepartures>> departures(String stopId) async {
     calls++;
     await Future<void>.delayed(Duration.zero);
-    return next;
+    return next.map((list) => (departures: list, disruptions: disruptions));
   }
+
+  List<Disruption> disruptions = const [];
 }
 
 class _Cache implements DepartureCache {

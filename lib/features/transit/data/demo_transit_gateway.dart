@@ -1,16 +1,25 @@
 import 'package:oevi/core/result.dart';
 import 'package:oevi/features/departures/domain/departure.dart';
+import 'package:oevi/features/departures/domain/departure_repository.dart';
 import 'package:oevi/features/nearby/domain/nearby_stop.dart';
 import 'package:oevi/features/stops/domain/geo_point.dart';
 import 'package:oevi/features/stops/domain/name_matching.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
+import 'package:oevi/features/transit/data/demo_disruptions.dart';
 import 'package:oevi/features/transit/domain/transit_gateway.dart';
 
 /// Simulierte Haltestellen und Abfahrten für Builds ohne Fahrplan-Zugang
 /// (kein API-Key). Alles ist erfunden, aber plausibel und deterministisch:
 /// gleiche Uhrzeit → gleiche Tafel. Zwischen 1 und 5 Uhr fährt nichts.
 class DemoTransitGateway implements TransitGateway {
-  new({required this._clock, this.latency = const Duration(milliseconds: 350)});
+  new({
+    required this._clock,
+    this.latency = const Duration(milliseconds: 350),
+    this.language = 'de',
+  });
+
+  /// Sprache der Demo-Störungsmeldungen.
+  final String language;
 
   final DateTime Function() _clock;
 
@@ -47,11 +56,15 @@ class DemoTransitGateway implements TransitGateway {
   }
 
   @override
-  Future<Result<List<Departure>>> departures(String stopId) async {
+  Future<Result<StopDepartures>> departures(String stopId) async {
     await _wait();
     final stop = _stops.where((s) => s.stop.id == stopId).firstOrNull;
-    if (stop == null) return const Result.ok([]);
-    return Result.ok(departuresAt(stop, _clock()));
+    if (stop == null) return const Result.ok((departures: [], disruptions: []));
+    final now = _clock();
+    return Result.ok((
+      departures: departuresAt(stop, now),
+      disruptions: demoDisruptions(stopId, now, language),
+    ));
   }
 
   Future<void> _wait() =>
@@ -59,6 +72,7 @@ class DemoTransitGateway implements TransitGateway {
 
   /// Tafel von [stop] zum Zeitpunkt [now] (sichtbar für Tests).
   static List<Departure> departuresAt(DemoStop stop, DateTime now) {
+    final disruptions = demoDisruptions(stop.stop.id, now, 'de');
     final local = now.toLocal();
     final dayStart = DateTime(local.year, local.month, local.day);
     final from = now.subtract(const Duration(minutes: 1));
@@ -78,7 +92,20 @@ class DemoTransitGateway implements TransitGateway {
           if (planned.isAfter(until)) break;
           if (_isNightBreak(planned)) continue;
           final seed = _hash('${stop.stop.id}|${line.name}|$dir|$k|$dayStart');
-          final dep = _departure(stop, line, dir, destination, planned, seed);
+          final affecting = [
+            for (final d in disruptions)
+              if (d.lines.contains(line.name) && d.isActiveAt(planned.toUtc()))
+                d.id,
+          ];
+          final dep = _departure(
+            stop,
+            line,
+            dir,
+            destination,
+            planned,
+            seed,
+            affecting,
+          );
           if (!dep.hasLeft(now)) result.add(dep);
         }
       }
@@ -99,6 +126,7 @@ class DemoTransitGateway implements TransitGateway {
     String destination,
     DateTime planned,
     int seed,
+    List<String> disruptionIds,
   ) {
     final roll = seed % 100;
     final quay = line.quays.isEmpty
@@ -124,7 +152,7 @@ class DemoTransitGateway implements TransitGateway {
       plannedQuay: quay,
       estimatedQuay: quayChange ? _otherQuay(quay) : null,
       cancelled: cancelled,
-      hasDisruption: cancelled || roll == 92,
+      disruptionIds: disruptionIds,
     );
   }
 

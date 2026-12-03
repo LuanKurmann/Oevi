@@ -15,10 +15,14 @@ import 'package:oevi/features/departures/application/departure_board_controller.
 import 'package:oevi/features/departures/domain/departure.dart';
 import 'package:oevi/features/departures/presentation/departure_tile.dart';
 import 'package:oevi/features/departures/presentation/transit_visuals.dart';
+import 'package:oevi/features/disruptions/domain/disruption.dart';
+import 'package:oevi/features/disruptions/presentation/disruption_sheet.dart';
+import 'package:oevi/features/disruptions/presentation/disruption_visuals.dart';
 import 'package:oevi/features/favorites/application/favorites_controller.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
 import 'package:oevi/features/favorites/presentation/favorite_editor.dart';
 import 'package:oevi/features/favorites/presentation/favorite_messages.dart';
+import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
 
 enum _Action { edit, up, down, remove }
@@ -176,6 +180,14 @@ class FavoriteCard extends ConsumerWidget {
                         now: now,
                         stale: b.isStale,
                         stamp: formatClock(context, b.fetchedAt),
+                        disruption: b
+                            .upcoming(now)
+                            .disruptions
+                            .where((d) => d.isActiveAt(now.toUtc()))
+                            .firstOrNull,
+                        lineModes: {
+                          for (final d in b.departures) d.line: d.mode,
+                        },
                       ),
                       AsyncData(value: Err(:final failure)) => Text(
                         failureTexts(l10n, failure).$1,
@@ -205,6 +217,8 @@ class _Preview extends StatelessWidget {
     required this.now,
     required this.stale,
     required this.stamp,
+    this.disruption,
+    this.lineModes = const {},
   });
 
   final List<Departure> departures;
@@ -212,13 +226,33 @@ class _Preview extends StatelessWidget {
   final bool stale;
   final String stamp;
 
+  /// Laufende Störung an dieser Haltestelle (die wichtigste).
+  final Disruption? disruption;
+  final Map<String, TransitMode> lineModes;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
+    final disruption = this.disruption;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (disruption != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: OeviSpacing.xs),
+            child: _DisruptionHint(
+              disruption: disruption,
+              onTap: () => unawaited(
+                showDisruptionDetail(
+                  context,
+                  disruption,
+                  now: now,
+                  lineModes: lineModes,
+                ),
+              ),
+            ),
+          ),
         if (departures.isEmpty)
           Text(l10n.boardEmptyTitle, style: text.bodyMedium)
         else
@@ -245,6 +279,59 @@ class _Preview extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// Kleiner, antippbarer Störungshinweis auf der Favoriten-Karte.
+class _DisruptionHint extends StatelessWidget {
+  const new({required this.disruption, required this.onTap});
+
+  final Disruption disruption;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final status = context.oeviColors.status;
+    final color = disruption.severe ? status.cancelled : status.delayed;
+    return Semantics(
+      button: true,
+      label: '${causeLabel(l10n, disruption.cause)}: ${disruption.title}',
+      hint: l10n.disruptionOpenHint,
+      excludeSemantics: true,
+      child: Material(
+        color: disruption.severe
+            ? status.cancelledContainer
+            : status.delayedContainer,
+        borderRadius: BorderRadius.circular(OeviRadius.pill),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(OeviRadius.pill),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: OeviSpacing.md),
+              child: Row(
+                children: [
+                  Icon(causeIcon(disruption.cause), size: 18, color: color),
+                  const SizedBox(width: OeviSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      disruption.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.labelLarge
+                          ?.copyWith(color: color, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  Icon(Icons.chevron_right_rounded, size: 20, color: color),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

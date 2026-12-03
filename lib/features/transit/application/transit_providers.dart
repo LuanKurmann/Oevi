@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:oevi/core/providers.dart';
 import 'package:oevi/features/departures/data/cached_departure_repository.dart';
 import 'package:oevi/features/departures/domain/departure_repository.dart';
+import 'package:oevi/features/settings/application/settings_controller.dart';
 import 'package:oevi/features/transit/data/demo_transit_gateway.dart';
 import 'package:oevi/features/transit/data/ojp_transit_gateway.dart';
 import 'package:oevi/features/transit/data/shared_prefs_stores.dart';
@@ -15,9 +16,15 @@ final isDemoModeProvider = Provider<bool>(
 /// Quelle der Fahrplandaten: echte API oder Demo.
 final transitGatewayProvider = Provider<TransitGateway>((ref) {
   if (ref.watch(isDemoModeProvider)) {
-    return DemoTransitGateway(clock: ref.watch(clockProvider));
+    return DemoTransitGateway(
+      clock: ref.watch(clockProvider),
+      language: ref.watch(contentLanguageProvider),
+    );
   }
-  return OjpTransitGateway(ref.watch(ojpClientProvider));
+  return OjpTransitGateway(
+    ref.watch(ojpClientProvider(ref.watch(contentLanguageProvider))),
+    clock: ref.watch(clockProvider),
+  );
 });
 
 /// Offline-Speicher der zuletzt geladenen Tafeln.

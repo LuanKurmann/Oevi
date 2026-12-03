@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oevi/app/router.dart';
 import 'package:oevi/app/routes.dart';
+import 'package:oevi/features/disruptions/presentation/disruption_card.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
 import 'package:oevi/features/nearby/application/nearby_controller.dart';
 import 'package:oevi/features/nearby/domain/location.dart';
@@ -36,6 +37,8 @@ class _RecordedTransport implements OjpTransport {
       final r when r.contains('OJPLocationInformationRequest') => 'lir_zuerich',
       final r when r.contains('ch:1:sloid:76193') => 'ser_zuerich_bellevue',
       final r when r.contains('ch:1:sloid:8464') => 'ser_vitznau',
+      final r when r.contains('ch:1:sloid:91603') => 'ser_lugano_centro_it',
+      final r when r.contains('ch:1:sloid:4300') => 'ser_biel_fr',
       _ => 'ser_zuerich_hb',
     };
     return File('test/screenshots/real_data/$name.xml').readAsStringSync();
@@ -353,5 +356,133 @@ void main() {
     await tester.drag(find.byType(Scrollable).last, const Offset(0, -120));
     await settle(tester);
     await shot('21_darstellung_echtes_wetter');
+  });
+
+  group('Störungen', () {
+    Map<String, Object> favorites() => favoritePrefs([
+      Favorite(
+        stop: demoStop('Bern, Zytglogge'),
+        label: 'Zuhause',
+        emoji: '🏠',
+      ),
+      Favorite(stop: demoStop('Zürich HB'), label: 'Büro', emoji: '💼'),
+      Favorite(stop: demoStop('Luzern, Bahnhofquai')),
+    ]);
+
+    testWidgets('22 Störungen (Demo)', (tester) async {
+      await pumpOeviApp(
+        tester,
+        size: size,
+        devicePixelRatio: dpr,
+        now: DateTime(2026, 12, 3, 7, 42),
+        prefs: favorites(),
+      );
+      await openTab(tester, 'Störungen');
+      await shot('22_stoerungen');
+    });
+
+    testWidgets('23 Störung im Detail (Demo)', (tester) async {
+      await pumpOeviApp(
+        tester,
+        size: size,
+        devicePixelRatio: dpr,
+        now: DateTime(2026, 12, 3, 7, 42),
+        prefs: favorites(),
+      );
+      await openTab(tester, 'Störungen');
+      await tester.tap(find.byType(DisruptionCard).first);
+      await settle(tester);
+      await shot('23_stoerung_detail');
+    });
+
+    testWidgets('24 Abfahrtstafel mit Störung (Demo, dunkel)', (tester) async {
+      final c = await pumpOeviApp(
+        tester,
+        size: size,
+        devicePixelRatio: dpr,
+        now: DateTime(2026, 12, 3, 7, 42),
+        prefs: {'settings.themeMode': 'dark'},
+      );
+      await openTab(tester, 'Suchen');
+      final stop = demoStop('Bern, Zytglogge');
+      unawaited(
+        c.read(routerProvider).push(Routes.searchStop(stop), extra: stop),
+      );
+      await settle(tester);
+      await shot('24_tafel_stoerung_dunkel');
+    });
+  });
+
+  group('Störungen mit Echtdaten (aufgezeichnet)', () {
+    // Aufgezeichnet am 3.12.2026 um 16:17 Uhr (15:17 UTC).
+    final recordedNow = DateTime.utc(2026, 12, 3, 15, 17);
+
+    Future<void> board(
+      WidgetTester tester,
+      Stop stop,
+      String language, {
+      required String name,
+      bool openDetail = false,
+    }) async {
+      final c = await pumpOeviApp(
+        tester,
+        size: size,
+        devicePixelRatio: dpr,
+        now: recordedNow,
+        locale: Locale(language),
+        prefs: {'settings.language': language},
+        overrides: [
+          isDemoModeProvider.overrideWithValue(false),
+          transitGatewayProvider.overrideWithValue(
+            OjpTransitGateway(
+              OjpClient(transport: _RecordedTransport(), language: language),
+              clock: () => recordedNow,
+            ),
+          ),
+        ],
+      );
+      await tester.tap(find.byIcon(Icons.search_rounded).last);
+      await settle(tester);
+      unawaited(
+        c.read(routerProvider).push(Routes.searchStop(stop), extra: stop),
+      );
+      await settle(tester);
+      if (openDetail) {
+        await tester.tap(find.byType(DisruptionCard).first);
+        await settle(tester);
+      }
+      await shot(name);
+    }
+
+    const lugano = Stop(
+      id: 'ch:1:sloid:91603',
+      name: 'Lugano, Centro',
+      modes: [TransitMode.bus],
+    );
+    const biel = Stop(
+      id: 'ch:1:sloid:4300',
+      name: 'Biel/Bienne',
+      modes: [TransitMode.train],
+    );
+
+    testWidgets('25 Lugano, Centro (italienisch)', (tester) async {
+      await board(tester, lugano, 'it', name: '25_echt_lugano_stoerungen_it');
+    });
+
+    testWidgets('26 Lugano, Centro: Detail (italienisch)', (tester) async {
+      await board(
+        tester,
+        lugano,
+        'it',
+        openDetail: true,
+        name: '26_echt_lugano_detail_it',
+      );
+    });
+
+    testWidgets('27 Biel/Bienne: geplante Bauarbeiten (französisch)', (
+      tester,
+    ) async {
+      await board(tester, biel, 'fr', name: '27_echt_biel_bauarbeiten_fr');
+    });
   });
 }

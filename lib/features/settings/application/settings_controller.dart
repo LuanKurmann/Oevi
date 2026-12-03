@@ -1,3 +1,5 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:oevi/core/providers.dart';
 import 'package:oevi/design_system/tokens/tokens.g.dart';
@@ -42,3 +44,19 @@ class SettingsController extends Notifier<AppSettings> {
     await ref.read(settingsRepositoryProvider).save(next);
   }
 }
+
+/// Sprache des Systems (in Tests austauschbar).
+final systemLanguageProvider = Provider<String>(
+  (ref) => PlatformDispatcher.instance.locale.languageCode,
+);
+
+/// Sprache für Inhalte vom Fahrplan (Störungstexte): gewählte App-Sprache,
+/// sonst Systemsprache, sonst Deutsch.
+final contentLanguageProvider = Provider<String>((ref) {
+  final chosen = ref.watch(
+    settingsControllerProvider.select((s) => s.languageCode),
+  );
+  if (chosen != null) return chosen;
+  final system = ref.watch(systemLanguageProvider);
+  return supportedLanguageCodes.contains(system) ? system : 'de';
+});

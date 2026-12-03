@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" width="280" height="220" role="img" aria-labelledby="t">
+<title id="t">Störung: Veranstaltung</title>
+<defs><clipPath id="c"><rect width="280" height="220" rx="28"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="280" height="220" fill="#EAF6FB"/>
+<path d="M0 168 L46 128 L84 152 L132 112 L186 158 L240 126 L280 146 V220 H0Z" fill="#9DB4D3" opacity=".45"/>
+<rect y="178" width="280" height="42" fill="#A8D8A0" opacity=".55"/>
+<g id="track"><rect x="8" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="30" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="52" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="74" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="96" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="118" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="140" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="162" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="184" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="206" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="228" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="250" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="272" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><path d="M0 184 H280" stroke="#6B7A8F" stroke-width="4"/></g>
+<g id="oevi"><g transform="translate(14 129.0) scale(0.5)"><defs><clipPath id="dzStö-body"><path d="M38 34 H184 Q220 34 225 70 V84 Q225 96 213 96 H30 Q20 96 20 86 V48 Q20 34 38 34Z"/></clipPath></defs>
+<ellipse id="shadow" cx="120" cy="110" rx="100" ry="4" fill="#1F2A37" opacity=".12"/>
+<g id="pantograph" fill="none" stroke="#1F2A37" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M104 34 L120 18 L106 6"/><path d="M94 6 H124"/>
+</g>
+<rect id="roof" x="88" y="28" width="40" height="8" rx="4" fill="#0A5A61"/>
+<g id="wheels"><g><circle cx="52" cy="101" r="9" fill="#1F2A37"/><circle cx="52" cy="101" r="3" fill="#8E97B8"/></g><g><circle cx="80" cy="101" r="9" fill="#1F2A37"/><circle cx="80" cy="101" r="3" fill="#8E97B8"/></g><g><circle cx="160" cy="101" r="9" fill="#1F2A37"/><circle cx="160" cy="101" r="3" fill="#8E97B8"/></g><g><circle cx="188" cy="101" r="9" fill="#1F2A37"/><circle cx="188" cy="101" r="3" fill="#8E97B8"/></g></g>
+<g id="body">
+  <path d="M38 34 H184 Q220 34 225 70 V84 Q225 96 213 96 H30 Q20 96 20 86 V48 Q20 34 38 34Z" fill="#0E7C86"/>
+  <g clip-path="url(#dzStö-body)">
+    <rect x="18" y="76" width="210" height="7" fill="#FFA374"/>
+    <rect x="18" y="88" width="210" height="10" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M40 40 H170" stroke="#3FA3AB" stroke-width="3.5" stroke-linecap="round"/>
+  <g id="windows"><rect x="34" y="46" width="30" height="22" rx="7" fill="#EAF7F8"/><rect x="72" y="46" width="30" height="22" rx="7" fill="#EAF7F8"/><rect x="110" y="46" width="30" height="22" rx="7" fill="#EAF7F8"/></g>
+</g>
+<g id="face">
+  <path id="windshield" d="M152 51 Q152 46 157 46 H190 Q212 47 219 72 H157 Q152 72 152 67Z" fill="#EAF7F8"/>
+  <path d="M158 51 Q160 49 166 49" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="eyes"><ellipse cx="197" cy="56" rx="4" ry="5.5" fill="#1F2A37"/><circle cx="198.5" cy="53.5" r="1.6" fill="#fff"/></g>
+  <ellipse id="cheeks" cx="193" cy="66" rx="4.5" ry="3" fill="#F4B6C2"/>
+  <path id="mouth" d="M204 64 Q208 67 211 64" fill="none" stroke="#1F2A37" stroke-width="2.4" stroke-linecap="round"/>
+</g>
+<g id="headlights"><circle cx="221" cy="86" r="4" fill="#FFE29A"/></g>
+</g></g>
+<g id="prop"><g id="garland"><path d="M128 70 Q192 54 256 70" fill="none" stroke="#1F2A37" stroke-width="2"/><path d="M132 70 l8 14 l8 -14" fill="#FFA374"/><path d="M150 66 l8 14 l8 -14" fill="#FFD27A"/><path d="M168 63 l8 14 l8 -14" fill="#F4B6C2"/><path d="M186 62 l8 14 l8 -14" fill="#7CC6C9"/><path d="M204 63 l8 14 l8 -14" fill="#7FBF86"/><path d="M222 66 l8 14 l8 -14" fill="#FFA374"/><path d="M240 70 l8 14 l8 -14" fill="#FFD27A"/></g>
+<g id="tent"><g transform="translate(150 104)">
+  <path d="M46 0 L92 44 V80 H0 V44Z" fill="#fff"/>
+  <path d="M46 0 L0 44 H18Z M46 0 L36 44 H56Z M46 0 L74 44 H92Z" fill="#BE3241"/>
+  <path d="M46 0 V-14" stroke="#1F2A37" stroke-width="3" stroke-linecap="round"/><path d="M46 -14 l14 5 l-14 5Z" fill="#FFD27A"/>
+  <path d="M36 80 V58 Q46 48 56 58 V80Z" fill="#1F2A37"/>
+</g></g>
+<g id="confetti"><rect x="140" y="100" width="5" height="9" rx="1.5" fill="#F4B6C2" transform="rotate(20 140 100)"/><rect x="250" y="96" width="5" height="9" rx="1.5" fill="#7CC6C9" transform="rotate(-30 250 96)"/><rect x="230" y="110" width="5" height="9" rx="1.5" fill="#FFD27A" transform="rotate(45 230 110)"/><rect x="120" y="120" width="5" height="9" rx="1.5" fill="#FFA374" transform="rotate(-10 120 120)"/></g>
+<g id="note"><path d="M118 92 V72 l14 -4 V88" fill="none" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/><circle cx="114" cy="92" r="5" fill="#1F2A37"/><circle cx="128" cy="88" r="5" fill="#1F2A37"/></g></g>
+</g>
+</svg>

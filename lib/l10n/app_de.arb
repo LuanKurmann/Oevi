@@ -735,5 +735,152 @@
   "aboutWeatherSource": "Wetterdaten: Open-Meteo.com (CC BY 4.0), mit Modellen von MeteoSchweiz",
   "@aboutWeatherSource": {
     "description": "Quellenangabe Wetter (CC BY 4.0)"
+  },
+  "disruptionActive": "Gilt jetzt",
+  "@disruptionActive": {
+    "description": "Status: gilt jetzt"
+  },
+  "disruptionActiveUntil": "Gilt jetzt · bis {when}",
+  "@disruptionActiveUntil": {
+    "description": "Status: gilt jetzt bis",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "disruptionPlannedFrom": "Geplant ab {when}",
+  "@disruptionPlannedFrom": {
+    "description": "Status: geplant ab",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "disruptionToday": "heute {time}",
+  "@disruptionToday": {
+    "description": "Zeitpunkt heute",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "disruptionTomorrow": "morgen {time}",
+  "@disruptionTomorrow": {
+    "description": "Zeitpunkt morgen",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "disruptionCauseConstruction": "Bauarbeiten",
+  "@disruptionCauseConstruction": {
+    "description": "Ursache"
+  },
+  "disruptionCauseWeather": "Wetter",
+  "@disruptionCauseWeather": {
+    "description": "Ursache"
+  },
+  "disruptionCauseTechnical": "Technische Störung",
+  "@disruptionCauseTechnical": {
+    "description": "Ursache"
+  },
+  "disruptionCauseAccident": "Unfall",
+  "@disruptionCauseAccident": {
+    "description": "Ursache"
+  },
+  "disruptionCauseEvent": "Veranstaltung",
+  "@disruptionCauseEvent": {
+    "description": "Ursache"
+  },
+  "disruptionCauseOther": "Störung",
+  "@disruptionCauseOther": {
+    "description": "Ursache"
+  },
+  "disruptionPlanned": "Geplant",
+  "@disruptionPlanned": {
+    "description": "Art: geplant"
+  },
+  "disruptionUnplanned": "Unvorhergesehen",
+  "@disruptionUnplanned": {
+    "description": "Art: unvorhergesehen"
+  },
+  "disruptionReason": "Grund",
+  "@disruptionReason": {
+    "description": "Abschnitt"
+  },
+  "disruptionConsequence": "Was heisst das?",
+  "@disruptionConsequence": {
+    "description": "Abschnitt"
+  },
+  "disruptionRecommendation": "Empfehlung",
+  "@disruptionRecommendation": {
+    "description": "Abschnitt"
+  },
+  "disruptionDescription": "Details",
+  "@disruptionDescription": {
+    "description": "Abschnitt"
+  },
+  "disruptionDuration": "Dauer",
+  "@disruptionDuration": {
+    "description": "Abschnitt"
+  },
+  "disruptionLines": "Betroffene Linien",
+  "@disruptionLines": {
+    "description": "Abschnitt"
+  },
+  "disruptionStops": "Betroffene Haltestellen",
+  "@disruptionStops": {
+    "description": "Abschnitt"
+  },
+  "disruptionMoreStops": "+{count} weitere",
+  "@disruptionMoreStops": {
+    "description": "Weitere Haltestellen",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "disruptionAffects": "Betrifft {names}",
+  "@disruptionAffects": {
+    "description": "Betrifft Favoriten",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "disruptionOpenHint": "Details zur Störung",
+  "@disruptionOpenHint": {
+    "description": "Screenreader: Hinweis"
+  },
+  "disruptionsNoFavoritesTitle": "Noch nichts zu beobachten",
+  "@disruptionsNoFavoritesTitle": {
+    "description": "Leerzustand ohne Favoriten"
+  },
+  "disruptionsNoFavoritesMessage": "Speichere Haltestellen als Favoriten, dann meldet Övi hier Störungen auf deinen Wegen.",
+  "@disruptionsNoFavoritesMessage": {
+    "description": "Leerzustand ohne Favoriten"
+  },
+  "disruptionsSourceHint": "Övi zeigt Meldungen zu den nächsten Abfahrten an deinen Lieblingshaltestellen.",
+  "@disruptionsSourceHint": {
+    "description": "Hinweis zur Datenlage"
+  },
+  "disruptionsLoading": "Övi schaut nach Störungen …",
+  "@disruptionsLoading": {
+    "description": "Laden"
+  },
+  "disruptionsBadge": "{count, plural, =1{1 Störung} other{{count} Störungen}}",
+  "@disruptionsBadge": {
+    "description": "Screenreader: Zahl am Tab",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

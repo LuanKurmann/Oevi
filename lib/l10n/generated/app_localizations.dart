@@ -977,6 +977,174 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Wetterdaten: Open-Meteo.com (CC BY 4.0), mit Modellen von MeteoSchweiz'**
   String get aboutWeatherSource;
+
+  /// Status: gilt jetzt
+  ///
+  /// In de, this message translates to:
+  /// **'Gilt jetzt'**
+  String get disruptionActive;
+
+  /// Status: gilt jetzt bis
+  ///
+  /// In de, this message translates to:
+  /// **'Gilt jetzt · bis {when}'**
+  String disruptionActiveUntil(String when);
+
+  /// Status: geplant ab
+  ///
+  /// In de, this message translates to:
+  /// **'Geplant ab {when}'**
+  String disruptionPlannedFrom(String when);
+
+  /// Zeitpunkt heute
+  ///
+  /// In de, this message translates to:
+  /// **'heute {time}'**
+  String disruptionToday(String time);
+
+  /// Zeitpunkt morgen
+  ///
+  /// In de, this message translates to:
+  /// **'morgen {time}'**
+  String disruptionTomorrow(String time);
+
+  /// Ursache
+  ///
+  /// In de, this message translates to:
+  /// **'Bauarbeiten'**
+  String get disruptionCauseConstruction;
+
+  /// Ursache
+  ///
+  /// In de, this message translates to:
+  /// **'Wetter'**
+  String get disruptionCauseWeather;
+
+  /// Ursache
+  ///
+  /// In de, this message translates to:
+  /// **'Technische Störung'**
+  String get disruptionCauseTechnical;
+
+  /// Ursache
+  ///
+  /// In de, this message translates to:
+  /// **'Unfall'**
+  String get disruptionCauseAccident;
+
+  /// Ursache
+  ///
+  /// In de, this message translates to:
+  /// **'Veranstaltung'**
+  String get disruptionCauseEvent;
+
+  /// Ursache
+  ///
+  /// In de, this message translates to:
+  /// **'Störung'**
+  String get disruptionCauseOther;
+
+  /// Art: geplant
+  ///
+  /// In de, this message translates to:
+  /// **'Geplant'**
+  String get disruptionPlanned;
+
+  /// Art: unvorhergesehen
+  ///
+  /// In de, this message translates to:
+  /// **'Unvorhergesehen'**
+  String get disruptionUnplanned;
+
+  /// Abschnitt
+  ///
+  /// In de, this message translates to:
+  /// **'Grund'**
+  String get disruptionReason;
+
+  /// Abschnitt
+  ///
+  /// In de, this message translates to:
+  /// **'Was heisst das?'**
+  String get disruptionConsequence;
+
+  /// Abschnitt
+  ///
+  /// In de, this message translates to:
+  /// **'Empfehlung'**
+  String get disruptionRecommendation;
+
+  /// Abschnitt
+  ///
+  /// In de, this message translates to:
+  /// **'Details'**
+  String get disruptionDescription;
+
+  /// Abschnitt
+  ///
+  /// In de, this message translates to:
+  /// **'Dauer'**
+  String get disruptionDuration;
+
+  /// Abschnitt
+  ///
+  /// In de, this message translates to:
+  /// **'Betroffene Linien'**
+  String get disruptionLines;
+
+  /// Abschnitt
+  ///
+  /// In de, this message translates to:
+  /// **'Betroffene Haltestellen'**
+  String get disruptionStops;
+
+  /// Weitere Haltestellen
+  ///
+  /// In de, this message translates to:
+  /// **'+{count} weitere'**
+  String disruptionMoreStops(int count);
+
+  /// Betrifft Favoriten
+  ///
+  /// In de, this message translates to:
+  /// **'Betrifft {names}'**
+  String disruptionAffects(String names);
+
+  /// Screenreader: Hinweis
+  ///
+  /// In de, this message translates to:
+  /// **'Details zur Störung'**
+  String get disruptionOpenHint;
+
+  /// Leerzustand ohne Favoriten
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nichts zu beobachten'**
+  String get disruptionsNoFavoritesTitle;
+
+  /// Leerzustand ohne Favoriten
+  ///
+  /// In de, this message translates to:
+  /// **'Speichere Haltestellen als Favoriten, dann meldet Övi hier Störungen auf deinen Wegen.'**
+  String get disruptionsNoFavoritesMessage;
+
+  /// Hinweis zur Datenlage
+  ///
+  /// In de, this message translates to:
+  /// **'Övi zeigt Meldungen zu den nächsten Abfahrten an deinen Lieblingshaltestellen.'**
+  String get disruptionsSourceHint;
+
+  /// Laden
+  ///
+  /// In de, this message translates to:
+  /// **'Övi schaut nach Störungen …'**
+  String get disruptionsLoading;
+
+  /// Screenreader: Zahl am Tab
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Störung} other{{count} Störungen}}'**
+  String disruptionsBadge(int count);
 }
 
 class _AppLocalizationsDelegate

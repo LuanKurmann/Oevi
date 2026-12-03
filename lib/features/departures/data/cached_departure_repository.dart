@@ -56,7 +56,8 @@ class CachedDepartureRepository {
       case Ok(:final value):
         final board = DepartureBoard(
           stopId: stopId,
-          departures: value,
+          departures: value.departures,
+          disruptions: value.disruptions,
           fetchedAt: now.toUtc(),
         );
         _memory[stopId] = board;

@@ -49,6 +49,34 @@ void main() {
     handle.dispose();
   });
 
+  for (final dark in [false, true]) {
+    testWidgets(
+      'Störungen und Detailblatt erfüllen die Richtlinien${dark ? ' (dunkel)' : ''}',
+      (tester) async {
+        final handle = tester.ensureSemantics();
+        await pumpOeviApp(
+          tester,
+          prefs: {
+            ...favoritePrefs([
+              Favorite(stop: demoStop('Bern, Zytglogge')),
+              Favorite(stop: demoStop('Zürich HB')),
+            ]),
+            if (dark) 'settings.themeMode': 'dark',
+          },
+        );
+        // Heute mit Störungshinweis auf der Karte.
+        await expectGuidelines(tester);
+        await tester.tap(find.text('Störungen').last);
+        await settle(tester);
+        await expectGuidelines(tester);
+        await tester.tap(find.bySemanticsLabel(RegExp('^Veranstaltung')));
+        await settle(tester);
+        await expectGuidelines(tester);
+        handle.dispose();
+      },
+    );
+  }
+
   testWidgets('Darstellung erfüllt die Richtlinien', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpOeviApp(tester);

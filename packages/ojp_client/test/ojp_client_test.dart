@@ -112,4 +112,20 @@ void main() {
     expect(c.language, 'de');
     expect(c.coordinateDecimals, 3);
   });
+
+  test(
+    'stopEvents liefert Meldungen und fragt in der Client-Sprache',
+    () async {
+      final t = FakeTransport(fixture('real_ser_lugano_situations_it.xml'));
+      final c = OjpClient(transport: t, language: 'it');
+      final e = await c.stopEvents('ch:1:sloid:91603');
+      expect(e.situations, hasLength(2));
+      expect(e.departures, hasLength(4));
+      expect(t.requests.single, contains('<siri:Language>it</siri:Language>'));
+      t.response = fixture('real_lir_zuerich_hb.xml');
+      await c.searchStops('Lugano');
+      await c.stopsNear(GeoPosition(latitude: 46, longitude: 8.9));
+      expect(t.requests.skip(1).every((r) => r.contains('>it<')), isTrue);
+    },
+  );
 }

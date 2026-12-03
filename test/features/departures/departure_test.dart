@@ -31,7 +31,7 @@ Departure dep({
     plannedQuay: quay,
     estimatedQuay: newQuay,
     cancelled: cancelled,
-    hasDisruption: disruption,
+    disruptionIds: disruption ? const ['s1'] : const [],
   );
 }
 

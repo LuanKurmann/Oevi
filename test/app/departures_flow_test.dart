@@ -6,6 +6,7 @@ import 'package:oevi/core/failure.dart';
 import 'package:oevi/core/result.dart';
 import 'package:oevi/features/departures/domain/departure.dart';
 import 'package:oevi/features/departures/domain/departure_board.dart';
+import 'package:oevi/features/departures/domain/departure_repository.dart';
 import 'package:oevi/features/departures/presentation/departure_board_screen.dart';
 import 'package:oevi/features/departures/presentation/departure_tile.dart';
 import 'package:oevi/features/favorites/application/favorites_controller.dart';
@@ -27,7 +28,7 @@ class _FailingGateway implements TransitGateway {
   final bool searchWorks;
 
   @override
-  Future<Result<List<Departure>>> departures(String stopId) async =>
+  Future<Result<StopDepartures>> departures(String stopId) async =>
       Result.err(failure);
 
   @override
@@ -185,7 +186,7 @@ void main() {
           estimatedTime: fixedNow.toUtc().add(const Duration(minutes: 6)),
           plannedQuay: 'A',
           estimatedQuay: 'B',
-          hasDisruption: true,
+          disruptionIds: const ['s1'],
         ),
         Departure(
           id: 'y',

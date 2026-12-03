@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oevi/core/failure.dart';
 import 'package:oevi/core/result.dart';
-import 'package:oevi/features/departures/domain/departure.dart';
+import 'package:oevi/features/departures/domain/departure_repository.dart';
 import 'package:oevi/features/departures/presentation/departure_board_screen.dart';
 import 'package:oevi/features/nearby/application/nearby_controller.dart';
 import 'package:oevi/features/nearby/domain/location.dart';
@@ -45,7 +45,7 @@ class _Gateway implements TransitGateway {
       _demo.searchStops(query);
 
   @override
-  Future<Result<List<Departure>>> departures(String stopId) =>
+  Future<Result<StopDepartures>> departures(String stopId) =>
       _demo.departures(stopId);
 }
 

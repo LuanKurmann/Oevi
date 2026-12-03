@@ -24,8 +24,14 @@ class _FakeTransport implements OjpTransport {
 String _fixture(String name) =>
     File('packages/ojp_client/test/fixtures/$name').readAsStringSync();
 
+/// Zeitpunkt der aufgezeichneten Antworten (3.12.2026, ca. 12 Uhr).
+final _recorded = DateTime.utc(2026, 12, 3, 11);
+
 OjpTransitGateway _gateway(Future<String> Function() reply) =>
-    OjpTransitGateway(OjpClient(transport: _FakeTransport(reply)));
+    OjpTransitGateway(
+      OjpClient(transport: _FakeTransport(reply)),
+      clock: () => _recorded,
+    );
 
 void main() {
   test('Haltestellensuche wird übersetzt', () async {
@@ -38,7 +44,7 @@ void main() {
 
   test('Abfahrten werden übersetzt', () async {
     final g = _gateway(() async => _fixture('ser_bern.xml'));
-    final list = (await g.departures('8507000')).valueOrNull!;
+    final list = (await g.departures('8507000')).valueOrNull!.departures;
     expect(list, isNotEmpty);
     expect(list.first.line, isNotEmpty);
     expect(list.first.mode, isNot(TransitMode.other));
@@ -113,7 +119,7 @@ void main() {
     test('Schiffe und Bergbahnen mit lesbarem Liniennamen', () async {
       final ships = (await _gateway(
         () async => _fixture('real_ser_vitznau.xml'),
-      ).departures('ch:1:sloid:8464')).valueOrNull!;
+      ).departures('ch:1:sloid:8464')).valueOrNull!.departures;
       expect(ships.map((d) => (d.line, d.mode)).toSet(), {
         ('BAT', TransitMode.ship),
         ('CC', TransitMode.cogwheel),
@@ -123,7 +129,7 @@ void main() {
     test('Gleis-Präzisierung ist keine Gleisänderung', () async {
       final list = (await _gateway(
         () async => _fixture('real_ser_zuerich_hb.xml'),
-      ).departures('ch:1:sloid:3000')).valueOrNull!;
+      ).departures('ch:1:sloid:3000')).valueOrNull!.departures;
       final s5 = list.firstWhere((d) => d.line == 'S5');
       expect((s5.plannedQuay, s5.estimatedQuay), ('43/44', '43'));
       expect(s5.quayChanged, isFalse);
@@ -133,11 +139,11 @@ void main() {
     test('Ausfall und Störung kommen in der App an', () async {
       final geneve = (await _gateway(
         () async => _fixture('real_ser_geneve.xml'),
-      ).departures('ch:1:sloid:1008')).valueOrNull!;
+      ).departures('ch:1:sloid:1008')).valueOrNull!.departures;
       expect(geneve.where((d) => d.cancelled), hasLength(1));
       final lugano = (await _gateway(
         () async => _fixture('real_ser_lugano_centro.xml'),
-      ).departures('ch:1:sloid:91603')).valueOrNull!;
+      ).departures('ch:1:sloid:91603')).valueOrNull!.departures;
       expect(lugano.where((d) => d.hasDisruption).map((d) => d.line), ['461']);
     });
   });

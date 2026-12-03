@@ -22,7 +22,11 @@ class OjpRequestBuilder {
   static const int maxRadiusMeters = 5000;
 
   /// Haltestellensuche per Name.
-  String locationsByName(String query, {int maxResults = 10}) {
+  String locationsByName(
+    String query, {
+    int maxResults = 10,
+    String? language,
+  }) {
     final q = query.trim();
     if (q.isEmpty) {
       throw ArgumentError.value(query, 'query', 'darf nicht leer sein');
@@ -36,7 +40,7 @@ class OjpRequestBuilder {
         },
       );
       _stopRestrictions(b, maxResults);
-    });
+    }, language: language);
   }
 
   /// Haltestellen im Umkreis von [radiusMeters] um [position].
@@ -47,6 +51,7 @@ class OjpRequestBuilder {
     GeoPosition position, {
     int radiusMeters = 500,
     int maxResults = 10,
+    String? language,
   }) {
     RangeError.checkValueInInterval(
       radiusMeters,
@@ -88,7 +93,7 @@ class OjpRequestBuilder {
         },
       );
       _stopRestrictions(b, maxResults);
-    });
+    }, language: language);
   }
 
   /// Abfahrten an der Haltestelle [stopPlaceRef] ab [from] (Standard: jetzt).
@@ -97,6 +102,7 @@ class OjpRequestBuilder {
     DateTime? from,
     int maxResults = 20,
     bool realtime = true,
+    String? language,
   }) {
     final ref = stopPlaceRef.trim();
     if (ref.isEmpty) {
@@ -134,10 +140,16 @@ class OjpRequestBuilder {
               ..element('UseRealtimeData', nest: realtime ? 'full' : 'none');
           },
         );
-    });
+    }, language: language);
   }
 
-  String _envelope(String requestName, void Function(XmlBuilder) body) {
+  /// [language] (z. B. `fr`) steuert die Sprache der Texte, vor allem der
+  /// Störungsmeldungen. Ohne Angabe antwortet die API auf Deutsch.
+  String _envelope(
+    String requestName,
+    void Function(XmlBuilder) body, {
+    String? language,
+  }) {
     final now = formatOjpTimestamp(_clock());
     final b = XmlBuilder()..processing('xml', 'version="1.0" encoding="UTF-8"');
     b.element(
@@ -154,6 +166,14 @@ class OjpRequestBuilder {
             b.element(
               'siri:ServiceRequest',
               nest: () {
+                if (language != null && language.trim().isNotEmpty) {
+                  b.element(
+                    'siri:ServiceRequestContext',
+                    nest: () {
+                      b.element('siri:Language', nest: language.trim());
+                    },
+                  );
+                }
                 b
                   ..element('siri:RequestTimestamp', nest: now)
                   ..element('siri:RequestorRef', nest: requestorRef)

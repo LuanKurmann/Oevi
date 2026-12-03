@@ -159,4 +159,27 @@ void main() {
       '2026-01-02T03:04:05Z',
     );
   });
+
+  test('Sprache für Texte und Störungsmeldungen', () {
+    final b = OjpRequestBuilder(clock: () => DateTime.utc(2026, 12, 3));
+    final fr = b.departures('8507000', language: 'fr');
+    expect(
+      fr,
+      contains(
+        '<siri:ServiceRequestContext>\n'
+        '        <siri:Language>fr</siri:Language>',
+      ),
+    );
+    // Der Kontext steht vor dem Zeitstempel (Schema-Reihenfolge).
+    expect(
+      fr.indexOf('ServiceRequestContext'),
+      lessThan(fr.indexOf('RequestTimestamp')),
+    );
+    expect(b.departures('8507000'), isNot(contains('ServiceRequestContext')));
+    expect(
+      b.locationsByName('Bern', language: ' '),
+      isNot(contains('Language')),
+    );
+    expect(b.locationsByName('Bern', language: 'it'), contains('>it<'));
+  });
 }

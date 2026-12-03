@@ -1,19 +1,29 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:oevi/features/disruptions/application/disruption_providers.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
 
 /// Grundgerüst mit Tab-Leiste.
-class HomeShell extends StatelessWidget {
+class HomeShell extends ConsumerWidget {
   const new({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    // Zahl der laufenden Störungen an Lieblingshaltestellen.
+    final active = ref.watch(activeDisruptionCountProvider);
+    Widget withBadge(Widget icon) => active == 0
+        ? icon
+        : Semantics(
+            label: l10n.disruptionsBadge(active),
+            child: Badge(label: Text('$active'), child: icon),
+          );
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: NavigationBar(
@@ -37,8 +47,8 @@ class HomeShell extends StatelessWidget {
             label: l10n.navSearch,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.warning_amber_rounded),
-            selectedIcon: const Icon(Icons.warning_rounded),
+            icon: withBadge(const Icon(Icons.warning_amber_rounded)),
+            selectedIcon: withBadge(const Icon(Icons.warning_rounded)),
             label: l10n.navDisruptions,
           ),
           NavigationDestination(

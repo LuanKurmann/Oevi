@@ -43,6 +43,7 @@ flutter:
     - design/assets/pictograms/
     - design/assets/scenes/
     - design/assets/empty_states/
+    - design/assets/disruptions/
 
   fonts:
     - family: Nunito

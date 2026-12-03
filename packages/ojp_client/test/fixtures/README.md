@@ -31,6 +31,12 @@ wenige Ergebnisse. Der API-Key steht nirgends drin.
 | `real_ser_lugano_centro.xml` | Bus mit Störungsbezug und `Situations` |
 | `real_ser_bern_zytglogge.xml` | Tram und Bus mit Kanten |
 | `real_ser_unknown_stop.xml` | unbekannte ID → `STOPEVENT_NOEVENTFOUND` |
+| `real_ser_biel_situations_fr.xml` | Störungsmeldungen auf Französisch, darunter eine abgelaufene ohne Text, auf die alle Abfahrten verweisen |
+| `real_ser_lugano_situations_it.xml` | Störungen auf Italienisch: Ersatzhaltestelle, Veranstaltung mit `undefinedAlertCause` |
+| `real_ser_bern_situations_de.xml` | geplante Bauarbeiten (deutsch) |
+
+In den Störungs-Fixtures sind die betroffenen Haltestellen auf drei pro
+Linie gekürzt.
 
 Jeder Fehler, der in der Praxis auftritt, bekommt eine eigene Fixture.
 Tests laufen nie gegen das echte Netz.

@@ -546,4 +546,110 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get aboutWeatherSource =>
       'Données météo : Open-Meteo.com (CC BY 4.0), avec les modèles de MétéoSuisse';
+
+  @override
+  String get disruptionActive => 'En cours';
+
+  @override
+  String disruptionActiveUntil(String when) {
+    return 'En cours · jusqu’à $when';
+  }
+
+  @override
+  String disruptionPlannedFrom(String when) {
+    return 'Prévu dès $when';
+  }
+
+  @override
+  String disruptionToday(String time) {
+    return 'aujourd’hui $time';
+  }
+
+  @override
+  String disruptionTomorrow(String time) {
+    return 'demain $time';
+  }
+
+  @override
+  String get disruptionCauseConstruction => 'Travaux';
+
+  @override
+  String get disruptionCauseWeather => 'Météo';
+
+  @override
+  String get disruptionCauseTechnical => 'Dérangement technique';
+
+  @override
+  String get disruptionCauseAccident => 'Accident';
+
+  @override
+  String get disruptionCauseEvent => 'Manifestation';
+
+  @override
+  String get disruptionCauseOther => 'Perturbation';
+
+  @override
+  String get disruptionPlanned => 'Planifié';
+
+  @override
+  String get disruptionUnplanned => 'Imprévu';
+
+  @override
+  String get disruptionReason => 'Cause';
+
+  @override
+  String get disruptionConsequence => 'Qu’est-ce que ça change ?';
+
+  @override
+  String get disruptionRecommendation => 'Recommandation';
+
+  @override
+  String get disruptionDescription => 'Détails';
+
+  @override
+  String get disruptionDuration => 'Durée';
+
+  @override
+  String get disruptionLines => 'Lignes concernées';
+
+  @override
+  String get disruptionStops => 'Arrêts concernés';
+
+  @override
+  String disruptionMoreStops(int count) {
+    return '+$count autres';
+  }
+
+  @override
+  String disruptionAffects(String names) {
+    return 'Concerne $names';
+  }
+
+  @override
+  String get disruptionOpenHint => 'Détails de la perturbation';
+
+  @override
+  String get disruptionsNoFavoritesTitle => 'Rien à surveiller pour l’instant';
+
+  @override
+  String get disruptionsNoFavoritesMessage =>
+      'Enregistre des arrêts en favoris, et Övi te signalera ici les perturbations sur tes trajets.';
+
+  @override
+  String get disruptionsSourceHint =>
+      'Övi affiche les avis concernant les prochains départs de tes arrêts favoris.';
+
+  @override
+  String get disruptionsLoading => 'Övi cherche des perturbations …';
+
+  @override
+  String disruptionsBadge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count perturbations',
+      one: '1 perturbation',
+    );
+    return '$_temp0';
+  }
 }

@@ -5,6 +5,7 @@ library;
 export 'src/models/departure.dart';
 export 'src/models/geo_position.dart';
 export 'src/models/ojp_exception.dart';
+export 'src/models/situation.dart';
 export 'src/models/stop_place.dart';
 export 'src/models/transport_mode.dart';
 export 'src/ojp_client.dart';

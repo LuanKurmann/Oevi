@@ -48,7 +48,7 @@ void main() {
       );
       addTearDown(container.dispose);
       expect(container.read(ojpTransportProvider), isA<HttpOjpTransport>());
-      expect(container.read(ojpClientProvider), isA<OjpClient>());
+      expect(container.read(ojpClientProvider('fr')).language, 'fr');
       expect(container.read(clockProvider)(), isA<DateTime>());
     });
   });
