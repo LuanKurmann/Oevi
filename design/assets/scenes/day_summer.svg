@@ -25,6 +25,7 @@
 <g id="lake"><path d="M0 178 Q120 170 230 176 T390 178 V190 H0Z" fill="#7CC6C9"/>
   <path d="M40 182 h26 M150 180 h18 M300 182 h22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
 <g id="town">
+<g id="chimneys"><rect x="306.5" y="127" width="5" height="10" rx="1" fill="#9A8478"/><rect x="368.5" y="132" width="5" height="10" rx="1" fill="#9A8478"/></g>
 <rect x="262" y="150" width="26" height="28" rx="2" fill="#F6E7CF"/>
 <path d="M259 151 L275.0 136 L291 151Z" fill="#EE8C6E" stroke="#EE8C6E" stroke-width="2" stroke-linejoin="round"/>
 <rect x="271.0" y="157" width="8" height="8" rx="1.5" fill="#8CCBEB"/>
@@ -41,11 +42,17 @@
 <path d="M237 129 L247 106 L257 129Z" fill="#EE8C6E" stroke="#EE8C6E" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="247" cy="140" r="4" fill="#8CCBEB"/>
 </g>
+<g id="stop">
+  <path d="M258 199 V172" stroke="#6B7A8F" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="258" cy="167" r="5.6" fill="#2E8B57" stroke="#fff" stroke-width="1.2"/>
+  <path d="M256 164.4 V169.6 M260 164.4 V169.6 M256 167 H260" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>
+</g>
 <g id="track">
   <rect x="0" y="188" width="390" height="32" fill="#7FBF86"/>
   <rect x="4" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="26" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="48" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="70" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="92" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="114" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="136" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="158" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="180" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="202" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="224" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="246" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="268" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="290" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="312" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="334" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="356" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="378" y="199" width="10" height="6" rx="2" fill="#B79B7A"/>
   <rect x="0" y="198" width="390" height="3.5" rx="1.5" fill="#6B7A8F"/>
 </g>
+<g id="catenary" stroke="#6B7A8F" stroke-linecap="round" fill="none"><path d="M64 199 V140" stroke-width="2.4"/><path d="M64 143 H73" stroke-width="1.4"/><path d="M194 199 V140" stroke-width="2.4"/><path d="M194 143 H203" stroke-width="1.4"/><path d="M324 199 V140" stroke-width="2.4"/><path d="M324 143 H333" stroke-width="1.4"/><path d="M-66 144 Q-1.0 148 64 144 M64 144 Q129.0 148 194 144 M194 144 Q259.0 148 324 144 M324 144 Q390.0 148 456 144 " stroke-width=".8" opacity=".7"/><path d="M-40 146.6 V150.2M-14 146.6 V150.2M12 146.6 V150.2M38 146.6 V150.2M64 146.6 V150.2M90 146.6 V150.2M116 146.6 V150.2M142 146.6 V150.2M168 146.6 V150.2M194 146.6 V150.2M220 146.6 V150.2M246 146.6 V150.2M272 146.6 V150.2M298 146.6 V150.2M324 146.6 V150.2M350 146.6 V150.2M376 146.6 V150.2" stroke-width=".5" opacity=".5"/><path d="M0 150.2 H390" stroke-width=".9"/></g>
 <g id="oevi"><g transform="translate(140 147.4) scale(0.46)"><defs><clipPath id="sd-body"><path d="M38 34 H184 Q220 34 225 70 V84 Q225 96 213 96 H30 Q20 96 20 86 V48 Q20 34 38 34Z"/></clipPath></defs>
 <ellipse id="shadow" cx="120" cy="110" rx="100" ry="4" fill="#1F2A37" opacity=".12"/>
 <g id="pantograph" fill="none" stroke="#1F2A37" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">

@@ -6,10 +6,11 @@ abstract final class OeviAssets {
 
   static String scene(String name) => '$_base/scenes/$name.svg';
 
-  /// Szene ohne Övi (Övi wird in der App als eigene Ebene animiert).
-  static String sceneBackground(String name) => '$_base/scenes/${name}_bg.svg';
+  /// Nur die Landschaft der Szene (transparenter Himmel, ohne Wetter und
+  /// Övi) – die App animiert die übrigen Ebenen.
+  static String sceneLand(String name) => '$_base/scenes/${name}_land.svg';
 
-  /// Övi in Seitenansicht in der gewählten Akzentfarbe.
+  /// Övi in Seitenansicht (Wagenkasten ohne Räder) in der Akzentfarbe.
   static String mascotSide(String mood, OeviAccent accent) =>
       '$_base/mascot/side/oevi_side_${mood}_${accent.id}.svg';
 

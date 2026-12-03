@@ -6,7 +6,7 @@
   <path d="M104 34 L120 18 L106 6"/><path d="M94 6 H124"/>
 </g>
 <rect id="roof" x="88" y="28" width="40" height="8" rx="4" fill="#1F5C9E"/>
-<g id="wheels"><g><circle cx="52" cy="101" r="9" fill="#1F2A37"/><circle cx="52" cy="101" r="3" fill="#8E97B8"/></g><g><circle cx="80" cy="101" r="9" fill="#1F2A37"/><circle cx="80" cy="101" r="3" fill="#8E97B8"/></g><g><circle cx="160" cy="101" r="9" fill="#1F2A37"/><circle cx="160" cy="101" r="3" fill="#8E97B8"/></g><g><circle cx="188" cy="101" r="9" fill="#1F2A37"/><circle cx="188" cy="101" r="3" fill="#8E97B8"/></g></g>
+
 <g id="body">
   <path d="M38 34 H184 Q220 34 225 70 V84 Q225 96 213 96 H30 Q20 96 20 86 V48 Q20 34 38 34Z" fill="#2F7FD3"/>
   <g clip-path="url(#s-worried-body)">

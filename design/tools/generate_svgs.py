@@ -150,7 +150,7 @@ def mascot_svg(mood: str, accent_key: str) -> str:
     return svg(200, 200, mascot(mood, acc), MOODS[mood])
 
 
-def mascot_side(mood: str, accent: dict, uid: str = "ms") -> str:
+def mascot_side(mood: str, accent: dict, uid: str = "ms", wheels_on: bool = True) -> str:
     """Övi in Seitenansicht, fährt nach rechts (für Szenen mit Gleisen).
 
     Lokales Koordinatensystem 240 × 112, Radunterkante auf y = 110.
@@ -195,7 +195,7 @@ def mascot_side(mood: str, accent: dict, uid: str = "ms") -> str:
   <path d="M104 34 L120 18 L106 6"/><path d="M94 6 H124"/>
 </g>
 <rect id="roof" x="88" y="28" width="40" height="8" rx="4" fill="{shade}"/>
-<g id="wheels">{wheels}</g>
+{f'<g id="wheels">{wheels}</g>' if wheels_on else ""}
 <g id="body">
   <path d="{body_path}" fill="{body_c}"/>
   <g clip-path="url(#{uid}-body)">
@@ -222,8 +222,9 @@ STOP_X = 140
 
 
 def mascot_side_svg(mood: str, accent_key: str) -> str:
+    """Wagenkasten ohne Räder – die App zeichnet die Räder drehend dazu."""
     acc = TOKENS["accents"]["options"][accent_key]
-    return svg(240, 112, mascot_side(mood, acc, f"s-{mood}"), MOODS[mood] + " (Seitenansicht)")
+    return svg(240, 112, mascot_side(mood, acc, f"s-{mood}", wheels_on=False), MOODS[mood] + " (Seitenansicht)")
 
 
 def scene_mascot(x: float, rail_top: float, scale: float, mood: str, uid: str) -> str:
@@ -316,9 +317,17 @@ def mountains(fill: str, dark: str, snow: str) -> str:
 </g>'''
 
 
-def houses(wall_a: str, wall_b: str, roof: str, roof_b: str, window: str, glow: bool) -> str:
+# Kamin-Öffnungen (x, y oben) – Rauch steigt in der App hier auf.
+# Muss mit `SceneLayout.chimneys` in lib/features/oevi_world/domain/scene_layout.dart übereinstimmen.
+CHIMNEYS = [(309, 127), (371, 132)]
+
+
+def houses(wall_a: str, wall_b: str, roof: str, roof_b: str, window: str, glow: bool, chimney: str = "#9A8478") -> str:
     glow_f = ' filter="url(#glow)"' if glow else ""
     out = ['<g id="town">']
+    out.append('<g id="chimneys">' + "".join(
+        f'<rect x="{cx - 2.5}" y="{cy}" width="5" height="10" rx="1" fill="{chimney}"/>' for cx, cy in CHIMNEYS
+    ) + "</g>")
     spots = [(262, 150, 26, 28, wall_a, roof), (292, 142, 22, 36, wall_b, roof_b), (318, 152, 30, 26, wall_a, roof_b), (352, 146, 24, 32, wall_b, roof)]
     for x, y, w, h, wall, r in spots:
         out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="{wall}"/>')
@@ -332,6 +341,40 @@ def houses(wall_a: str, wall_b: str, roof: str, roof_b: str, window: str, glow: 
     return "\n".join(out)
 
 
+# Fahrdraht-Höhe: Der Stromabnehmer von Övi berührt ihn (Oberkante 147,4 + 6 × 0,46).
+WIRE_Y = 150.2
+
+
+def catenary(color: str) -> str:
+    """Fahrleitung: Masten mit Ausleger, Tragseil mit Durchhang, Fahrdraht."""
+    poles = [64, 194, 324]
+    out = [f'<g id="catenary" stroke="{color}" stroke-linecap="round" fill="none">']
+    for x in poles:
+        out.append(f'<path d="M{x} 199 V140" stroke-width="2.4"/>')
+        out.append(f'<path d="M{x} 143 H{x + 9}" stroke-width="1.4"/>')
+    span = [-66] + poles + [456]
+    messenger = "".join(
+        f'M{a} 144 Q{(a + b) / 2} 148 {b} 144 ' for a, b in zip(span, span[1:])
+    )
+    out.append(f'<path d="{messenger}" stroke-width=".8" opacity=".7"/>')
+    droppers = "".join(f'M{x} 146.6 V{WIRE_Y}' for x in range(-40, 400, 26))
+    out.append(f'<path d="{droppers}" stroke-width=".5" opacity=".5"/>')
+    out.append(f'<path d="M0 {WIRE_Y} H390" stroke-width=".9"/>')
+    out.append("</g>")
+    return "".join(out)
+
+
+def stop_sign(pole: str, lit: bool) -> str:
+    """Haltestellen-Tafel am Halt von Övi (grün mit weissem H)."""
+    x = STOP_X + 118
+    glow = f'<circle cx="{x}" cy="167" r="9" fill="#FFE9B8" opacity=".35"/>' if lit else ""
+    return f'''<g id="stop">{glow}
+  <path d="M{x} 199 V172" stroke="{pole}" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="{x}" cy="167" r="5.6" fill="#2E8B57" stroke="#fff" stroke-width="1.2"/>
+  <path d="M{x - 2} 164.4 V169.6 M{x + 2} 164.4 V169.6 M{x - 2} 167 H{x + 2}" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>
+</g>'''
+
+
 def track(rail: str, sleeper: str, ground: str) -> str:
     sleepers = "".join(f'<rect x="{x}" y="199" width="10" height="6" rx="2" fill="{sleeper}"/>' for x in range(4, 390, 22))
     return f'''<g id="track">
@@ -341,7 +384,10 @@ def track(rail: str, sleeper: str, ground: str) -> str:
 </g>'''
 
 
-def scene_day(season: str = "summer", with_mascot: bool = True) -> str:
+def scene_day(season: str = "summer", layer: str = "full") -> str:
+    """layer="full": komplettes Standbild; "land": nur Landschaft (transparenter
+    Himmel, ohne Sonne, Wolken, Schnee und Övi) für die animierte App-Szene."""
+    full = layer == "full"
     winter = season == "winter"
     meadow = "#E8F1F8" if winter else P["meadow"]
     ground = "#DCE8F2" if winter else P["meadowDeep"]
@@ -354,33 +400,41 @@ def scene_day(season: str = "summer", with_mascot: bool = True) -> str:
         flakes = "".join(f'<circle cx="{rnd.randint(4, 386)}" cy="{rnd.randint(4, 180)}" r="{rnd.choice([1.6, 2.2, 2.8])}"/>' for _ in range(45))
         snowflakes = f'<g id="weather-snow" fill="#fff" opacity=".95">{flakes}</g>'
     sky_top, sky_bot = ("#CFE0EE", "#F1F6FA") if winter else (P["sky"], P["skyLight"])
+    sky_day = f'''<rect id="sky" width="390" height="220" fill="url(#sky)"/>
+<g id="sun"><circle cx="322" cy="52" r="34" fill="{P["sunGlow"]}" opacity=".7"/><circle cx="322" cy="52" r="21" fill="{P["sun"]}"/></g>
+<g id="clouds" fill="{P["cloud"]}">
+  <g id="cloud-1"><rect x="40" y="38" width="62" height="18" rx="9"/><circle cx="62" cy="38" r="12"/><circle cx="80" cy="36" r="9"/></g>
+  <g id="cloud-2" opacity=".85"><rect x="176" y="22" width="48" height="14" rx="7"/><circle cx="194" cy="22" r="9"/><circle cx="208" cy="23" r="7"/></g>
+</g>'''
     body = f'''<defs>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{sky_top}"/><stop offset="1" stop-color="{sky_bot}"/></linearGradient>
   <clipPath id="frame"><rect width="390" height="220"/></clipPath>
 </defs>
 <g clip-path="url(#frame)">
-<rect id="sky" width="390" height="220" fill="url(#sky)"/>
-<g id="sun"><circle cx="322" cy="52" r="34" fill="{P["sunGlow"]}" opacity=".7"/><circle cx="322" cy="52" r="21" fill="{P["sun"]}"/></g>
-<g id="clouds" fill="{P["cloud"]}">
-  <g id="cloud-1"><rect x="40" y="38" width="62" height="18" rx="9"/><circle cx="62" cy="38" r="12"/><circle cx="80" cy="36" r="9"/></g>
-  <g id="cloud-2" opacity=".85"><rect x="176" y="22" width="48" height="14" rx="7"/><circle cx="194" cy="22" r="9"/><circle cx="208" cy="23" r="7"/></g>
-</g>
+{sky_day if full else ""}
 {mountains(P["mountain"], P["mountainDark"], P["snow"])}
 <path id="hills" d="M0 172 Q80 140 170 160 T390 150 V220 H0Z" fill="{meadow}"/>
 <g id="lake"><path d="M0 178 Q120 170 230 176 T390 178 V190 H0Z" fill="{P["lake"]}"/>
-  <path d="M40 182 h26 M150 180 h18 M300 182 h22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
+  {'<path d="M40 182 h26 M150 180 h18 M300 182 h22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>' if full else ""}</g>
 {houses(P["sand"], "#FFF3E2", roof, roof_b, "#8CCBEB", False)}
+{stop_sign(P["rail"], False)}
 {track(P["rail"], P["sleeper"], ground)}
-{scene_mascot(STOP_X, 198, 0.46, "happy", "sd") if with_mascot else ""}
-{snowflakes}
+{catenary(P["rail"])}
+{scene_mascot(STOP_X, 198, 0.46, "happy", "sd") if full else ""}
+{snowflakes if full else ""}
 </g>'''
     return svg(390, 220, body, "Övi-Welt – Tag" + (" im Winter" if winter else ""))
 
 
-def scene_night(with_mascot: bool = True) -> str:
+def scene_night(layer: str = "full") -> str:
+    full = layer == "full"
     import random
     rnd = random.Random(42)
     stars = "".join(f'<circle cx="{rnd.randint(4, 386)}" cy="{rnd.randint(4, 120)}" r="{rnd.choice([0.9, 1.2, 1.6])}"/>' for _ in range(55))
+    sky_night = f'''<rect id="sky" width="390" height="220" fill="url(#sky)"/>
+<g id="stars" fill="{N["star"]}">{stars}</g>
+<g id="moon"><circle cx="322" cy="52" r="30" fill="{N["star"]}" opacity=".12"/><circle cx="322" cy="52" r="20" fill="{N["star"]}" mask="url(#moon-mask)"/></g>
+<path id="shooting-star" d="M60 30 l40 14" stroke="{N["star"]}" stroke-width="2" stroke-linecap="round" opacity=".8"/>'''
     body = f'''<defs>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{N["sky"]}"/><stop offset="1" stop-color="{N["skyLow"]}"/></linearGradient>
   <mask id="moon-mask"><rect width="390" height="220" fill="#fff"/><circle cx="334" cy="44" r="18" fill="#000"/></mask>
@@ -388,17 +442,16 @@ def scene_night(with_mascot: bool = True) -> str:
   <clipPath id="frame"><rect width="390" height="220"/></clipPath>
 </defs>
 <g clip-path="url(#frame)">
-<rect id="sky" width="390" height="220" fill="url(#sky)"/>
-<g id="stars" fill="{N["star"]}">{stars}</g>
-<g id="moon"><circle cx="322" cy="52" r="30" fill="{N["star"]}" opacity=".12"/><circle cx="322" cy="52" r="20" fill="{N["star"]}" mask="url(#moon-mask)"/></g>
-<path id="shooting-star" d="M60 30 l40 14" stroke="{N["star"]}" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+{sky_night if full else ""}
 {mountains(N["mountain"], N["mountainDark"], N["snow"])}
 <path id="hills" d="M0 172 Q80 140 170 160 T390 150 V220 H0Z" fill="{N["meadow"]}"/>
 <g id="lake"><path d="M0 178 Q120 170 230 176 T390 178 V190 H0Z" fill="{N["lake"]}"/>
-  <path d="M312 181 h20 M316 185 h12" stroke="{N["star"]}" stroke-width="2" stroke-linecap="round" opacity=".6"/></g>
-{houses(N["house"], "#4C5288", N["roof"], "#6B4E78", N["window"], True)}
+  {f'<path d="M312 181 h20 M316 185 h12" stroke="{N["star"]}" stroke-width="2" stroke-linecap="round" opacity=".6"/>' if full else ""}</g>
+{houses(N["house"], "#4C5288", N["roof"], "#6B4E78", N["window"], True, "#3F4478")}
+{stop_sign("#8E97B8", True)}
 {track("#8E97B8", "#5B5470", N["meadowDeep"])}
-{scene_mascot(STOP_X, 198, 0.46, "sleeping", "sn") if with_mascot else ""}
+{catenary("#8E97B8")}
+{scene_mascot(STOP_X, 198, 0.46, "sleeping", "sn") if full else ""}
 </g>'''
     return svg(390, 220, body, "Övi-Welt – Nacht")
 
@@ -492,10 +545,10 @@ def main() -> None:
     write("scenes/day_summer.svg", scene_day("summer"))
     write("scenes/day_winter.svg", scene_day("winter"))
     write("scenes/night.svg", scene_night())
-    # Hintergründe ohne Övi: In der App fährt Övi als eigene Ebene darüber.
-    write("scenes/day_summer_bg.svg", scene_day("summer", with_mascot=False))
-    write("scenes/day_winter_bg.svg", scene_day("winter", with_mascot=False))
-    write("scenes/night_bg.svg", scene_night(with_mascot=False))
+    # Landschaft ohne Himmel, Wetter und Övi: Die App animiert diese Teile.
+    write("scenes/day_summer_land.svg", scene_day("summer", layer="land"))
+    write("scenes/day_winter_land.svg", scene_day("winter", layer="land"))
+    write("scenes/night_land.svg", scene_night(layer="land"))
     for key in accents:
         for mood in MOODS:
             write(f"mascot/side/oevi_side_{mood}_{key}.svg", mascot_side_svg(mood, key))

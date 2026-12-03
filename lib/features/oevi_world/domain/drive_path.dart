@@ -2,101 +2,219 @@ import 'dart:math' as math;
 
 import 'package:meta/meta.dart';
 
-/// Position von Övi auf der Strecke zu einem Zeitpunkt des Fahrzyklus.
+/// Zustand von Övi auf der Strecke zu einem Zeitpunkt.
 @immutable
 final class DrivePose {
-  const new({required this.x, required this.bob, required this.moving});
+  const new({
+    required this.x,
+    required this.velocity,
+    required this.pitch,
+    required this.bob,
+    required this.wheelAngle,
+    required this.spark,
+  });
 
-  /// Linke Kante von Övi in Szenen-Einheiten (Szene ist 390 breit).
+  /// Linke Kante des Wagens in Szenen-Einheiten (Szene ist 390 breit).
   final double x;
 
-  /// Kleines Ruckeln nach oben (Szenen-Einheiten, ≤ 0), nur während der Fahrt.
+  /// Geschwindigkeit in Szenen-Einheiten pro Sekunde (≥ 0).
+  final double velocity;
+
+  /// Nicken des Wagenkastens in Radiant. Positiv = Nase nach unten
+  /// (Bremsen), negativ = Nase nach oben (Anfahren).
+  final double pitch;
+
+  /// Kurzes Anheben über Schienenstösse (Szenen-Einheiten, ≤ 0).
   final double bob;
 
-  /// Fährt Övi gerade?
-  final bool moving;
+  /// Drehwinkel der Räder in Radiant (rollen ohne zu rutschen).
+  final double wheelAngle;
+
+  /// Funkt der Stromabnehmer gerade am Fahrdraht?
+  final bool spark;
+
+  bool get moving => velocity > 0.01;
 
   @override
   bool operator ==(Object other) =>
       other is DrivePose &&
       other.x == x &&
+      other.velocity == velocity &&
+      other.pitch == pitch &&
       other.bob == bob &&
-      other.moving == moving;
+      other.wheelAngle == wheelAngle &&
+      other.spark == spark;
 
   @override
-  int get hashCode => Object.hash(x, bob, moving);
+  int get hashCode => Object.hash(x, velocity, pitch, bob, wheelAngle, spark);
 
   @override
-  String toString() => 'DrivePose(x: $x, bob: $bob, moving: $moving)';
+  String toString() =>
+      'DrivePose(x: ${x.toStringAsFixed(1)}, v: ${velocity.toStringAsFixed(1)}, '
+      'pitch: ${pitch.toStringAsFixed(4)})';
 }
 
-/// Fahrplan von Övi in der Kopfszene – ein endloser Zyklus:
+/// Fahrplan von Övi in der Kopfszene, physikalisch angenähert.
 ///
-/// 1. fährt von links ein und bremst bis zum Halt ([arriveEnd])
-/// 2. steht am Halt ([departStart])
-/// 3. beschleunigt und fährt rechts hinaus ([departEnd])
-/// 4. kurze Pause ausserhalb des Bildes, dann von vorn
+/// Ein endloser Zyklus (Zeit in Sekunden):
+/// 1. fährt mit Reisegeschwindigkeit von links ein,
+/// 2. bremst gleichmässig bis zum Halt, nickt dabei nach vorn und wippt
+///    nach dem Stillstand gedämpft nach,
+/// 3. steht am Halt ([dwell]),
+/// 4. beschleunigt gleichmässig (Nase leicht nach oben) und fährt rechts
+///    hinaus,
+/// 5. kurze Pause ausserhalb des Bildes.
+///
+/// Die Räder rollen passend zur zurückgelegten Strecke, an Schienenstössen
+/// hebt sich der Wagen kurz an.
 abstract final class OeviDrive {
   /// Szenenbreite der SVGs.
   static const double sceneWidth = 390;
 
-  /// Breite von Övi in der Szene (240 × 0,46).
-  static const double width = 110.4;
+  /// Massstab des Wagens in der Szene (SVG 240 × 112).
+  static const double scale = 0.46;
 
-  /// Haltepunkt. Muss mit `STOP_X` in design/tools/generate_svgs.py
-  /// übereinstimmen (statisches Bild = Halt).
+  /// Breite des Wagens in der Szene.
+  static const double width = 240 * scale;
+
+  /// Haltepunkt (linke Wagenkante). Muss mit `STOP_X` in
+  /// design/tools/generate_svgs.py übereinstimmen.
   static const double stopX = 140;
 
-  /// Startpunkt links ausserhalb des Bildes.
+  /// Start links und Ende rechts, jeweils ganz ausserhalb des Bildes.
   static const double startX = -width - 10;
-
-  /// Endpunkt rechts ausserhalb des Bildes.
   static const double endX = sceneWidth + 10;
 
-  /// Dauer eines ganzen Zyklus.
-  static const Duration cycle = Duration(seconds: 14);
+  /// Reisegeschwindigkeit (Einheiten/s) und Beschleunigung (Einheiten/s²).
+  static const double cruiseSpeed = 80;
+  static const double acceleration = 40;
 
-  /// Anteile des Zyklus (0…1).
-  static const double arriveEnd = 0.3;
-  static const double departStart = 0.55;
-  static const double departEnd = 0.8;
+  /// Haltezeit und Pause ausserhalb des Bildes (s).
+  static const double dwell = 3.5;
+  static const double pause = 2;
 
-  /// Mitte der Haltezeit – hier startet die Animation, damit Övi beim
-  /// Öffnen sofort sichtbar ist.
-  static const double standing = (arriveEnd + departStart) / 2;
+  /// Radradius in der Szene (SVG-Radius 9).
+  static const double wheelRadius = 9 * scale;
 
-  /// Ruckel-Frequenz während der Fahrt (Ausschläge pro Zyklus).
-  static const int _bobsPerCycle = 70;
-  static const double _bobHeight = 1.2;
+  /// Abstand der Schienenstösse und Lage der Drehgestelle (ab linker Kante).
+  static const double jointSpacing = 46;
+  static const List<double> bogieOffsets = [66 * scale, 174 * scale];
 
-  /// Pose zum Zeitpunkt [t] (0…1, wird in den Bereich gefaltet).
-  static DrivePose poseAt(double t) {
-    final p = t - t.floorToDouble();
-    final bob = -_bobHeight * math.sin(p * math.pi * _bobsPerCycle).abs();
-    if (p < arriveEnd) {
-      final k = _easeOutCubic(p / arriveEnd);
-      return DrivePose(
-        x: startX + (stopX - startX) * k,
-        bob: bob,
-        moving: true,
-      );
-    }
-    if (p < departStart) {
-      return const DrivePose(x: stopX, bob: 0, moving: false);
-    }
-    if (p < departEnd) {
-      final k = _easeInCubic((p - departStart) / (departEnd - departStart));
-      return DrivePose(x: stopX + (endX - stopX) * k, bob: bob, moving: true);
-    }
-    return const DrivePose(x: endX, bob: 0, moving: false);
+  // Abgeleitete Grössen.
+  static const double _rampTime = cruiseSpeed / acceleration;
+  static const double _rampDistance =
+      cruiseSpeed * cruiseSpeed / (2 * acceleration);
+  static const double _arriveCruiseTime =
+      (stopX - startX - _rampDistance) / cruiseSpeed;
+
+  /// Zeitpunkt, an dem Övi am Halt steht.
+  static const double arriveTime = _arriveCruiseTime + _rampTime;
+
+  /// Zeitpunkt der Abfahrt.
+  static const double departTime = arriveTime + dwell;
+
+  static const double _departCruiseTime =
+      (endX - stopX - _rampDistance) / cruiseSpeed;
+
+  /// Zeitpunkt, an dem Övi das Bild verlassen hat.
+  static const double goneTime = departTime + _rampTime + _departCruiseTime;
+
+  /// Dauer eines ganzen Zyklus (s).
+  static const double cycle = goneTime + pause;
+
+  /// Mitte der Haltezeit: Hier startet die Animation (Övi ist sofort zu
+  /// sehen), und so steht er auf Standbildern.
+  static const double standing = arriveTime + dwell / 2;
+
+  // Nicken: Neigung bei voller Beschleunigung, Einschwingzeit,
+  // Nachwippen nach dem Halt.
+  static const double _pitchPerAccel = 0.016 / acceleration;
+  static const double _leanTau = 0.25;
+  static const double _settleTau = 0.45;
+  static const double _settleFreq = 1.8; // Hz
+  static const double _bumpHeight = 0.7;
+  static const double _bumpWidth = 3;
+  static const double _sparkSpacing = 137;
+
+  /// Faltet [t] in den Zyklus (0 ≤ Ergebnis < [cycle]).
+  static double phaseOf(double t) {
+    final p = t % cycle;
+    return p < 0 ? p + cycle : p;
   }
 
   /// Steht Övi bei [t] am Halt (dann kann er per Antippen abfahren)?
   static bool isStanding(double t) {
-    final p = t - t.floorToDouble();
-    return p >= arriveEnd && p < departStart;
+    final p = phaseOf(t);
+    return p >= arriveTime && p < departTime;
   }
 
-  static double _easeOutCubic(double x) => 1 - math.pow(1 - x, 3).toDouble();
-  static double _easeInCubic(double x) => x * x * x;
+  /// Zustand zum Zeitpunkt [t] in Sekunden.
+  static DrivePose poseAt(double t) {
+    final p = phaseOf(t);
+    final double x;
+    final double v;
+    final double pitch;
+    const brakeLean = acceleration * _pitchPerAccel;
+
+    if (p < _arriveCruiseTime) {
+      x = startX + cruiseSpeed * p;
+      v = cruiseSpeed;
+      pitch = 0;
+    } else if (p < arriveTime) {
+      final tb = p - _arriveCruiseTime;
+      x =
+          startX +
+          cruiseSpeed * _arriveCruiseTime +
+          cruiseSpeed * tb -
+          acceleration * tb * tb / 2;
+      v = cruiseSpeed - acceleration * tb;
+      pitch = brakeLean * (1 - math.exp(-tb / _leanTau));
+    } else if (p < departTime) {
+      final ts = p - arriveTime;
+      final atStop = brakeLean * (1 - math.exp(-_rampTime / _leanTau));
+      x = stopX;
+      v = 0;
+      pitch =
+          atStop *
+          math.exp(-ts / _settleTau) *
+          math.cos(2 * math.pi * _settleFreq * ts);
+    } else if (p < departTime + _rampTime) {
+      final ta = p - departTime;
+      x = stopX + acceleration * ta * ta / 2;
+      v = acceleration * ta;
+      pitch = -brakeLean * (1 - math.exp(-ta / _leanTau));
+    } else if (p < goneTime) {
+      final tc = p - departTime - _rampTime;
+      final atRampEnd = -brakeLean * (1 - math.exp(-_rampTime / _leanTau));
+      x = stopX + _rampDistance + cruiseSpeed * tc;
+      v = cruiseSpeed;
+      pitch = atRampEnd * math.exp(-tc / _leanTau);
+    } else {
+      x = endX;
+      v = 0;
+      pitch = 0;
+    }
+
+    final distance = x - startX;
+    return DrivePose(
+      x: x,
+      velocity: v,
+      pitch: pitch,
+      bob: _bob(distance, v),
+      wheelAngle: distance / wheelRadius,
+      spark: v > cruiseSpeed * 0.5 && distance % _sparkSpacing < 2.5,
+    );
+  }
+
+  /// Anheben über Schienenstösse: je Drehgestell ein kurzer Stoss, stärker
+  /// bei höherer Geschwindigkeit.
+  static double _bob(double distance, double v) {
+    if (v <= 0) return 0;
+    var bump = 0.0;
+    for (final offset in bogieOffsets) {
+      final d = (distance + offset) % jointSpacing;
+      bump = math.max(bump, math.max(0, 1 - d / _bumpWidth));
+    }
+    return -_bumpHeight * bump * (v / cruiseSpeed);
+  }
 }

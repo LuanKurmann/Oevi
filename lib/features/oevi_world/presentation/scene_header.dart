@@ -1,11 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:oevi/design_system/assets.dart';
 import 'package:oevi/design_system/tokens/tokens.g.dart';
-import 'package:oevi/design_system/widgets/oevi_illustration.dart';
 import 'package:oevi/features/oevi_world/application/scene_provider.dart';
 import 'package:oevi/features/oevi_world/domain/scene.dart';
-import 'package:oevi/features/oevi_world/presentation/driving_oevi.dart';
+import 'package:oevi/features/oevi_world/presentation/animated_scene.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
 
 /// Kopfillustration „Övi-Welt“ mit tageszeitabhängiger Begrüssung.
@@ -13,7 +11,7 @@ class SceneHeader extends ConsumerWidget {
   const new({super.key});
 
   /// Seitenverhältnis der Szenen-SVGs (390 × 220).
-  static const double aspectRatio = 390 / 220;
+  static const double aspectRatio = AnimatedScene.aspectRatio;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,16 +33,9 @@ class SceneHeader extends ConsumerWidget {
           ),
           child: AspectRatio(
             aspectRatio: aspectRatio,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                OeviIllustration(
-                  OeviAssets.sceneBackground(scene.assetName),
-                  semanticLabel: l10n.sceneSemantics,
-                  fit: BoxFit.cover,
-                ),
-                DrivingOevi(sleeping: scene.mascotSleeping),
-              ],
+            child: AnimatedScene(
+              scene: scene,
+              semanticLabel: l10n.sceneSemantics,
             ),
           ),
         ),
