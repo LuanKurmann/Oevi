@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OJP xmlns="http://www.vdv.de/ojp" xmlns:siri="http://www.siri.org.uk/siri" version="2.0">
+  <OJPResponse>
+    <siri:ServiceDelivery>
+      <siri:ResponseTimestamp>2026-12-03T06:10:00Z</siri:ResponseTimestamp>
+      <OJPLocationInformationDelivery>
+        <siri:ResponseTimestamp>2026-12-03T06:10:00Z</siri:ResponseTimestamp>
+        <siri:Status>true</siri:Status>
+        <PlaceResult>
+          <Place>
+            <StopPlace>
+              <StopPlaceRef>8507000</StopPlaceRef>
+              <StopPlaceName><Text xml:lang="de">Bern</Text></StopPlaceName>
+              <TopographicPlaceRef>23006351:1</TopographicPlaceRef>
+            </StopPlace>
+            <Name><Text xml:lang="de">Bern (Bern)</Text></Name>
+            <GeoPosition>
+              <siri:Longitude>7.43913</siri:Longitude>
+              <siri:Latitude>46.94883</siri:Latitude>
+            </GeoPosition>
+            <Mode><PtMode>rail</PtMode><siri:RailSubmode>interRegionalRailService</siri:RailSubmode></Mode>
+            <Mode><PtMode>rail</PtMode><siri:RailSubmode>suburbanRailway</siri:RailSubmode></Mode>
+            <Mode><PtMode>rail</PtMode></Mode>
+          </Place>
+          <Complete>true</Complete>
+          <Probability>1</Probability>
+        </PlaceResult>
+        <PlaceResult>
+          <Place>
+            <StopPlace>
+              <StopPlaceRef>8576646</StopPlaceRef>
+              <StopPlaceName><Text xml:lang="de">Bern, Bahnhof</Text></StopPlaceName>
+            </StopPlace>
+            <Name><Text xml:lang="de">Bern, Bahnhof</Text></Name>
+            <GeoPosition>
+              <siri:Longitude>7.44045</siri:Longitude>
+              <siri:Latitude>46.94809</siri:Latitude>
+            </GeoPosition>
+            <Mode><PtMode>tram</PtMode></Mode>
+            <Mode><PtMode>bus</PtMode></Mode>
+          </Place>
+          <Complete>true</Complete>
+          <Probability>0.92</Probability>
+        </PlaceResult>
+        <PlaceResult>
+          <Place>
+            <Address>
+              <PublicCode>addr-1</PublicCode>
+              <Name><Text>Bernstrasse 1</Text></Name>
+            </Address>
+            <Name><Text>Bernstrasse 1</Text></Name>
+          </Place>
+        </PlaceResult>
+        <PlaceResult>
+          <Place>
+            <StopPlace>
+              <StopPlaceRef>8507000</StopPlaceRef>
+              <StopPlaceName><Text xml:lang="de">Bern</Text></StopPlaceName>
+            </StopPlace>
+          </Place>
+        </PlaceResult>
+        <PlaceResult>
+          <Place>
+            <StopPlace>
+              <StopPlaceRef>8589999</StopPlaceRef>
+            </StopPlace>
+            <Name><Text xml:lang="de">Bern, Fallback-Name</Text></Name>
+            <GeoPosition>
+              <siri:Longitude>999</siri:Longitude>
+              <siri:Latitude>46.9</siri:Latitude>
+            </GeoPosition>
+          </Place>
+        </PlaceResult>
+        <PlaceResult>
+          <Place>
+            <StopPlace>
+              <StopPlaceRef>8500000</StopPlaceRef>
+            </StopPlace>
+          </Place>
+        </PlaceResult>
+        <PlaceResult>
+          <Place>
+            <StopPlace>
+              <StopPlaceRef>8501111</StopPlaceRef>
+              <StopPlaceName><Text>Wankdorf</Text></StopPlaceName>
+            </StopPlace>
+            <GeoPosition><siri:Latitude>46.96</siri:Latitude></GeoPosition>
+          </Place>
+        </PlaceResult>
+        <PlaceResult/>
+      </OJPLocationInformationDelivery>
+    </siri:ServiceDelivery>
+  </OJPResponse>
+</OJP>

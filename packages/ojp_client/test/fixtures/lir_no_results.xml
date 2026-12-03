@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OJP xmlns="http://www.vdv.de/ojp" xmlns:siri="http://www.siri.org.uk/siri" version="2.0">
+  <OJPResponse>
+    <siri:ServiceDelivery>
+      <OJPLocationInformationDelivery>
+        <siri:Status>false</siri:Status>
+        <siri:ErrorCondition>
+          <siri:OtherError/>
+          <siri:Description>LOCATION_NORESULTS</siri:Description>
+        </siri:ErrorCondition>
+      </OJPLocationInformationDelivery>
+    </siri:ServiceDelivery>
+  </OJPResponse>
+</OJP>

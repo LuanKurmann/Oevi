@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ältere Feldnamen (OJP 1.0: PublishedLineName, PlannedBay), ohne Sprachattribut. -->
+<OJP xmlns="http://www.vdv.de/ojp" xmlns:siri="http://www.siri.org.uk/siri" version="1.0">
+  <OJPResponse>
+    <siri:ServiceDelivery>
+      <OJPStopEventDelivery>
+        <StopEventResult>
+          <StopEvent>
+            <ThisCall><CallAtStop>
+              <PlannedBay><Text>3</Text></PlannedBay>
+              <EstimatedBay><Text>4</Text></EstimatedBay>
+              <ServiceDeparture>
+                <TimetabledTime>2026-12-03T08:00:00Z</TimetabledTime>
+                <EstimatedTime>2026-12-03T07:59:00Z</EstimatedTime>
+              </ServiceDeparture>
+            </CallAtStop></ThisCall>
+            <Service>
+              <JourneyRef>old-1</JourneyRef>
+              <Mode><PtMode>rail</PtMode><ShortName><Text>S</Text></ShortName></Mode>
+              <PublishedLineName><Text>S3</Text></PublishedLineName>
+              <DestinationText><Text>Wetzikon</Text></DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <StopEvent>
+            <ThisCall><CallAtStop>
+              <ServiceDeparture><TimetabledTime>2026-12-03T08:05:00Z</TimetabledTime></ServiceDeparture>
+            </CallAtStop></ThisCall>
+            <Service>
+              <JourneyRef>old-2</JourneyRef>
+              <Mode><PtMode>rail</PtMode><ShortName><Text>R</Text></ShortName></Mode>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+      </OJPStopEventDelivery>
+    </siri:ServiceDelivery>
+  </OJPResponse>
+</OJP>

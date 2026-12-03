@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OJP xmlns="http://www.vdv.de/ojp" xmlns:siri="http://www.siri.org.uk/siri" version="2.0">
+  <OJPResponse>
+    <siri:ServiceDelivery>
+      <siri:ResponseTimestamp>2026-12-03T06:10:00Z</siri:ResponseTimestamp>
+      <siri:ProducerRef>OJP Fixture</siri:ProducerRef>
+      <OJPStopEventDelivery>
+        <siri:ResponseTimestamp>2026-12-03T06:10:00Z</siri:ResponseTimestamp>
+        <siri:Status>true</siri:Status>
+        <StopEventResult>
+          <Id>SER-3</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:7000:3:5</siri:StopPointRef>
+                <StopPointName><Text xml:lang="de">Bern</Text></StopPointName>
+                <PlannedQuay><Text xml:lang="de">5</Text></PlannedQuay>
+                <EstimatedQuay><Text xml:lang="de">7</Text></EstimatedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T06:20:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T06:24:00Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>4</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:15123-001</JourneyRef>
+              <siri:LineRef>ojp:91001:S1</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>suburbanRailway</siri:RailSubmode>
+                <Name><Text xml:lang="de">S-Bahn</Text></Name>
+                <ShortName><Text xml:lang="de">S</Text></ShortName>
+              </Mode>
+              <PublishedServiceName><Text xml:lang="de">S1</Text></PublishedServiceName>
+              <TrainNumber>15123</TrainNumber>
+              <OriginText><Text xml:lang="de">Fribourg/Freiburg</Text></OriginText>
+              <siri:OperatorRef>ojp:33</siri:OperatorRef>
+              <DestinationStopPointRef>8507010</DestinationStopPointRef>
+              <DestinationText><Text xml:lang="de">Thun</Text></DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>SER-1</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:7000:4:7</siri:StopPointRef>
+                <StopPointName><Text xml:lang="de">Bern</Text></StopPointName>
+                <PlannedQuay><Text xml:lang="de">7</Text></PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T06:12:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T06:12:00Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>8</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:720-001</JourneyRef>
+              <siri:LineRef>ojp:91001:IC1</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>interRegionalRailService</siri:RailSubmode>
+                <Name><Text xml:lang="de">Zug</Text></Name>
+                <ShortName><Text xml:lang="de">IC</Text></ShortName>
+              </Mode>
+              <PublishedServiceName><Text xml:lang="de">IC 1</Text><Text xml:lang="fr">IC 1 (fr)</Text></PublishedServiceName>
+              <TrainNumber>720</TrainNumber>
+              <OriginText><Text xml:lang="de">Genève-Aéroport</Text></OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>8503000</DestinationStopPointRef>
+              <DestinationText><Text xml:lang="fr">Zurich HB</Text><Text xml:lang="de">Zürich HB</Text></DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>SER-2</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:7000:10:B</siri:StopPointRef>
+                <StopPointName><Text xml:lang="de">Bern, Bahnhof</Text></StopPointName>
+                <PlannedQuay><Text xml:lang="de">B</Text></PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T06:15:00Z</TimetabledTime>
+                </ServiceDeparture>
+                <Order>1</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100046:9-055</JourneyRef>
+              <siri:LineRef>ojp:92009:9</siri:LineRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name><Text xml:lang="de">Tram</Text></Name>
+                <ShortName><Text xml:lang="de">T</Text></ShortName>
+              </Mode>
+              <PublishedServiceName><Text xml:lang="de">9</Text></PublishedServiceName>
+              <DestinationText><Text xml:lang="de">Wabern, Gurtenbahn</Text></DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>SER-4</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:7000:10:D</siri:StopPointRef>
+                <StopPointName><Text xml:lang="de">Bern, Bahnhof</Text></StopPointName>
+                <PlannedQuay><Text xml:lang="de">D</Text></PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T06:30:00Z</TimetabledTime>
+                </ServiceDeparture>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100046:10-012</JourneyRef>
+              <Mode><PtMode>bus</PtMode></Mode>
+              <PublishedServiceName><Text xml:lang="de">10</Text></PublishedServiceName>
+              <DestinationText><Text xml:lang="de">Ostermundigen, Rüti</Text></DestinationText>
+              <Cancelled>true</Cancelled>
+              <SituationFullRefs>
+                <SituationFullRef>
+                  <siri:ParticipantRef>EFA</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100001:8d1c-0001</siri:SituationNumber>
+                </SituationFullRef>
+                <SituationFullRef>
+                  <siri:ParticipantRef>EFA</siri:ParticipantRef>
+                  <siri:SituationNumber>ch:1:sstid:100001:8d1c-0002</siri:SituationNumber>
+                </SituationFullRef>
+              </SituationFullRefs>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>SER-5</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:7000:10:E</siri:StopPointRef>
+                <PlannedQuay><Text xml:lang="de">E</Text></PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T06:40:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T06:41:00Z</EstimatedTime>
+                </ServiceDeparture>
+                <NotServicedStop>true</NotServicedStop>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100046:19-003</JourneyRef>
+              <Mode><PtMode>bus</PtMode></Mode>
+              <PublishedServiceName><Text xml:lang="de">19</Text></PublishedServiceName>
+              <DestinationText><Text xml:lang="de">Blinzern</Text></DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>SER-incomplete</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T06:45:00Z</TimetabledTime>
+                </ServiceDeparture>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <!-- JourneyRef fehlt: Eintrag muss übersprungen werden -->
+              <Mode><PtMode>bus</PtMode></Mode>
+              <PublishedServiceName><Text xml:lang="de">99</Text></PublishedServiceName>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>SER-1-duplicate</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T06:12:00Z</TimetabledTime>
+                </ServiceDeparture>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:720-001</JourneyRef>
+              <Mode><PtMode>rail</PtMode></Mode>
+              <PublishedServiceName><Text xml:lang="de">IC 1</Text></PublishedServiceName>
+              <DestinationText><Text xml:lang="de">Zürich HB</Text></DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+      </OJPStopEventDelivery>
+    </siri:ServiceDelivery>
+  </OJPResponse>
+</OJP>

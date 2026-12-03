@@ -1,0 +1,203 @@
+import 'package:ojp_client/src/models/geo_position.dart';
+import 'package:ojp_client/src/xml/xml_helpers.dart';
+import 'package:xml/xml.dart';
+
+/// Erzeugt OJP-2.0-Anfragen als XML.
+class OjpRequestBuilder {
+  /// Erstellt den Builder.
+  ///
+  /// [requestorRef] identifiziert die App gegenüber der API (keine
+  /// personenbezogenen Daten!). [clock] ist für Tests austauschbar.
+  new({this.requestorRef = 'Oevi', DateTime Function()? clock})
+    : _clock = clock ?? DateTime.now;
+
+  /// Kennung der App gegenüber der API.
+  final String requestorRef;
+  final DateTime Function() _clock;
+
+  /// Maximale Trefferzahl pro Anfrage.
+  static const int maxResultsLimit = 100;
+
+  /// Maximaler Suchradius in Metern.
+  static const int maxRadiusMeters = 5000;
+
+  /// Haltestellensuche per Name.
+  String locationsByName(String query, {int maxResults = 10}) {
+    final q = query.trim();
+    if (q.isEmpty) {
+      throw ArgumentError.value(query, 'query', 'darf nicht leer sein');
+    }
+    _checkResults(maxResults);
+    return _envelope('OJPLocationInformationRequest', (b) {
+      b.element(
+        'InitialInput',
+        nest: () {
+          b.element('Name', nest: q);
+        },
+      );
+      _stopRestrictions(b, maxResults);
+    });
+  }
+
+  /// Haltestellen im Umkreis von [radiusMeters] um [position].
+  ///
+  /// Die Position wird unverändert übertragen; das Runden übernimmt der
+  /// `OjpClient` (Datenschutz).
+  String locationsNear(
+    GeoPosition position, {
+    int radiusMeters = 500,
+    int maxResults = 10,
+  }) {
+    RangeError.checkValueInInterval(
+      radiusMeters,
+      1,
+      maxRadiusMeters,
+      'radiusMeters',
+    );
+    _checkResults(maxResults);
+    return _envelope('OJPLocationInformationRequest', (b) {
+      b.element(
+        'InitialInput',
+        nest: () {
+          b.element(
+            'GeoRestriction',
+            nest: () {
+              b.element(
+                'Circle',
+                nest: () {
+                  b
+                    ..element(
+                      'Center',
+                      nest: () {
+                        b
+                          ..element(
+                            'siri:Longitude',
+                            nest: _coord(position.longitude),
+                          )
+                          ..element(
+                            'siri:Latitude',
+                            nest: _coord(position.latitude),
+                          );
+                      },
+                    )
+                    ..element('Radius', nest: radiusMeters.toString());
+                },
+              );
+            },
+          );
+        },
+      );
+      _stopRestrictions(b, maxResults);
+    });
+  }
+
+  /// Abfahrten an der Haltestelle [stopPlaceRef] ab [from] (Standard: jetzt).
+  String departures(
+    String stopPlaceRef, {
+    DateTime? from,
+    int maxResults = 20,
+    bool realtime = true,
+  }) {
+    final ref = stopPlaceRef.trim();
+    if (ref.isEmpty) {
+      throw ArgumentError.value(
+        stopPlaceRef,
+        'stopPlaceRef',
+        'darf nicht leer sein',
+      );
+    }
+    _checkResults(maxResults);
+    final time = (from ?? _clock()).toUtc();
+    return _envelope('OJPStopEventRequest', (b) {
+      b
+        ..element(
+          'Location',
+          nest: () {
+            b
+              ..element(
+                'PlaceRef',
+                nest: () {
+                  b.element('siri:StopPointRef', nest: ref);
+                },
+              )
+              ..element('DepArrTime', nest: formatOjpTimestamp(time));
+          },
+        )
+        ..element(
+          'Params',
+          nest: () {
+            b
+              ..element('NumberOfResults', nest: maxResults.toString())
+              ..element('StopEventType', nest: 'departure')
+              ..element('IncludePreviousCalls', nest: 'false')
+              ..element('IncludeOnwardCalls', nest: 'false')
+              ..element('UseRealtimeData', nest: realtime ? 'full' : 'none');
+          },
+        );
+    });
+  }
+
+  String _envelope(String requestName, void Function(XmlBuilder) body) {
+    final now = formatOjpTimestamp(_clock());
+    final b = XmlBuilder()..processing('xml', 'version="1.0" encoding="UTF-8"');
+    b.element(
+      'OJP',
+      attributes: {
+        'xmlns': ojpNamespace,
+        'xmlns:siri': siriNamespace,
+        'version': '2.0',
+      },
+      nest: () {
+        b.element(
+          'OJPRequest',
+          nest: () {
+            b.element(
+              'siri:ServiceRequest',
+              nest: () {
+                b
+                  ..element('siri:RequestTimestamp', nest: now)
+                  ..element('siri:RequestorRef', nest: requestorRef)
+                  ..element(
+                    requestName,
+                    nest: () {
+                      b.element('siri:RequestTimestamp', nest: now);
+                      body(b);
+                    },
+                  );
+              },
+            );
+          },
+        );
+      },
+    );
+    return b.buildDocument().toXmlString(pretty: true);
+  }
+
+  void _stopRestrictions(XmlBuilder b, int maxResults) {
+    b.element(
+      'Restrictions',
+      nest: () {
+        b
+          ..element('Type', nest: 'stop')
+          ..element('NumberOfResults', nest: maxResults.toString());
+      },
+    );
+  }
+
+  void _checkResults(int maxResults) => RangeError.checkValueInInterval(
+    maxResults,
+    1,
+    maxResultsLimit,
+    'maxResults',
+  );
+
+  static String _coord(double v) => v.toStringAsFixed(6);
+}
+
+/// Formatiert einen Zeitpunkt als UTC-Zeitstempel ohne Millisekunden,
+/// z. B. `2026-12-03T07:12:00Z`.
+String formatOjpTimestamp(DateTime time) {
+  final s = time.toUtc().toIso8601String();
+  final dot = s.indexOf('.');
+  return dot == -1 ? s : '${s.substring(0, dot)}Z';
+}

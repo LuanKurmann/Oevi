@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Andere Präfixe (ojp:) und Fahrten über Mitternacht bzw. mit Zeitzonen-Offset. -->
+<ojp:OJP xmlns:ojp="http://www.vdv.de/ojp" xmlns:s="http://www.siri.org.uk/siri" version="2.0">
+  <ojp:OJPResponse>
+    <s:ServiceDelivery>
+      <ojp:OJPStopEventDelivery>
+        <s:Status>true</s:Status>
+        <ojp:StopEventResult>
+          <ojp:StopEvent>
+            <ojp:ThisCall><ojp:CallAtStop>
+              <ojp:PlannedQuay><ojp:Text xml:lang="it">Molo 2</ojp:Text></ojp:PlannedQuay>
+              <ojp:ServiceDeparture>
+                <ojp:TimetabledTime>2026-12-03T23:58:00Z</ojp:TimetabledTime>
+                <ojp:EstimatedTime>2026-12-04T00:03:00Z</ojp:EstimatedTime>
+              </ojp:ServiceDeparture>
+            </ojp:CallAtStop></ojp:ThisCall>
+            <ojp:Service>
+              <ojp:OperatingDayRef>2026-12-03</ojp:OperatingDayRef>
+              <ojp:JourneyRef>ship-1</ojp:JourneyRef>
+              <ojp:Mode><ojp:PtMode>water</ojp:PtMode></ojp:Mode>
+              <ojp:PublishedServiceName><ojp:Text xml:lang="it">BAT 1</ojp:Text></ojp:PublishedServiceName>
+              <ojp:DestinationText><ojp:Text xml:lang="it">Locarno</ojp:Text></ojp:DestinationText>
+            </ojp:Service>
+          </ojp:StopEvent>
+        </ojp:StopEventResult>
+        <ojp:StopEventResult>
+          <ojp:StopEvent>
+            <ojp:ThisCall><ojp:CallAtStop>
+              <ojp:ServiceDeparture>
+                <!-- 01:05 Ortszeit (UTC+1) = 00:05 UTC -->
+                <ojp:TimetabledTime>2026-12-04T01:05:00+01:00</ojp:TimetabledTime>
+              </ojp:ServiceDeparture>
+            </ojp:CallAtStop></ojp:ThisCall>
+            <ojp:Service>
+              <ojp:OperatingDayRef>2026-12-03</ojp:OperatingDayRef>
+              <ojp:JourneyRef>cable-1</ojp:JourneyRef>
+              <ojp:Mode><ojp:PtMode>telecabin</ojp:PtMode><s:TelecabinSubmode>telecabin</s:TelecabinSubmode></ojp:Mode>
+              <ojp:PublishedServiceName><ojp:Text>Gondelbahn</ojp:Text></ojp:PublishedServiceName>
+              <ojp:DestinationText><ojp:Text>Cardada</ojp:Text></ojp:DestinationText>
+            </ojp:Service>
+          </ojp:StopEvent>
+        </ojp:StopEventResult>
+        <ojp:StopEventResult>
+          <ojp:StopEvent>
+            <ojp:ThisCall><ojp:CallAtStop>
+              <ojp:ServiceDeparture>
+                <ojp:TimetabledTime>kein-datum</ojp:TimetabledTime>
+              </ojp:ServiceDeparture>
+            </ojp:CallAtStop></ojp:ThisCall>
+            <ojp:Service>
+              <ojp:JourneyRef>invalid-time</ojp:JourneyRef>
+              <ojp:Mode><ojp:PtMode>bus</ojp:PtMode></ojp:Mode>
+            </ojp:Service>
+          </ojp:StopEvent>
+        </ojp:StopEventResult>
+      </ojp:OJPStopEventDelivery>
+    </s:ServiceDelivery>
+  </ojp:OJPResponse>
+</ojp:OJP>

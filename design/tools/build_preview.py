@@ -77,7 +77,7 @@ def main() -> None:
 :root {{
   --accent: {accents["petrol"]["seed"]};
   --bg: #FBF8F3; --surface: #FFFFFF; --surface-2: #F3EEE6; --ink: #1F2A37; --muted: #5B6675; --outline: #D9D2C7;
-  --ok: #1F8A5B; --late: #B86E00; --late-bg: #FFF1D6;
+  --ok: #1B7A50; --late: #9A5C00; --late-bg: #FFF1D6;
   --display: "Nunito", "Arial Rounded MT Bold", system-ui, sans-serif;
   --text: "Inter", system-ui, sans-serif;
 }}
@@ -261,7 +261,7 @@ footer {{ margin-top: 56px; color: var(--muted); font-size: 13px; }}
     {"".join(f'<div class="sw"><i style="background:{c}"></i>{n}</div>' for n, c in [("Himmel", "#BFE3F5"), ("Sonne", "#FFD27A"), ("Berg", "#9DB4D3"), ("Wiese", "#A8D8A0"), ("See", "#7CC6C9"), ("Sand", "#F6E7CF"), ("Aprikose", "#FFA374"), ("Rosé", "#F4B6C2"), ("Nacht", "#1E2348"), ("Tinte", "#1F2A37")])}
   </div>
   <div class="swatches" style="margin-top:10px">
-    {"".join(f'<div class="sw"><i style="background:{c}"></i>{n}</div>' for n, c in [("Pünktlich", "#1F8A5B"), ("Verspätet", "#B86E00"), ("Ausfall", "#C93545"), ("Info", "#2F6FC0")])}
+    {"".join(f'<div class="sw"><i style="background:{c}"></i>{n}</div>' for n, c in [("Pünktlich", "#1B7A50"), ("Verspätet", "#9A5C00"), ("Ausfall", "#BE3241"), ("Info", "#2D6BBA")])}
   </div>
 
   <h2>Maskottchen Övi – Stimmungen</h2>

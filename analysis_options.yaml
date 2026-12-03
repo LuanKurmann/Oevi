@@ -1,0 +1,19 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - lib/l10n/generated/**
+    - "**/*.g.dart"
+    - build/**
+    - android/**
+    - ios/**
+  errors:
+    # Riverpod/Router-Konstruktionen sind oft bewusst kurz gehalten.
+    lines_longer_than_80_chars: ignore
+
+linter:
+  rules:
+    # App-Code (kein veröffentlichtes Paket): Doku-Pflicht nur im ojp_client.
+    public_member_api_docs: false
+    # material_ui ersetzt package:flutter/material.dart (seit Flutter 3.47 veraltet).
+    deprecated_member_use_from_same_package: true

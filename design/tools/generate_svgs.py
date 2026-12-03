@@ -357,7 +357,7 @@ def empty_no_disruptions() -> str:
 <path d="M0 170 L50 120 L90 150 L140 100 L200 160 L280 120 V220 H0Z" fill="{P["mountain"]}" opacity=".7"/>
 <g id="viaduct"><rect x="20" y="150" width="240" height="14" rx="3" fill="#D9B48F"/><rect x="20" y="160" width="240" height="60" fill="#E7C7A3"/>{arches}</g>
 <g transform="translate(96 66) scale(0.44)">{mascot("happy", acc, "ed")}</g>
-<g id="check"><g transform="translate(30 30)"><circle cx="22" cy="22" r="22" fill="#1F8A5B"/><path d="M12 22 L19 29 L33 15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="check"><g transform="translate(30 30)"><circle cx="22" cy="22" r="22" fill="{TOKENS["status"]["light"]["onTime"]}"/><path d="M12 22 L19 29 L33 15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
 </g>'''
     return svg(280, 220, body, "Keine Störungen – alles im Lot")
 
@@ -377,7 +377,7 @@ def empty_offline() -> str:
 <g id="mast"><g transform="translate(120 34)">
   <path d="M8 56 L8 18" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>
   <path d="M0 56 L8 30 L16 56" fill="none" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="8" cy="16" r="5" fill="#C93545"/>
+  <circle cx="8" cy="16" r="5" fill="{TOKENS["status"]["light"]["cancelled"]}"/>
   <g fill="none" stroke="#AEB8C8" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 5">
     <path d="M-6 6 Q8 -8 22 6"/><path d="M-14 0 Q8 -20 30 0"/>
   </g>
