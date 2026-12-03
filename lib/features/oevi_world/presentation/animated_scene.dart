@@ -9,6 +9,7 @@ import 'package:oevi/design_system/assets.dart';
 import 'package:oevi/design_system/widgets/oevi_illustration.dart';
 import 'package:oevi/features/oevi_world/domain/drive_path.dart';
 import 'package:oevi/features/oevi_world/domain/scene.dart';
+import 'package:oevi/features/oevi_world/domain/scene_layout.dart';
 import 'package:oevi/features/oevi_world/presentation/scene_painters.dart';
 import 'package:oevi/features/settings/application/settings_controller.dart';
 
@@ -95,7 +96,8 @@ class _AnimatedSceneState extends ConsumerState<AnimatedScene>
     final accent = ref.watch(
       settingsControllerProvider.select((s) => s.accent),
     );
-    final mood = scene.mascotSleeping ? 'sleeping' : 'happy';
+    final mood = scene.mascotMood;
+    final headlight = SceneEffects.forScene(scene).headlight;
     final body = OeviIllustration(OeviAssets.mascotSide(mood, accent));
     final label = widget.semanticLabel;
 
@@ -122,6 +124,7 @@ class _AnimatedSceneState extends ConsumerState<AnimatedScene>
               tramTime: () => _tramTime,
               scale: s,
               body: body,
+              headlight: headlight,
               onTap: _onTramTap,
             ),
             IgnorePointer(
@@ -147,6 +150,7 @@ class _Tram extends StatelessWidget {
     required this.tramTime,
     required this.scale,
     required this.body,
+    required this.headlight,
     required this.onTap,
   });
 
@@ -154,6 +158,7 @@ class _Tram extends StatelessWidget {
   final double Function() tramTime;
   final double scale;
   final Widget body;
+  final bool headlight;
   final VoidCallback onTap;
 
   static const double _wheelBottom = 110 * OeviDrive.scale;
@@ -197,6 +202,8 @@ class _Tram extends StatelessWidget {
                         clipBehavior: Clip.none,
                         children: [
                           body!,
+                          if (headlight)
+                            const CustomPaint(painter: HeadlightPainter()),
                           if (pose.spark)
                             const CustomPaint(painter: SparkPainter()),
                         ],

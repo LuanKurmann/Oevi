@@ -52,9 +52,19 @@ class SkyPainter extends _ScenePainter {
     DayPhase.day => (OeviPalette.sky, OeviPalette.skyLight),
   };
 
+  /// Himmelsfarben inklusive Abdunkelung durch Wolken und Regen.
+  static (Color, Color) dimmedSkyColors(SceneState scene) {
+    final (top, bottom) = skyColors(scene);
+    final dim = SceneEffects.forScene(scene).skyDim;
+    final grey = scene.phase == DayPhase.night
+        ? const Color(0xFF15182A)
+        : const Color(0xFF8E9AAB);
+    return (Color.lerp(top, grey, dim)!, Color.lerp(bottom, grey, dim * 0.8)!);
+  }
+
   @override
   void paintScene(Canvas canvas, double t) {
-    final (top, bottom) = skyColors(scene);
+    final (top, bottom) = dimmedSkyColors(scene);
     const rect = Rect.fromLTWH(0, 0, SceneLayout.width, SceneLayout.height);
     canvas.drawRect(
       rect,
@@ -65,21 +75,24 @@ class SkyPainter extends _ScenePainter {
           colors: [top, bottom],
         ).createShader(rect),
     );
-    if (effects.stars) _stars(canvas, t);
-    if (effects.moon) _moon(canvas, t);
-    if (effects.sun) _sun(canvas, t);
-    if (effects.clouds) _clouds(canvas, t);
+    if (effects.stars > 0) _stars(canvas, t, effects.stars);
+    if (effects.moon > 0) _moon(canvas, t, effects.moon);
+    if (effects.sun > 0) _sun(canvas, t, effects.sun);
+    if (effects.lightning) _bolt(canvas, t);
+    _clouds(canvas, t);
     if (effects.birds) _birds(canvas, t);
   }
 
-  void _stars(Canvas canvas, double t) {
+  void _stars(Canvas canvas, double t, double visibility) {
     final paint = Paint();
     for (final s in SceneLayout.stars) {
-      paint.color = OeviPalette.nightStar.withValues(alpha: s.opacityAt(t));
+      paint.color = OeviPalette.nightStar.withValues(
+        alpha: s.opacityAt(t) * visibility,
+      );
       canvas.drawCircle(Offset(s.x, s.y), s.radius, paint);
     }
     final p = SceneLayout.shootingStarAt(t);
-    if (p != null) {
+    if (p != null && visibility > 0.9) {
       const start = Offset(40, 22);
       const dir = Offset(0.94, 0.34);
       final head = start + dir * (150 * p);
@@ -100,12 +113,13 @@ class SkyPainter extends _ScenePainter {
     }
   }
 
-  void _moon(Canvas canvas, double t) {
+  void _moon(Canvas canvas, double t, double visibility) {
     const c = Offset(322, 52);
     canvas.drawCircle(
       c,
       30 * SceneLayout.sunPulse(t),
-      Paint()..color = OeviPalette.nightStar.withValues(alpha: 0.12),
+      Paint()
+        ..color = OeviPalette.nightStar.withValues(alpha: 0.12 * visibility),
     );
     final crescent = Path.combine(
       PathOperation.difference,
@@ -113,10 +127,13 @@ class SkyPainter extends _ScenePainter {
       Path()
         ..addOval(Rect.fromCircle(center: const Offset(334, 44), radius: 18)),
     );
-    canvas.drawPath(crescent, Paint()..color = OeviPalette.nightStar);
+    canvas.drawPath(
+      crescent,
+      Paint()..color = OeviPalette.nightStar.withValues(alpha: visibility),
+    );
   }
 
-  void _sun(Canvas canvas, double t) {
+  void _sun(Canvas canvas, double t, double visibility) {
     final p = SceneLayout.sunFor(scene.phase);
     final c = Offset(p.x, p.y);
     final low = scene.phase == DayPhase.dawn || scene.phase == DayPhase.dusk;
@@ -125,11 +142,11 @@ class SkyPainter extends _ScenePainter {
     canvas.drawCircle(
       c,
       34 * SceneLayout.sunPulse(t),
-      Paint()..color = glow.withValues(alpha: 0.7),
+      Paint()..color = glow.withValues(alpha: 0.7 * visibility),
     );
     // Langsam drehende Strahlen.
     final rays = Paint()
-      ..color = core.withValues(alpha: 0.55)
+      ..color = core.withValues(alpha: 0.55 * visibility)
       ..strokeWidth = 3
       ..strokeCap = StrokeCap.round;
     final turn = t * 2 * math.pi / 40;
@@ -138,16 +155,23 @@ class SkyPainter extends _ScenePainter {
       final d = Offset(math.cos(a), math.sin(a));
       canvas.drawLine(c + d * 26, c + d * 31, rays);
     }
-    canvas.drawCircle(c, 21, Paint()..color = core);
+    canvas.drawCircle(
+      c,
+      21,
+      Paint()..color = core.withValues(alpha: visibility),
+    );
   }
 
   void _clouds(Canvas canvas, double t) {
-    final tint = switch (scene.phase) {
+    final base = switch (scene.phase) {
+      DayPhase.night => const Color(0xFF4A4F78),
       DayPhase.dawn || DayPhase.dusk => const Color(0xFFFFE8EE),
       _ when winter => const Color(0xFFF4F7FB),
       _ => OeviPalette.cloud,
     };
-    for (final cloud in SceneLayout.clouds) {
+    final dark = night ? const Color(0xFF2A2D45) : const Color(0xFF7D8796);
+    final tint = Color.lerp(base, dark, effects.cloudShade)!;
+    for (final cloud in SceneLayout.cloudsFor(effects.cloudCover)) {
       final s = cloud.scale;
       final x = cloud.xAt(t);
       final y = cloud.y;
@@ -163,6 +187,33 @@ class SkyPainter extends _ScenePainter {
         ..drawCircle(Offset(x + 22 * s, y), 12 * s, paint)
         ..drawCircle(Offset(x + 40 * s, y - 2 * s), 9 * s, paint);
     }
+  }
+
+  void _bolt(Canvas canvas, double t) {
+    final bolt = SceneLayout.lightningAt(t).bolt;
+    if (bolt == null) return;
+    final path = Path()..moveTo(bolt.first.x, bolt.first.y);
+    for (final p in bolt.skip(1)) {
+      path.lineTo(p.x, p.y);
+    }
+    canvas
+      ..drawPath(
+        path,
+        Paint()
+          ..color = const Color(0xFFFFF3B0).withValues(alpha: 0.45)
+          ..strokeWidth = 6
+          ..style = PaintingStyle.stroke
+          ..strokeJoin = StrokeJoin.round
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
+      )
+      ..drawPath(
+        path,
+        Paint()
+          ..color = Colors.white
+          ..strokeWidth = 1.8
+          ..style = PaintingStyle.stroke
+          ..strokeJoin = StrokeJoin.round,
+      );
   }
 
   void _birds(Canvas canvas, double t) {
@@ -201,6 +252,22 @@ class LandEffectsPainter extends _ScenePainter {
       final x = g.x + s.dx;
       canvas.drawLine(Offset(x, g.y), Offset(x + 18, g.y), glint);
     }
+    if (effects.rain > 0) {
+      final ring = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.8;
+      for (final sp in SceneLayout.splashesAt(t)) {
+        ring.color = glintColor.withValues(alpha: sp.opacity);
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(sp.x, sp.y),
+            width: sp.radius * 2.6,
+            height: sp.radius,
+          ),
+          ring,
+        );
+      }
+    }
     if (effects.smoke) {
       final smokeColor = night
           ? const Color(0xFFB4BBDA)
@@ -209,6 +276,35 @@ class LandEffectsPainter extends _ScenePainter {
       for (final puff in SceneLayout.smokeAt(t)) {
         paint.color = smokeColor.withValues(alpha: puff.opacity);
         canvas.drawCircle(Offset(puff.x, puff.y), puff.radius, paint);
+      }
+    }
+    if (effects.fog) {
+      final fogColor = night ? const Color(0xFF8A90B8) : Colors.white;
+      // Schleier über der ganzen Landschaft, dazu ziehende Schwaden.
+      canvas.drawRect(
+        const Rect.fromLTWH(0, 60, SceneLayout.width, 160),
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              fogColor.withValues(alpha: 0),
+              fogColor.withValues(alpha: 0.45),
+              fogColor.withValues(alpha: 0.2),
+            ],
+          ).createShader(const Rect.fromLTWH(0, 60, SceneLayout.width, 160)),
+      );
+      final band = Paint()
+        ..color = fogColor.withValues(alpha: 0.55)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
+      for (final b in SceneLayout.fogAt(t)) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(b.x, b.y, b.width, b.height),
+            Radius.circular(b.height / 2),
+          ),
+          band,
+        );
       }
     }
   }
@@ -230,6 +326,24 @@ class WeatherPainter extends _ScenePainter {
 
   @override
   void paintScene(Canvas canvas, double t) {
+    if (effects.rain > 0) {
+      final dir = SceneLayout.rainDirection;
+      final drop = Paint()
+        ..color = (night ? const Color(0xFFAFC0E8) : const Color(0xFFE8F1FA))
+            .withValues(alpha: 0.75)
+        ..strokeWidth = 1.1
+        ..strokeCap = StrokeCap.round;
+      final drops = SceneLayout.raindrops;
+      final visible = (drops.length * effects.rain).round();
+      for (final d in drops.take(visible)) {
+        final p = d.positionAt(t);
+        canvas.drawLine(
+          Offset(p.x, p.y),
+          Offset(p.x - dir.x * d.size, p.y - dir.y * d.size),
+          drop,
+        );
+      }
+    }
     if (effects.snow) {
       final paint = Paint()
         ..color = (night ? const Color(0xFFE6EAFF) : Colors.white).withValues(
@@ -260,7 +374,47 @@ class WeatherPainter extends _ScenePainter {
           ..restore();
       }
     }
+    if (effects.lightning) {
+      final flash = SceneLayout.lightningAt(t).flash;
+      if (flash > 0) {
+        canvas.drawRect(
+          const Rect.fromLTWH(0, 0, SceneLayout.width, SceneLayout.height),
+          Paint()..color = Colors.white.withValues(alpha: 0.38 * flash),
+        );
+      }
+    }
   }
+}
+
+/// Licht von Övi bei Regen und Nebel (SVG-Koordinaten wie [WheelsPainter]).
+class HeadlightPainter extends CustomPainter {
+  const new();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas
+      ..save()
+      ..scale(size.width / 240);
+    const c = Offset(221, 86);
+    canvas
+      ..drawPath(
+        Path()
+          ..moveTo(c.dx, c.dy - 3)
+          ..lineTo(c.dx + 46, c.dy - 10)
+          ..lineTo(c.dx + 46, c.dy + 16)
+          ..lineTo(c.dx, c.dy + 3)
+          ..close(),
+        Paint()
+          ..shader = const LinearGradient(
+            colors: [Color(0x88FFF1C2), Color(0x00FFF1C2)],
+          ).createShader(Rect.fromLTWH(c.dx, c.dy - 10, 46, 26)),
+      )
+      ..drawCircle(c, 4.5, Paint()..color = const Color(0xFFFFF1C2))
+      ..restore();
+  }
+
+  @override
+  bool shouldRepaint(HeadlightPainter oldDelegate) => false;
 }
 
 /// Räder von Övi, gezeichnet in den Koordinaten des Seitenansicht-SVGs

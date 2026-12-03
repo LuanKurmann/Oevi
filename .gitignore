@@ -55,3 +55,4 @@ coverage/
 .env.*
 secrets.json
 config/*.local.json
+test/goldens/failures/

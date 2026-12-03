@@ -61,5 +61,14 @@
         "type": "String"
       }
     }
-  }
+  },
+  "appearanceWeatherTitle": "Le temps dans le monde d’Övi",
+  "appearanceWeatherHint": "Pour l’instant, le temps suit la saison. Ici, tu peux essayer chaque météo – jusqu’au prochain démarrage de l’app.",
+  "weatherAuto": "Automatique",
+  "weatherClear": "Ensoleillé",
+  "weatherCloudy": "Nuageux",
+  "weatherFog": "Brouillard",
+  "weatherRain": "Pluie",
+  "weatherThunderstorm": "Orage",
+  "weatherSnow": "Neige"
 }

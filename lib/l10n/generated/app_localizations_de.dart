@@ -134,4 +134,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String aboutVersion(String version) {
     return 'Version $version';
   }
+
+  @override
+  String get appearanceWeatherTitle => 'Wetter in der Övi-Welt';
+
+  @override
+  String get appearanceWeatherHint =>
+      'Vorerst passt das Wetter zur Jahreszeit. Hier kannst du jedes Wetter ausprobieren – bis zum nächsten Start der App.';
+
+  @override
+  String get weatherAuto => 'Automatisch';
+
+  @override
+  String get weatherClear => 'Sonnig';
+
+  @override
+  String get weatherCloudy => 'Bewölkt';
+
+  @override
+  String get weatherFog => 'Nebel';
+
+  @override
+  String get weatherRain => 'Regen';
+
+  @override
+  String get weatherThunderstorm => 'Gewitter';
+
+  @override
+  String get weatherSnow => 'Schnee';
 }

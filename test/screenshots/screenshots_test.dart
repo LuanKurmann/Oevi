@@ -86,4 +86,24 @@ void main() {
     await openAppearance(tester);
     await shot('08_darstellung_dunkel');
   });
+
+  testWidgets('09 Wetter-Vorschau, dann Heute bei Gewitter', (tester) async {
+    await pumpOeviApp(tester, size: size, devicePixelRatio: dpr);
+    await openAppearance(tester);
+    final storm = find.widgetWithText(ChoiceChip, 'Gewitter');
+    await tester.scrollUntilVisible(
+      storm,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(storm);
+    await settle(tester);
+    await shot('09_wetter_vorschau');
+
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    await openTab(tester, 'Heute');
+    await shot('10_heute_gewitter');
+  });
 }

@@ -7,25 +7,33 @@ import 'package:material_ui/material_ui.dart';
 import 'package:oevi/core/providers.dart';
 import 'package:oevi/design_system/theme/oevi_theme.dart';
 import 'package:oevi/design_system/tokens/tokens.g.dart';
+import 'package:oevi/features/oevi_world/application/scene_provider.dart';
 import 'package:oevi/features/oevi_world/domain/drive_path.dart';
+import 'package:oevi/features/oevi_world/domain/weather.dart';
 import 'package:oevi/features/oevi_world/presentation/scene_header.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Rendert die lebendige Övi-Welt (Sommer mit ganzem Fahrzyklus, Winter,
-/// Nacht) als Einzelbilder nach `build/oevi_drive/<szene>/`. Daraus macht
+/// Nacht und die Wetter-Varianten) als Einzelbilder nach `build/oevi_drive/<szene>/`. Daraus macht
 /// `tool/make_drive_gif.py` GIFs.
 ///
 /// `flutter test test/screenshots/drive_animation_test.dart --run-skipped --update-goldens`
 void main() {
   const fps = 12;
-  final scenes = <(String, DateTime, double)>[
-    ('sommer', DateTime(2026, 7, 14, 10), OeviDrive.cycle),
-    ('winter', DateTime(2026, 1, 20, 10), 8),
-    ('nacht', DateTime(2026, 12, 3, 23), 10),
+  final summer = DateTime(2026, 7, 14, 10);
+  final scenes = <(String, DateTime, double, WeatherCondition?)>[
+    ('sommer', summer, OeviDrive.cycle, null),
+    ('winter', DateTime(2026, 1, 20, 10), 8, null),
+    ('nacht', DateTime(2026, 12, 3, 23), 10, null),
+    ('bewoelkt', summer, 6, WeatherCondition.cloudy),
+    ('nebel', summer, 8, WeatherCondition.fog),
+    ('regen', summer, 8, WeatherCondition.rain),
+    ('gewitter', summer, 8, WeatherCondition.thunderstorm),
+    ('regennacht', DateTime(2026, 9, 3, 23), 6, WeatherCondition.rain),
   ];
 
-  for (final (name, now, seconds) in scenes) {
+  for (final (name, now, seconds, weather) in scenes) {
     testWidgets('Övi-Welt $name – Einzelbilder', (tester) async {
       tester.view
         ..devicePixelRatio = 2
@@ -39,8 +47,10 @@ void main() {
           overrides: [
             sharedPreferencesProvider.overrideWithValue(prefs),
             clockProvider.overrideWithValue(() => now),
+            weatherPreviewProvider.overrideWithBuild((ref, _) => weather),
           ],
           child: MaterialApp(
+            debugShowCheckedModeBanner: false,
             theme: OeviTheme.build(
               accent: OeviAccent.fallback,
               brightness: Brightness.light,

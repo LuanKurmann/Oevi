@@ -166,5 +166,41 @@
         "type": "String"
       }
     }
+  },
+  "appearanceWeatherTitle": "Wetter in der Övi-Welt",
+  "@appearanceWeatherTitle": {
+    "description": "Titel: Wetter-Vorschau in Darstellung"
+  },
+  "appearanceWeatherHint": "Vorerst passt das Wetter zur Jahreszeit. Hier kannst du jedes Wetter ausprobieren – bis zum nächsten Start der App.",
+  "@appearanceWeatherHint": {
+    "description": "Hinweis unter der Wetter-Vorschau"
+  },
+  "weatherAuto": "Automatisch",
+  "@weatherAuto": {
+    "description": "Wetter-Vorschau: automatisch"
+  },
+  "weatherClear": "Sonnig",
+  "@weatherClear": {
+    "description": "Wetter: klar/sonnig"
+  },
+  "weatherCloudy": "Bewölkt",
+  "@weatherCloudy": {
+    "description": "Wetter: bewölkt"
+  },
+  "weatherFog": "Nebel",
+  "@weatherFog": {
+    "description": "Wetter: Nebel"
+  },
+  "weatherRain": "Regen",
+  "@weatherRain": {
+    "description": "Wetter: Regen"
+  },
+  "weatherThunderstorm": "Gewitter",
+  "@weatherThunderstorm": {
+    "description": "Wetter: Gewitter"
+  },
+  "weatherSnow": "Schnee",
+  "@weatherSnow": {
+    "description": "Wetter: Schnee"
   }
 }

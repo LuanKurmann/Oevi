@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:oevi/core/providers.dart';
 import 'package:oevi/features/oevi_world/application/scene_provider.dart';
 import 'package:oevi/features/oevi_world/domain/scene.dart';
+import 'package:oevi/features/oevi_world/domain/weather.dart';
 
 void main() {
   group('resolveScene – Tageszeit', () {
@@ -62,7 +63,45 @@ void main() {
       const b = SceneState(phase: DayPhase.day, season: Season.summer);
       expect(a, b);
       expect(a.hashCode, b.hashCode);
-      expect(a.toString(), 'SceneState(day, summer)');
+      expect(a.toString(), 'SceneState(day, summer, clear)');
+      expect(a, isNot(a.withWeather(WeatherCondition.rain)));
+    });
+
+    test('Wetter bestimmt Stimmung und Szene', () {
+      const day = SceneState(phase: DayPhase.day, season: Season.summer);
+      expect(day.mascotMood, 'happy');
+      expect(day.withWeather(WeatherCondition.rain).mascotMood, 'worried');
+      expect(
+        day.withWeather(WeatherCondition.thunderstorm).mascotMood,
+        'worried',
+      );
+      expect(day.withWeather(WeatherCondition.fog).mascotMood, 'happy');
+      expect(day.withWeather(WeatherCondition.snow).assetName, 'day_winter');
+      const night = SceneState(phase: DayPhase.night, season: Season.summer);
+      expect(night.withWeather(WeatherCondition.rain).mascotMood, 'sleeping');
+      expect(night.withWeather(WeatherCondition.snow).assetName, 'night');
+    });
+
+    test('Wetter-Standard je Jahreszeit', () {
+      expect(
+        WeatherCondition.seasonalDefault(Season.winter),
+        WeatherCondition.snow,
+      );
+      expect(
+        WeatherCondition.seasonalDefault(Season.summer),
+        WeatherCondition.clear,
+      );
+      expect(
+        resolveScene(DateTime(2026, 1, 10, 12)).weather,
+        WeatherCondition.snow,
+      );
+      expect(
+        [
+          for (final w in WeatherCondition.values)
+            if (w.isGloomy) w,
+        ],
+        [WeatherCondition.rain, WeatherCondition.thunderstorm],
+      );
     });
   });
 
@@ -75,7 +114,27 @@ void main() {
     addTearDown(container.dispose);
     expect(
       container.read(sceneProvider),
-      const SceneState(phase: DayPhase.night, season: Season.winter),
+      const SceneState(
+        phase: DayPhase.night,
+        season: Season.winter,
+        weather: WeatherCondition.snow,
+      ),
     );
+  });
+
+  test('Wetter-Vorschau überschreibt das Wetter, null = automatisch', () {
+    final container = ProviderContainer(
+      overrides: [
+        clockProvider.overrideWithValue(() => DateTime(2026, 7, 10, 12)),
+      ],
+    );
+    addTearDown(container.dispose);
+    expect(container.read(sceneProvider).weather, WeatherCondition.clear);
+    container
+        .read(weatherPreviewProvider.notifier)
+        .select(WeatherCondition.rain);
+    expect(container.read(sceneProvider).weather, WeatherCondition.rain);
+    container.read(weatherPreviewProvider.notifier).select(null);
+    expect(container.read(sceneProvider).weather, WeatherCondition.clear);
   });
 }

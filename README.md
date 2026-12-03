@@ -18,6 +18,13 @@ Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss).
 ![Övi fährt durch die Övi-Welt](docs/screenshots/oevi_welt_sommer.gif)
 
 <p>
+  <img src="docs/screenshots/oevi_welt_regen.gif" width="290" alt="Övi-Welt bei Regen">
+  <img src="docs/screenshots/oevi_welt_gewitter.gif" width="290" alt="Övi-Welt bei Gewitter">
+  <img src="docs/screenshots/oevi_welt_nebel.gif" width="290" alt="Övi-Welt bei Nebel">
+  <img src="docs/screenshots/oevi_welt_winter.gif" width="290" alt="Övi-Welt im Winter mit Schnee">
+</p>
+
+<p>
   <img src="docs/screenshots/01_heute.png" width="200" alt="Heute">
   <img src="docs/screenshots/02_heute_nacht_dunkel.png" width="200" alt="Heute, Nacht, dunkel">
   <img src="docs/screenshots/07_darstellung.png" width="200" alt="Darstellung">

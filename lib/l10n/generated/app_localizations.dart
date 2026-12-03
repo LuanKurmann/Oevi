@@ -329,6 +329,60 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Version {version}'**
   String aboutVersion(String version);
+
+  /// Titel: Wetter-Vorschau in Darstellung
+  ///
+  /// In de, this message translates to:
+  /// **'Wetter in der Övi-Welt'**
+  String get appearanceWeatherTitle;
+
+  /// Hinweis unter der Wetter-Vorschau
+  ///
+  /// In de, this message translates to:
+  /// **'Vorerst passt das Wetter zur Jahreszeit. Hier kannst du jedes Wetter ausprobieren – bis zum nächsten Start der App.'**
+  String get appearanceWeatherHint;
+
+  /// Wetter-Vorschau: automatisch
+  ///
+  /// In de, this message translates to:
+  /// **'Automatisch'**
+  String get weatherAuto;
+
+  /// Wetter: klar/sonnig
+  ///
+  /// In de, this message translates to:
+  /// **'Sonnig'**
+  String get weatherClear;
+
+  /// Wetter: bewölkt
+  ///
+  /// In de, this message translates to:
+  /// **'Bewölkt'**
+  String get weatherCloudy;
+
+  /// Wetter: Nebel
+  ///
+  /// In de, this message translates to:
+  /// **'Nebel'**
+  String get weatherFog;
+
+  /// Wetter: Regen
+  ///
+  /// In de, this message translates to:
+  /// **'Regen'**
+  String get weatherRain;
+
+  /// Wetter: Gewitter
+  ///
+  /// In de, this message translates to:
+  /// **'Gewitter'**
+  String get weatherThunderstorm;
+
+  /// Wetter: Schnee
+  ///
+  /// In de, this message translates to:
+  /// **'Schnee'**
+  String get weatherSnow;
 }
 
 class _AppLocalizationsDelegate

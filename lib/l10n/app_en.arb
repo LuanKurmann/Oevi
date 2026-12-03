@@ -61,5 +61,14 @@
         "type": "String"
       }
     }
-  }
+  },
+  "appearanceWeatherTitle": "Weather in Övi’s world",
+  "appearanceWeatherHint": "For now the weather follows the season. Try any weather here – until the app restarts.",
+  "weatherAuto": "Automatic",
+  "weatherClear": "Sunny",
+  "weatherCloudy": "Cloudy",
+  "weatherFog": "Fog",
+  "weatherRain": "Rain",
+  "weatherThunderstorm": "Thunderstorm",
+  "weatherSnow": "Snow"
 }

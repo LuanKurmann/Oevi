@@ -4,6 +4,7 @@ import 'package:oevi/design_system/tokens/tokens.g.dart';
 import 'package:oevi/features/oevi_world/application/scene_provider.dart';
 import 'package:oevi/features/oevi_world/domain/scene.dart';
 import 'package:oevi/features/oevi_world/presentation/animated_scene.dart';
+import 'package:oevi/features/oevi_world/presentation/weather_label.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
 
 /// Kopfillustration „Övi-Welt“ mit tageszeitabhängiger Begrüssung.
@@ -35,7 +36,8 @@ class SceneHeader extends ConsumerWidget {
             aspectRatio: aspectRatio,
             child: AnimatedScene(
               scene: scene,
-              semanticLabel: l10n.sceneSemantics,
+              semanticLabel:
+                  '${l10n.sceneSemantics}. ${weatherLabel(l10n, scene.weather)}',
             ),
           ),
         ),

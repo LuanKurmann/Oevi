@@ -6,6 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:oevi/design_system/assets.dart';
 import 'package:oevi/design_system/tokens/tokens.g.dart';
 import 'package:oevi/design_system/widgets/oevi_illustration.dart';
+import 'package:oevi/features/oevi_world/application/scene_provider.dart';
+import 'package:oevi/features/oevi_world/domain/weather.dart';
+import 'package:oevi/features/oevi_world/presentation/weather_label.dart';
 import 'package:oevi/features/settings/application/settings_controller.dart';
 import 'package:oevi/features/settings/domain/app_settings.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
@@ -18,7 +21,8 @@ const Map<String, String> nativeLanguageNames = {
   'en': 'English',
 };
 
-/// Darstellung: Akzentfarbe (mit Övi-Vorschau), Hell/Dunkel, Sprache.
+/// Darstellung: Akzentfarbe (mit Övi-Vorschau), Hell/Dunkel, Sprache,
+/// Wetter-Vorschau der Övi-Welt.
 class AppearanceScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -29,6 +33,8 @@ class AppearanceScreen extends ConsumerWidget {
     final controller = ref.read(settingsControllerProvider.notifier);
     final text = Theme.of(context).textTheme;
     final lang = Localizations.localeOf(context).languageCode;
+    final weatherPreview = ref.watch(weatherPreviewProvider);
+    final weather = ref.read(weatherPreviewProvider.notifier);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.moreAppearance)),
@@ -105,11 +111,43 @@ class AppearanceScreen extends ConsumerWidget {
                 ),
             ],
           ),
+          const SizedBox(height: OeviSpacing.xxl),
+          Text(l10n.appearanceWeatherTitle, style: text.titleLarge),
+          const SizedBox(height: OeviSpacing.sm),
+          Text(l10n.appearanceWeatherHint, style: text.bodyMedium),
+          const SizedBox(height: OeviSpacing.md),
+          Wrap(
+            spacing: OeviSpacing.sm,
+            runSpacing: OeviSpacing.sm,
+            children: [
+              ChoiceChip(
+                label: Text(l10n.weatherAuto),
+                selected: weatherPreview == null,
+                onSelected: (_) => weather.select(null),
+              ),
+              for (final w in WeatherCondition.values)
+                ChoiceChip(
+                  avatar: Icon(_weatherIcon(w), size: 18),
+                  label: Text(weatherLabel(l10n, w)),
+                  selected: weatherPreview == w,
+                  onSelected: (_) => weather.select(w),
+                ),
+            ],
+          ),
         ],
       ),
     );
   }
 }
+
+IconData _weatherIcon(WeatherCondition w) => switch (w) {
+  WeatherCondition.clear => Icons.wb_sunny_rounded,
+  WeatherCondition.cloudy => Icons.cloud_rounded,
+  WeatherCondition.fog => Icons.foggy,
+  WeatherCondition.rain => Icons.water_drop_rounded,
+  WeatherCondition.thunderstorm => Icons.thunderstorm_rounded,
+  WeatherCondition.snow => Icons.ac_unit_rounded,
+};
 
 class _MascotPreview extends StatelessWidget {
   const new({required this.accent, required this.label});

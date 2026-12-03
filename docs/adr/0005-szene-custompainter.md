@@ -26,3 +26,18 @@ Diese Funktionen liegen in `domain/` und sind vollständig getestet.
 - Bei «Bewegung reduzieren» läuft keine Uhr.
 - Positionen, die in SVG und Dart vorkommen (Halt, Kamine), sind an beiden Stellen mit Querverweis kommentiert.
 - Feinere Figuren-Animationen (Mimik, Gesten) bleiben für Rive vorgesehen.
+
+## Nachtrag: Wetter
+
+Die Szene kennt sechs Wetterlagen (`WeatherCondition`: sonnig, bewölkt,
+Nebel, Regen, Gewitter, Schnee). `SceneEffects.forScene` übersetzt Wetter,
+Tageszeit und Jahreszeit in Stärken (Sonne/Mond/Sterne 0…1, Bewölkungsgrad,
+Abdunkelung, Regenmenge, Blitz, Nebel, Licht an Övi); die Painter zeichnen
+nur noch, was dort steht. Bei Regen und Gewitter schaut Övi besorgt und
+fährt mit Licht.
+
+Bis echte Wetterdaten angebunden sind (nach Phase 1, über die Koordinaten
+der ersten Favoriten-Haltestelle, gerundet und zwischengespeichert), folgt
+das Wetter der Jahreszeit (Winter → Schnee, sonst sonnig). Unter
+*Darstellung → Wetter in der Övi-Welt* lässt sich jede Lage ausprobieren;
+diese Vorschau wird bewusst nicht gespeichert.

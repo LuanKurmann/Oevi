@@ -2,50 +2,107 @@ import 'dart:math' as math;
 
 import 'package:meta/meta.dart';
 import 'package:oevi/features/oevi_world/domain/scene.dart';
+import 'package:oevi/features/oevi_world/domain/weather.dart';
 
 /// Ein Punkt in Szenen-Einheiten (Szene 390 × 220). Bewusst ohne
 /// `dart:ui`, damit die Logik reines Dart bleibt.
 typedef ScenePoint = ({double x, double y});
 
-/// Welche bewegten Elemente eine Szene zeigt.
+/// Bewölkungsgrad.
+enum CloudCover { none, light, broken, overcast }
+
+/// Welche bewegten Elemente eine Szene zeigt und wie stark.
 @immutable
 final class SceneEffects {
   const new({
     required this.sun,
     required this.moon,
     required this.stars,
-    required this.clouds,
+    required this.cloudCover,
+    required this.cloudShade,
+    required this.skyDim,
     required this.birds,
     required this.snow,
+    required this.rain,
+    required this.lightning,
+    required this.fog,
     required this.leaves,
     required this.smoke,
+    required this.headlight,
   });
 
-  /// Leitet die Effekte aus Tageszeit und Jahreszeit ab.
+  /// Leitet die Effekte aus Tageszeit, Jahreszeit und Wetter ab.
   factory forScene(SceneState scene) {
     final night = scene.phase == DayPhase.night;
-    final winter = scene.season == Season.winter;
+    final w = scene.weather;
+    final cold = scene.season == Season.winter || w == WeatherCondition.snow;
     final autumn = scene.season == Season.autumn;
+    final (
+      double sky,
+      CloudCover cover,
+      double shade,
+      double dim,
+    ) = switch (w) {
+      WeatherCondition.clear => (
+        1.0,
+        night ? CloudCover.none : CloudCover.light,
+        0.0,
+        0.0,
+      ),
+      WeatherCondition.cloudy => (0.55, CloudCover.broken, 0.25, 0.15),
+      WeatherCondition.fog => (0.3, CloudCover.light, 0.1, 0.1),
+      WeatherCondition.rain => (0.0, CloudCover.overcast, 0.6, 0.35),
+      WeatherCondition.thunderstorm => (0.0, CloudCover.overcast, 0.85, 0.55),
+      WeatherCondition.snow => (0.25, CloudCover.broken, 0.2, 0.1),
+    };
+    final calm = w == WeatherCondition.clear || w == WeatherCondition.cloudy;
     return SceneEffects(
-      sun: !night,
-      moon: night,
-      stars: night,
-      clouds: !night,
-      birds: !night && !winter,
-      snow: winter,
-      leaves: autumn,
-      smoke: winter || autumn || night,
+      sun: night ? 0 : sky,
+      moon: night ? sky : 0,
+      stars: night ? (w == WeatherCondition.cloudy ? 0.35 : sky) : 0,
+      cloudCover: cover,
+      cloudShade: shade,
+      skyDim: dim,
+      birds: !night && !cold && calm,
+      snow: w == WeatherCondition.snow,
+      rain: switch (w) {
+        WeatherCondition.rain => 0.7,
+        WeatherCondition.thunderstorm => 1,
+        _ => 0,
+      },
+      lightning: w == WeatherCondition.thunderstorm,
+      fog: w == WeatherCondition.fog,
+      leaves: autumn && calm,
+      smoke: cold || autumn || night || w == WeatherCondition.fog,
+      headlight: w.isGloomy || w == WeatherCondition.fog,
     );
   }
 
-  final bool sun;
-  final bool moon;
-  final bool stars;
-  final bool clouds;
+  /// Sichtbarkeit von Sonne, Mond und Sternen (0…1).
+  final double sun;
+  final double moon;
+  final double stars;
+
+  final CloudCover cloudCover;
+
+  /// Wie grau die Wolken sind (0 weiss … 1 dunkelgrau).
+  final double cloudShade;
+
+  /// Wie stark der Himmel abgedunkelt wird (0…1).
+  final double skyDim;
+
   final bool birds;
   final bool snow;
+
+  /// Regenstärke (0 = kein Regen, 1 = Gewitterguss).
+  final double rain;
+  final bool lightning;
+  final bool fog;
   final bool leaves;
   final bool smoke;
+
+  /// Övi fährt mit Licht (Regen, Gewitter, Nebel).
+  final bool headlight;
 }
 
 /// Ein Stern: Lage, Grösse und eigener Funkel-Rhythmus.
@@ -141,6 +198,16 @@ final class FallingParticle {
   double angleAt(double t) => phase + spin * t;
 }
 
+/// Ein Nebelband, das langsam seitlich zieht.
+typedef FogBand = ({double x, double y, double width, double height});
+
+/// Ein Regentropfen-Spritzer auf dem See (Ring, der wächst und verblasst).
+typedef Splash = ({double x, double y, double radius, double opacity});
+
+/// Blitz: Helligkeit des Aufleuchtens (0…1) und, solange er sichtbar ist,
+/// der Zickzack-Pfad des Blitzes.
+typedef Lightning = ({double flash, List<ScenePoint>? bolt});
+
 /// Ein Rauchwölkchen aus einem Kamin.
 typedef SmokePuff = ({double x, double y, double radius, double opacity});
 
@@ -177,6 +244,132 @@ abstract final class SceneLayout {
   static final List<Cloud> clouds = _clouds();
   static final List<FallingParticle> snowflakes = _snow();
   static final List<FallingParticle> leaves = _leaves();
+  static final List<FallingParticle> raindrops = _rain();
+  static final List<Cloud> extraClouds = _extraClouds();
+  static final List<Cloud> overcastClouds = _overcast();
+
+  /// Wolken je Bewölkungsgrad.
+  static List<Cloud> cloudsFor(CloudCover cover) => switch (cover) {
+    CloudCover.none => const [],
+    CloudCover.light => clouds,
+    CloudCover.broken => [...clouds, ...extraClouds],
+    CloudCover.overcast => overcastClouds,
+  };
+
+  static List<Cloud> _extraClouds() => const [
+    Cloud(startX: 110, y: 52, scale: 1.2, speed: 3.8, opacity: 0.9),
+    Cloud(startX: 250, y: 30, scale: 1.1, speed: 5.2, opacity: 0.9),
+    Cloud(startX: -20, y: 18, scale: 0.9, speed: 4.4, opacity: 0.8),
+  ];
+
+  /// Geschlossene Wolkendecke aus grossen, überlappenden Wolken.
+  static List<Cloud> _overcast() => [
+    for (var i = 0; i < 10; i++)
+      Cloud(
+        startX: i * 52.0 - 60,
+        y: 8.0 + (i % 3) * 14,
+        scale: 1.6 + (i % 2) * 0.5,
+        speed: 6 + (i % 3) * 1.5,
+        opacity: 0.95,
+      ),
+  ];
+
+  static List<FallingParticle> _rain() {
+    final rnd = math.Random(23);
+    return List.generate(
+      140,
+      (_) => FallingParticle(
+        x: rnd.nextDouble() * width,
+        y: rnd.nextDouble() * height,
+        size: 6 + rnd.nextDouble() * 5,
+        fallSpeed: 200 + rnd.nextDouble() * 90,
+        drift: 45,
+        swayAmplitude: 0,
+        swayPeriod: 1,
+        phase: 0,
+        spin: 0,
+      ),
+    );
+  }
+
+  /// Richtung der Regenstriche (Einheitsvektor, mit dem Wind nach rechts).
+  static ScenePoint get rainDirection {
+    const len = 248.0; // ~ Länge von (45, 245)
+    return (x: 45 / len, y: 245 / len);
+  }
+
+  /// Nebelbänder über Bergen, See und Gleis.
+  static List<FogBand> fogAt(double t) {
+    const bands = [
+      (y: 112.0, speed: 5.0, w: 280.0, h: 22.0),
+      (y: 146.0, speed: -3.5, w: 320.0, h: 16.0),
+      (y: 176.0, speed: 4.0, w: 260.0, h: 12.0),
+      (y: 128.0, speed: -2.5, w: 220.0, h: 14.0),
+    ];
+    return [
+      for (final (i, b) in bands.indexed)
+        (
+          x: (i * 140 + b.speed * t) % (width + b.w) - b.w / 2,
+          y: b.y,
+          width: b.w,
+          height: b.h,
+        ),
+    ];
+  }
+
+  /// Regenspritzer auf dem See; jeder Spritzer erscheint pro Durchgang an
+  /// einer neuen Stelle.
+  static List<Splash> splashesAt(double t, {int count = 14}) {
+    const period = 0.9;
+    return [
+      for (var i = 0; i < count; i++)
+        () {
+          final shifted = t + i * period / count;
+          final cycle = (shifted / period).floor();
+          final age = (shifted % period) / period;
+          return (
+            x: 8 + _noise(i * 31 + cycle) * (width - 16),
+            y: 180 + _noise(i * 17 + cycle * 7) * 9,
+            radius: 0.6 + 3.2 * age,
+            opacity: 0.6 * (1 - age),
+          );
+        }(),
+    ];
+  }
+
+  /// Blitz alle 7 s: zweimaliges Aufleuchten, dann Abklingen. Jeder Blitz
+  /// schlägt an einer anderen Stelle ein.
+  static Lightning lightningAt(double t) {
+    const every = 7.0;
+    final shifted = t - 1.5;
+    final cycle = (shifted / every).floor();
+    final p = shifted - cycle * every;
+    final double flash;
+    if (p < 0.08) {
+      flash = 1;
+    } else if (p < 0.16) {
+      flash = 0.25;
+    } else if (p < 0.24) {
+      flash = 0.85;
+    } else {
+      flash = 0.85 * math.exp(-(p - 0.24) / 0.12);
+    }
+    if (flash < 0.02) return (flash: 0, bolt: null);
+    final x0 = 70 + _noise(cycle) * 240;
+    final bolt = <ScenePoint>[(x: x0, y: 34)];
+    var x = x0;
+    for (var k = 1; k <= 6; k++) {
+      x += (_noise(cycle * 13 + k) - 0.5) * 18;
+      bolt.add((x: x, y: 34 + k * 13.0));
+    }
+    return (flash: flash, bolt: flash > 0.4 ? bolt : null);
+  }
+
+  /// Deterministisches Rauschen 0…1 (gleiches [n] → gleicher Wert).
+  static double _noise(int n) {
+    final v = math.sin(n * 12.9898 + 78.233) * 43758.5453;
+    return v - v.floorToDouble();
+  }
 
   static List<Star> _stars() {
     final rnd = math.Random(42);

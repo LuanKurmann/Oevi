@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oevi/design_system/tokens/tokens.g.dart';
+import 'package:oevi/features/oevi_world/application/scene_provider.dart';
+import 'package:oevi/features/oevi_world/domain/weather.dart';
 import 'package:oevi/features/settings/application/settings_controller.dart';
 import 'package:oevi/features/settings/domain/app_settings.dart';
 import 'package:oevi/features/settings/presentation/appearance_screen.dart';
@@ -92,5 +94,28 @@ void main() {
       Theme.of(tester.element(find.text('Today'))).brightness,
       Brightness.dark,
     );
+  });
+
+  testWidgets('Wetter-Vorschau ändert die Övi-Welt', (tester) async {
+    final container = await pumpOeviApp(tester);
+    await openAppearance(tester);
+
+    final rain = find.widgetWithText(ChoiceChip, 'Regen');
+    await tester.scrollUntilVisible(
+      rain,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(rain);
+    await settle(tester);
+    expect(container.read(weatherPreviewProvider), WeatherCondition.rain);
+    expect(container.read(sceneProvider).weather, WeatherCondition.rain);
+    expect(tester.widget<ChoiceChip>(rain).selected, isTrue);
+
+    final auto = find.widgetWithText(ChoiceChip, 'Automatisch');
+    await tester.tap(auto);
+    await settle(tester);
+    expect(container.read(weatherPreviewProvider), isNull);
   });
 }

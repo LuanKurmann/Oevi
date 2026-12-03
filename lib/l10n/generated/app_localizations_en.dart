@@ -133,4 +133,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String aboutVersion(String version) {
     return 'Version $version';
   }
+
+  @override
+  String get appearanceWeatherTitle => 'Weather in Övi’s world';
+
+  @override
+  String get appearanceWeatherHint =>
+      'For now the weather follows the season. Try any weather here – until the app restarts.';
+
+  @override
+  String get weatherAuto => 'Automatic';
+
+  @override
+  String get weatherClear => 'Sunny';
+
+  @override
+  String get weatherCloudy => 'Cloudy';
+
+  @override
+  String get weatherFog => 'Fog';
+
+  @override
+  String get weatherRain => 'Rain';
+
+  @override
+  String get weatherThunderstorm => 'Thunderstorm';
+
+  @override
+  String get weatherSnow => 'Snow';
 }

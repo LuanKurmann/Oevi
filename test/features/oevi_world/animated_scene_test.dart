@@ -3,8 +3,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oevi/core/providers.dart';
+import 'package:oevi/design_system/tokens/tokens.g.dart';
 import 'package:oevi/features/oevi_world/domain/drive_path.dart';
 import 'package:oevi/features/oevi_world/domain/scene.dart';
+import 'package:oevi/features/oevi_world/domain/weather.dart';
 import 'package:oevi/features/oevi_world/presentation/animated_scene.dart';
 import 'package:oevi/features/oevi_world/presentation/scene_painters.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -127,6 +129,46 @@ void main() {
     }
   }
 
+  for (final weather in WeatherCondition.values) {
+    for (final phase in [DayPhase.day, DayPhase.night]) {
+      testWidgets('zeichnet Wetter ${weather.name} (${phase.name})', (
+        tester,
+      ) async {
+        await _pump(
+          tester,
+          scene: SceneState(
+            phase: phase,
+            season: Season.summer,
+            weather: weather,
+          ),
+        );
+        // Über einen Blitz hinweg (alle 7 s, erster bei 1,5 s nach Start).
+        await _wait(tester, 2.5);
+        await tester.pump(const Duration(milliseconds: 20));
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      });
+    }
+  }
+
+  testWidgets('bei Regen schaut Övi besorgt und hat Licht an', (tester) async {
+    disableAnimations(tester);
+    await _pump(tester, scene: _day.withWeather(WeatherCondition.rain));
+    final names = tester
+        .widgetList<SvgPicture>(find.byType(SvgPicture))
+        .map((w) => (w.bytesLoader as SvgAssetLoader).assetName);
+    expect(
+      names,
+      contains(endsWith('oevi_side_worried_${OeviAccent.fallback.id}.svg')),
+    );
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is CustomPaint && w.painter is HeadlightPainter,
+      ),
+      findsOneWidget,
+    );
+  });
+
   test('Painter zeichnen neu bei anderer Szene', () {
     final clock = ValueNotifier<double>(0);
     final a = SkyPainter(clock: clock, scene: _day);
@@ -138,5 +180,9 @@ void main() {
       isTrue,
     );
     expect(const SparkPainter().shouldRepaint(const SparkPainter()), isFalse);
+    expect(
+      const HeadlightPainter().shouldRepaint(const HeadlightPainter()),
+      isFalse,
+    );
   });
 }
