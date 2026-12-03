@@ -150,11 +150,77 @@ def mascot_svg(mood: str, accent_key: str) -> str:
     return svg(200, 200, mascot(mood, acc), MOODS[mood])
 
 
-def small_mascot(x: float, y_bottom: float, scale: float, mood: str, uid: str) -> str:
-    """Maskottchen als Gruppe, unten auf y_bottom platziert (für Szenen)."""
+def mascot_side(mood: str, accent: dict, uid: str = "ms") -> str:
+    """Övi in Seitenansicht, fährt nach rechts (für Szenen mit Gleisen).
+
+    Lokales Koordinatensystem 240 × 112, Radunterkante auf y = 110.
+    """
+    body_c = accent["mascot"]
+    shade = accent["mascotShade"]
+    hi = accent["mascotHighlight"]
+    stripe = accent["stripe"]
+    night = mood == "sleeping"
+    glass = "#FFE6A6" if night else "#EAF7F8"
+    light_c = "#C9CED8" if night else "#FFE29A"
+
+    eye = {
+        "idle": f'<g id="eyes"><ellipse cx="197" cy="56" rx="4" ry="5.5" fill="{INK}"/><circle cx="198.5" cy="53.5" r="1.6" fill="#fff"/></g>',
+        "happy": f'<g id="eyes"><path d="M192 58 Q197 50 202 58" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round"/></g>',
+        "worried": f'<g id="eyes"><ellipse cx="197" cy="57" rx="3.6" ry="5" fill="{INK}"/><path d="M191 48 L202 46" stroke="{INK}" stroke-width="2.5" stroke-linecap="round"/></g>',
+        "sad": f'<g id="eyes"><ellipse cx="197" cy="58" rx="3.6" ry="4.6" fill="{INK}"/><path d="M191 47 L202 50" stroke="{INK}" stroke-width="2.5" stroke-linecap="round"/></g>',
+        "sleeping": f'<g id="eyes"><path d="M192 56 Q197 61 202 56" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/></g>',
+    }[mood]
+    mouth = {
+        "idle": f'<path id="mouth" d="M204 64 Q208 67 211 64" fill="none" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>',
+        "happy": f'<path id="mouth" d="M203 63 Q208 71 212 63 Z" fill="{INK}" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round"/>',
+        "worried": f'<path id="mouth" d="M204 66 q2 -2 4 0 t4 0" fill="none" stroke="{INK}" stroke-width="2" stroke-linecap="round"/>',
+        "sad": f'<path id="mouth" d="M204 67 Q208 63 211 67" fill="none" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>',
+        "sleeping": f'<ellipse id="mouth" cx="207" cy="65" rx="2" ry="1.6" fill="{INK}"/>',
+    }[mood]
+    extras = {
+        "happy": '<g id="extras" fill="#F27A93"><path d="M214 22 c0 -4 6 -5 7 -1 c1 -4 7 -3 7 1 c0 5 -7 8 -7 8 s-7 -3 -7 -8z"/></g>',
+        "sleeping": f'<g id="extras" fill="{INK}" font-family="Nunito, Arial Rounded MT Bold, sans-serif" font-weight="900"><text x="206" y="30" font-size="16">Z</text><text x="220" y="18" font-size="11" opacity=".7">z</text></g>',
+    }.get(mood, "")
+    windows = "".join(
+        f'<rect x="{x}" y="46" width="30" height="22" rx="7" fill="{glass}"/>' for x in (34, 72, 110)
+    )
+    wheels = "".join(
+        f'<g><circle cx="{x}" cy="101" r="9" fill="{INK}"/><circle cx="{x}" cy="101" r="3" fill="#8E97B8"/></g>'
+        for x in (52, 80, 160, 188)
+    )
+    body_path = "M38 34 H184 Q220 34 225 70 V84 Q225 96 213 96 H30 Q20 96 20 86 V48 Q20 34 38 34Z"
+    return f'''<defs><clipPath id="{uid}-body"><path d="{body_path}"/></clipPath></defs>
+<ellipse id="shadow" cx="120" cy="110" rx="100" ry="4" fill="{INK}" opacity=".12"/>
+<g id="pantograph" fill="none" stroke="{INK}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M104 34 L120 18 L106 6"/><path d="M94 6 H124"/>
+</g>
+<rect id="roof" x="88" y="28" width="40" height="8" rx="4" fill="{shade}"/>
+<g id="wheels">{wheels}</g>
+<g id="body">
+  <path d="{body_path}" fill="{body_c}"/>
+  <g clip-path="url(#{uid}-body)">
+    <rect x="18" y="76" width="210" height="7" fill="{stripe}"/>
+    <rect x="18" y="88" width="210" height="10" fill="{shade}" opacity=".35"/>
+  </g>
+  <path d="M40 40 H170" stroke="{hi}" stroke-width="3.5" stroke-linecap="round"/>
+  <g id="windows">{windows}</g>
+</g>
+<g id="face">
+  <path id="windshield" d="M152 51 Q152 46 157 46 H190 Q212 47 219 72 H157 Q152 72 152 67Z" fill="#EAF7F8"/>
+  <path d="M158 51 Q160 49 166 49" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/>
+  {eye}
+  <ellipse id="cheeks" cx="193" cy="66" rx="4.5" ry="3" fill="{P["rose"]}"/>
+  {mouth}
+</g>
+<g id="headlights"><circle cx="221" cy="86" r="4" fill="{light_c}"/></g>
+{extras}'''
+
+
+def scene_mascot(x: float, rail_top: float, scale: float, mood: str, uid: str) -> str:
+    """Övi in Seitenansicht, Räder auf der Schiene bei rail_top (für Szenen)."""
     acc = TOKENS["accents"]["options"][TOKENS["accents"]["default"]]
-    ty = y_bottom - 180 * scale
-    return f'<g id="oevi"><g transform="translate({x} {ty}) scale({scale})">{mascot(mood, acc, uid)}</g></g>'
+    ty = rail_top - 110 * scale
+    return f'<g id="oevi"><g transform="translate({x} {ty}) scale({scale})">{mascot_side(mood, acc, uid)}</g></g>'
 
 
 # --------------------------------------------------------------------------
@@ -295,7 +361,7 @@ def scene_day(season: str = "summer") -> str:
   <path d="M40 182 h26 M150 180 h18 M300 182 h22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
 {houses(P["sand"], "#FFF3E2", roof, roof_b, "#8CCBEB", False)}
 {track(P["rail"], P["sleeper"], ground)}
-{small_mascot(40, 205, 0.3, "happy", "sd")}
+{scene_mascot(28, 198, 0.46, "happy", "sd")}
 {snowflakes}
 </g>'''
     return svg(390, 220, body, "Övi-Welt – Tag" + (" im Winter" if winter else ""))
@@ -322,7 +388,7 @@ def scene_night() -> str:
   <path d="M312 181 h20 M316 185 h12" stroke="{N["star"]}" stroke-width="2" stroke-linecap="round" opacity=".6"/></g>
 {houses(N["house"], "#4C5288", N["roof"], "#6B4E78", N["window"], True)}
 {track("#8E97B8", "#5B5470", N["meadowDeep"])}
-{small_mascot(40, 205, 0.3, "sleeping", "sn")}
+{scene_mascot(28, 198, 0.46, "sleeping", "sn")}
 </g>'''
     return svg(390, 220, body, "Övi-Welt – Nacht")
 
@@ -356,7 +422,7 @@ def empty_no_disruptions() -> str:
   <g stroke="{P["sun"]}" stroke-width="4" stroke-linecap="round">{"".join(f'<path d="M{210 + 32*math.cos(a):.1f} {56 + 32*math.sin(a):.1f} L{210 + 40*math.cos(a):.1f} {56 + 40*math.sin(a):.1f}"/>' for a in [i*math.pi/4 for i in range(8)])}</g></g>
 <path d="M0 170 L50 120 L90 150 L140 100 L200 160 L280 120 V220 H0Z" fill="{P["mountain"]}" opacity=".7"/>
 <g id="viaduct"><rect x="20" y="150" width="240" height="14" rx="3" fill="#D9B48F"/><rect x="20" y="160" width="240" height="60" fill="#E7C7A3"/>{arches}</g>
-<g transform="translate(96 66) scale(0.44)">{mascot("happy", acc, "ed")}</g>
+<g transform="translate(40 {150 - 110 * 0.62:.1f}) scale(0.62)">{mascot_side("happy", acc, "ed")}</g>
 <g id="check"><g transform="translate(30 30)"><circle cx="22" cy="22" r="22" fill="{TOKENS["status"]["light"]["onTime"]}"/><path d="M12 22 L19 29 L33 15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
 </g>'''
     return svg(280, 220, body, "Keine Störungen – alles im Lot")
