@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+<title id="t">Metro</title>
+<rect id="bg" width="64" height="64" rx="18" fill="#33415C"/>
+<g id="glyph">
+  <rect x="18" y="15" width="28" height="33" rx="10" fill="#fff"/>
+  <text x="32" y="38" text-anchor="middle" font-family="Nunito, Arial Rounded MT Bold, sans-serif" font-weight="900" font-size="16" fill="#33415C">M</text>
+  <path d="M25 48 L21 54 M39 48 L43 54" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" width="280" height="220" role="img" aria-labelledby="t">
+<title id="t">Keine Störungen – alles im Lot</title>
+<defs><clipPath id="c"><rect width="280" height="220" rx="28"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="280" height="220" fill="#EAF6FB"/>
+<g id="sun"><circle cx="210" cy="56" r="40" fill="#FFE9B8" opacity=".8"/><circle cx="210" cy="56" r="24" fill="#FFD27A"/>
+  <g stroke="#FFD27A" stroke-width="4" stroke-linecap="round"><path d="M242.0 56.0 L250.0 56.0"/><path d="M232.6 78.6 L238.3 84.3"/><path d="M210.0 88.0 L210.0 96.0"/><path d="M187.4 78.6 L181.7 84.3"/><path d="M178.0 56.0 L170.0 56.0"/><path d="M187.4 33.4 L181.7 27.7"/><path d="M210.0 24.0 L210.0 16.0"/><path d="M232.6 33.4 L238.3 27.7"/></g></g>
+<path d="M0 170 L50 120 L90 150 L140 100 L200 160 L280 120 V220 H0Z" fill="#9DB4D3" opacity=".7"/>
+<g id="viaduct"><rect x="20" y="150" width="240" height="14" rx="3" fill="#D9B48F"/><rect x="20" y="160" width="240" height="60" fill="#E7C7A3"/><path d="M30 200 V168 Q50 146 70 168 V200" fill="#BFE3F5"/><path d="M82 200 V168 Q102 146 122 168 V200" fill="#BFE3F5"/><path d="M134 200 V168 Q154 146 174 168 V200" fill="#BFE3F5"/><path d="M186 200 V168 Q206 146 226 168 V200" fill="#BFE3F5"/><path d="M238 200 V168 Q258 146 278 168 V200" fill="#BFE3F5"/></g>
+<g transform="translate(96 66) scale(0.44)"><defs><clipPath id="ed-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#ed-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="face">
+  <rect id="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g></g>
+<g id="check"><g transform="translate(30 30)"><circle cx="22" cy="22" r="22" fill="#1F8A5B"/><path d="M12 22 L19 29 L33 15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</g>
+</svg>

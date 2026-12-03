@@ -115,7 +115,7 @@ ein Blick aufs Widget, und du weisst Bescheid.
 
 #### F) Einstellungen & Rechtliches
 
-- Sprache (System/DE/FR/IT/EN), Theme (System/Hell/Dunkel), Animationen (System/reduziert)
+- Sprache (System/DE/FR/IT/EN), Theme (System/Hell/Dunkel), **Akzentfarbe** (6 Farben + Systemfarben auf Android), Animationen (System/reduziert), Haptik, Wetter im Header
 - Verspätungsschwellwert, Ruhezeiten
 - „Meine Daten“: Übersicht aller lokal gespeicherten Daten, Export (JSON), **alles löschen**
 - Datenschutzerklärung, Impressum, Open-Source-Lizenzen, Datenquellen-Attribution
@@ -135,9 +135,9 @@ ein Blick aufs Widget, und du weisst Bescheid.
 ### 4.1 Designsprache: „Freundlich unterwegs“
 
 - **Basis:** Material 3 mit eigenem Theme, auf iOS an die Plattformkonventionen angepasst (Navigation, Haptik, Scroll-Physik)
-- **Farbe:** frische, warme Primärfarbe (Vorschlag: ein sattes Petrol/Türkis) und ein Akzent in Apricot. Linienfarben stammen aus den Daten. Alle Kombinationen werden auf Kontrast ≥ 4.5:1 geprüft
+- **Farbe:** Standard-Akzent **Petrol `#0E7C86`** mit Aprikose `#FFA374` als Zierfarbe. Die Akzentfarbe ist **vom Nutzer wählbar** (siehe §4.3). Linienfarben stammen aus den Daten. Alle Kombinationen werden auf Kontrast ≥ 4.5:1 (Text) bzw. ≥ 3:1 (Grafik) geprüft
 - **Formen:** weiche Radien (16–24 dp), „Ticket“-artige Karten mit Perforationsdetail als Wiedererkennungsmerkmal
-- **Typografie:** eine gut lesbare Sans mit tabellarischen Ziffern für Zeiten (z. B. *Inter* oder *Manrope*, lokal gebündelt, keine Google-Fonts-Abrufe zur Laufzeit)
+- **Typografie:** **Nunito** (rund, freundlich) für Titel, Header und grosse Countdowns, **Inter** für Text und alle Zeiten (tabellarische Ziffern `tnum`). Beide SIL OFL, lokal gebündelt, keine Abrufe zur Laufzeit
 - **Dark Mode:** von Anfang an vollwertig, nicht nur invertiert
 
 ### 4.2 Lebendigkeit: Die App „lebt“
@@ -306,7 +306,35 @@ Die Szenen-Logik ist von der Darstellung getrennt: `SceneResolver` und `MascotMo
 - **Abschaltbar:** „Wetter im Header“ in den Einstellungen deaktivierbar → keine Wetter-Abfragen
 - Wetter ist **nur Stimmung**, keine Wettervorhersage-Funktion
 
-### 4.3 Informationsarchitektur
+### 4.3 Wählbare Akzentfarbe
+
+| Akzent | Seed | Övi-Farbe |
+|---|---|---|
+| Petrol (Standard) | `#0E7C86` | Petrol mit Aprikosen-Streifen |
+| Seeblau | `#2F7FD3` | Blau mit gelbem Streifen |
+| Alpenglühen | `#D35A87` | Himbeer mit hellgelbem Streifen |
+| Wiese | `#3E9B5C` | Grün mit Aprikosen-Streifen |
+| Lavendel | `#7B61C9` | Violett mit gelbem Streifen |
+| Aprikose | `#E07A3F` | Aprikose mit Petrol-Streifen |
+| Systemfarben (Android 12+) | Material You | Övi nimmt die System-Primärfarbe an |
+
+- UI-Farben werden mit `ColorScheme.fromSeed` aus dem Seed erzeugt (hell und dunkel), damit jeder Akzent kontrastsicher ist
+- Status-Farben (pünktlich/verspätet/Ausfall/Info) sind **fix** und hängen nicht vom Akzent ab
+- Övi wird in Rive über Farb-Inputs umgefärbt, die statischen SVGs gibt es pro Akzent (`design/assets/mascot/accents/`)
+- Der Wechsel wird animiert (Farben blenden weich über, Övi hüpft kurz)
+- Die Widgets übernehmen den Akzent über den geteilten Speicher
+- Einstellung unter *Mehr → Darstellung*, zusätzlich im Onboarding als verspielte Auswahl („Welche Farbe hat dein Övi?“)
+
+Alle Werte stehen in `design/tokens.json`. Eine animierte Vorschau liegt in `design/preview.html`.
+
+### 4.4 Assets & Bildquellen
+
+- **Basis-Assets als SVG** (Maskottchen in 5 Stimmungen und 6 Akzentfarben, 9 Verkehrsmittel-Piktogramme, Header-Szenen Tag/Nacht/Winter, 3 Leerzustände, App-Icon) werden per Skript aus den Tokens erzeugt: `design/tools/generate_svgs.py`
+- Die SVG-Gruppen haben sprechende IDs und werden als Ebenen in **Rive** importiert und dort animiert
+- **Aufwändigere Illustrationen** (Onboarding, Störungsursachen, Saisons, Abzeichen, Store-Grafiken) entstehen mit KI (bevorzugt Recraft, da Vektor-Ausgabe) oder durch eine Illustratorin bzw. einen Illustrator, siehe `design/KI_PROMPTS.md`
+- Herkunft und Lizenz jedes Assets werden in `design/assets/SOURCES.md` dokumentiert
+
+### 4.5 Informationsarchitektur
 
 ```
 Tab-Leiste
@@ -318,7 +346,7 @@ Tab-Leiste
 
 Onboarding (3 Screens, überspringbar): Willkommen → erste Favorit-Haltestelle wählen → optional Benachrichtigungen erlauben (mit Erklärung *warum*, erst wenn eine Routine angelegt wird).
 
-### 4.4 Design-Deliverables
+### 4.6 Design-Deliverables
 
 1. Moodboard „Swiss-Pastell“ + Farb-/Typo-/Motion-Tokens (Dauer, Easing)
 2. Charakterblatt Maskottchen „Övi“ (Ansichten, Ausdrücke, saisonale Accessoires)
@@ -627,7 +655,7 @@ on tag:
 - [ ] Finaler Name und Markenprüfung „Övi“ (Store-Verfügbarkeit, Marken-Datenbank IGE/Swissreg)
 - [x] Maskottchen: „Övi“, ein kleines Tram (siehe §4.2.2)
 - [x] Illustrationsstil: Swiss-Pastell, flach & rund
-- [ ] Primärfarbe und Font final festlegen
+- [x] Akzentfarben und Schriften festgelegt (Petrol als Standard, wählbar; Nunito + Inter)
 - [ ] Wer erstellt Illustrationen und Rive-Animationen (selbst, Freelancer, Budget)?
 - [ ] Wetterquelle final: MeteoSchweiz-OGD vs. Open-Meteo (Lizenz, Verfügbarkeit, Hosting prüfen)
 - [ ] Aktuelle Rate-Limits und Nutzungsbedingungen von opentransportdata.swiss prüfen und dokumentieren

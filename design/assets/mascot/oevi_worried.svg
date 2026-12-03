@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="t">
+<title id="t">Övi – besorgt, Verspätung</title>
+<defs><clipPath id="m-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+
+<rect id="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#m-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="face">
+  <rect id="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="eyes">
+  <ellipse cx="80" cy="98" rx="7" ry="10" fill="#1F2A37"/><ellipse cx="116" cy="98" rx="7" ry="10" fill="#1F2A37"/>
+  <circle cx="82" cy="94" r="2.6" fill="#fff"/><circle cx="118" cy="94" r="2.6" fill="#fff"/>
+  <path d="M70 82 L90 78" stroke="#1F2A37" stroke-width="4" stroke-linecap="round"/>
+  <path d="M110 78 L130 82" stroke="#1F2A37" stroke-width="4" stroke-linecap="round"/>
+</g>
+  <g id="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <path id="mouth" d="M88 116 q4 -4 8 0 t8 0 t8 0" fill="none" stroke="#1F2A37" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+<g id="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="extras">
+  <path d="M152 62 q7 12 0 16 q-7 -4 0 -16z" fill="#7FC3EA"/>
+  <g transform="translate(22 52)"><circle r="14" cx="14" cy="14" fill="#fff" stroke="#1F2A37" stroke-width="3"/>
+  <path d="M14 7 V14 L19 17" stroke="#1F2A37" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+</g>
+</svg>

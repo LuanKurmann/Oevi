@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Övi Designvorschau</title>
+<!-- Nur für diese Vorschau. In der App werden die Schriften gebündelt (kein Laden zur Laufzeit). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #0E7C86;
+  --bg: #FBF8F3; --surface: #FFFFFF; --surface-2: #F3EEE6; --ink: #1F2A37; --muted: #5B6675; --outline: #D9D2C7;
+  --ok: #1F8A5B; --late: #B86E00; --late-bg: #FFF1D6;
+  --display: "Nunito", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --text: "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #141729; --surface: #1C2036; --surface-2: #262B47; --ink: #EEF0FA; --muted: #A9AFCB; --outline: #3A4066; --ok: #5FD39A; --late: #FFC15E; --late-bg: #4A3511; }
+}
+:root[data-theme="dark"] { --bg: #141729; --surface: #1C2036; --surface-2: #262B47; --ink: #EEF0FA; --muted: #A9AFCB; --outline: #3A4066; --ok: #5FD39A; --late: #FFC15E; --late-bg: #4A3511; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--text); line-height: 1.45; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+h1, h2 { font-family: var(--display); font-weight: 900; letter-spacing: -.01em; }
+h1 { font-size: clamp(32px, 6vw, 48px); margin: 8px 0 4px; }
+h1 span { color: var(--accent); transition: color .4s; }
+h2 { font-size: 26px; margin: 48px 0 6px; }
+p.lead, p.note { color: var(--muted); margin: 0 0 16px; max-width: 70ch; }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.grid.wide { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+figure { margin: 0; }
+.card { background: var(--surface); border: 1px solid var(--outline); border-radius: 24px; padding: 14px; text-align: center; }
+.card.wide { padding: 0; overflow: hidden; }
+.card.wide figcaption { padding: 10px 14px 14px; }
+figcaption { font-weight: 600; font-size: 14px; color: var(--muted); margin-top: 6px; }
+svg { display: block; width: 100%; height: auto; }
+.mascot { max-width: 150px; margin: 0 auto; overflow: visible; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+.chip { font: 600 14px var(--text); border: 2px solid var(--outline); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px 6px 8px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: transform .15s, border-color .2s; }
+.chip span { width: 20px; height: 20px; border-radius: 50%; background: var(--c); }
+.chip[aria-pressed="true"] { border-color: var(--c); transform: scale(1.04); }
+.chip:active { transform: scale(.96); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { font: 600 14px var(--text); border: 0; background: var(--accent); color: #fff; border-radius: 999px; padding: 8px 16px; cursor: pointer; transition: background .4s; }
+.btn.ghost { background: var(--surface-2); color: var(--ink); }
+
+.accent-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px; align-items: stretch; }
+@media (max-width: 720px) { .accent-stage { grid-template-columns: 1fr; } }
+.accent-mascots { position: relative; min-height: 220px; }
+.accent-mascot { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: scale(.85) translateY(10px); transition: opacity .35s, transform .45s cubic-bezier(.34,1.56,.64,1); }
+.accent-mascot.active { opacity: 1; transform: none; }
+.accent-mascot .mascot { max-width: 200px; }
+
+/* Telefon-Mockup */
+.phone { background: var(--surface); border: 1px solid var(--outline); border-radius: 32px; overflow: hidden; max-width: 400px; width: 100%; margin: 0 auto; box-shadow: 0 18px 40px -24px rgba(31,42,55,.35); }
+.phone .scene { border-bottom: 1px solid var(--outline); }
+.phone-body { padding: 14px; display: grid; gap: 10px; }
+.phone-title { font-family: var(--display); font-weight: 900; font-size: 22px; margin: 2px 4px 0; display: flex; justify-content: space-between; align-items: center; }
+.status-pill { font: 700 12px var(--text); background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); padding: 4px 10px; border-radius: 999px; }
+.dep { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; background: var(--surface-2); border-radius: 18px; padding: 10px 12px; position: relative; overflow: hidden; }
+.dep .pictogram { width: 44px; }
+.dep b { display: block; font-weight: 700; }
+.dep small { color: var(--muted); font-size: 13px; }
+.dep .late { color: var(--late); font-weight: 700; }
+.count { font-family: var(--display); font-weight: 900; font-size: 28px; font-variant-numeric: tabular-nums; text-align: right; line-height: 1; }
+.count small { display: block; font: 600 11px var(--text); color: var(--muted); }
+.flip { display: inline-block; }
+.flip.go { animation: flip .5s cubic-bezier(.3,0,0,1); }
+.progress { position: absolute; left: 12px; right: 12px; bottom: 5px; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.progress i { position: absolute; left: 0; top: 0; bottom: 0; width: 70%; border-radius: 4px; background: var(--accent); transition: background .4s; animation: approach 6s linear infinite; }
+
+.type-sample { background: var(--surface); border: 1px solid var(--outline); border-radius: 24px; padding: 18px; display: grid; gap: 6px; }
+.type-sample .d { font-family: var(--display); font-weight: 900; font-size: 34px; line-height: 1.1; }
+.type-sample .t { font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.sw { width: 76px; text-align: center; font-size: 11px; color: var(--muted); }
+.sw i { display: block; height: 52px; border-radius: 16px; margin-bottom: 4px; border: 1px solid var(--outline); }
+.picto .pictogram { width: 64px; margin: 0 auto; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+.picto:hover .pictogram { transform: translateY(-4px) rotate(-4deg) scale(1.08); }
+.picto { background: var(--surface); border: 1px solid var(--outline); border-radius: 20px; padding: 14px 6px; text-align: center; }
+.icon-wrap { display: flex; gap: 20px; align-items: end; flex-wrap: wrap; }
+.icon-wrap svg { width: 160px; filter: drop-shadow(0 12px 18px rgba(31,42,55,.2)); }
+.icon-wrap svg.s { width: 72px; }
+.icon-wrap svg.xs { width: 40px; }
+
+/* ---------------- Animationen (Vorgeschmack auf Rive) ---------------- */
+@keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+@keyframes blink { 0%,92%,100% { transform: scaleY(1) } 95% { transform: scaleY(.1) } }
+@keyframes hop { 0%,100% { transform: translateY(0) } 30% { transform: translateY(-14px) } 45% { transform: translateY(0) } 55% { transform: translateY(-6px) } 65% { transform: translateY(0) } }
+@keyframes shake { 0%,100% { transform: translateX(0) } 20%,60% { transform: translateX(-2px) } 40%,80% { transform: translateX(2px) } }
+@keyframes drop { 0% { transform: translateY(-4px); opacity: 0 } 30% { opacity: 1 } 100% { transform: translateY(10px); opacity: 0 } }
+@keyframes rain { 0% { transform: translateY(-4px); opacity: 0 } 40% { opacity: 1 } 100% { transform: translateY(12px); opacity: 0 } }
+@keyframes zzz { 0% { transform: translate(0,6px); opacity: 0 } 40% { opacity: 1 } 100% { transform: translate(6px,-8px); opacity: 0 } }
+@keyframes breathe { 0%,100% { transform: scale(1) } 50% { transform: scale(1.02, .98) } }
+@keyframes float-heart { 0% { transform: translateY(6px) scale(.6); opacity: 0 } 40% { opacity: 1 } 100% { transform: translateY(-14px) scale(1); opacity: 0 } }
+@keyframes spark { 0%,80%,100% { opacity: 0; transform: scale(.4) } 88% { opacity: 1; transform: scale(1.1) } }
+@keyframes drift { from { transform: translateX(-120px) } to { transform: translateX(420px) } }
+@keyframes drift-slow { from { transform: translateX(-80px) } to { transform: translateX(260px) } }
+@keyframes twinkle { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+@keyframes sunpulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.08) } }
+@keyframes drive { 0% { transform: translateX(-80px) } 100% { transform: translateX(420px) } }
+@keyframes snow { from { transform: translateY(-190px) } to { transform: translateY(0) } }
+@keyframes shoot { 0%,85% { opacity: 0; transform: translate(0,0) } 88% { opacity: 1 } 100% { opacity: 0; transform: translate(120px,42px) } }
+@keyframes glowwin { 0%,100% { opacity: 1 } 50% { opacity: .7 } }
+@keyframes ripple { 0%,100% { transform: translateX(0) } 50% { transform: translateX(6px) } }
+@keyframes flip { 0% { transform: rotateX(90deg); opacity: .2 } 100% { transform: rotateX(0); opacity: 1 } }
+@keyframes approach { from { width: 10% } to { width: 100% } }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0 } 60% { transform: scale(1.12); opacity: 1 } 100% { transform: scale(1) } }
+@keyframes sway { 0%,100% { transform: rotate(-3deg) } 50% { transform: rotate(3deg) } }
+@keyframes crawl { 0%,100% { transform: translateX(0) } 50% { transform: translateX(-8px) } }
+@keyframes signal { 0%,100% { opacity: .2 } 50% { opacity: 1 } }
+
+[data-part] { transform-box: fill-box; transform-origin: center; }
+.bob { animation: bob 2.6s ease-in-out infinite; }
+.mascot [data-part="eyes"] { animation: blink 4.5s infinite; }
+.mascot [data-part="body"] { animation: breathe 3s ease-in-out infinite; transform-origin: center bottom; }
+.mascot [data-part="spark"] { animation: spark 3s infinite; }
+.mood-happy { animation: hop 1.8s ease-in-out infinite; }
+.mood-happy [data-part="extras"] path { animation: float-heart 2.2s ease-out infinite; }
+.mood-happy [data-part="extras"] path + path { animation-delay: 1s; }
+.mood-worried [data-part="extras"] > path { animation: drop 1.6s ease-in infinite; }
+.mood-worried [data-part="face"] { animation: shake 2.5s ease-in-out infinite; }
+.mood-sad [data-part="rain"] path { animation: rain 1s linear infinite; }
+.mood-sad [data-part="rain"] path:nth-child(2) { animation-delay: .3s; }
+.mood-sad [data-part="rain"] path:nth-child(3) { animation-delay: .6s; }
+.mood-sad [data-part="cloud"] { animation: ripple 4s ease-in-out infinite; }
+.mood-sleeping [data-part="extras"] text { animation: zzz 2.4s ease-out infinite; }
+.mood-sleeping [data-part="extras"] text:nth-child(2) { animation-delay: .6s; }
+.mood-sleeping [data-part="extras"] text:nth-child(3) { animation-delay: 1.2s; }
+.mood-sleeping [data-part="eyes"] { animation: none; }
+.scene [data-part="cloud-1"] { animation: drift 38s linear infinite; }
+.scene [data-part="cloud-2"] { animation: drift-slow 26s linear infinite; }
+.scene [data-part="sun"] { animation: sunpulse 5s ease-in-out infinite; }
+.scene [data-part="stars"] circle:nth-child(3n) { animation: twinkle 2.2s ease-in-out infinite; }
+.scene [data-part="stars"] circle:nth-child(3n+1) { animation: twinkle 3.1s ease-in-out infinite .7s; }
+.scene [data-part="oevi"] { animation: drive 11s linear infinite; transform-box: view-box; transform-origin: 0 0; }
+.scene [data-part="oevi"] > * { transform-box: fill-box; }
+.scene [data-part="weather-snow"] { animation: snow 7s linear infinite; transform-box: view-box; }
+.scene [data-part="shooting-star"] { animation: shoot 6s ease-out infinite; }
+.scene [data-part="town"] rect[filter] { animation: glowwin 3s ease-in-out infinite; }
+.scene [data-part="lake"] path + path { animation: ripple 3s ease-in-out infinite; }
+.empty [data-part="star"] { animation: pop 2.4s cubic-bezier(.34,1.56,.64,1) infinite alternate; }
+.empty [data-part="sparkles"] circle { animation: twinkle 1.6s ease-in-out infinite; }
+.empty [data-part="sun"] { animation: sunpulse 3.5s ease-in-out infinite; }
+.empty [data-part="check"] { animation: pop 1.2s cubic-bezier(.34,1.56,.64,1) both; }
+.empty [data-part="snail"] { animation: crawl 4s ease-in-out infinite; }
+.empty [data-part="mast"] g path { animation: signal 1.4s ease-in-out infinite; }
+.empty [data-part="mast"] g path + path { animation-delay: .4s; }
+.empty [data-part="binoculars"] { animation: sway 2.4s ease-in-out infinite; }
+
+/* Szene im Mockup: zum Pausieren antippen (WCAG 2.2.2) */
+.paused *, .paused { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="toolbar" style="justify-content:space-between">
+    <h1>Hoi, ich bin <span>Övi</span> 👋</h1>
+    <button class="btn ghost" id="theme">🌙 Dunkel/Hell</button>
+  </div>
+  <p class="lead">Designvorschau: Farben, Schrift, Maskottchen, Piktogramme, Szenen und Leerzustände. Alles sind SVGs aus <code>design/assets/</code>, hier mit CSS animiert als Vorgeschmack auf die Rive-Animationen in der App.</p>
+
+  <h2>So könnte „Heute“ aussehen</h2>
+  <p class="note">Tippe auf die Szene, um die Animation zu pausieren. Wähle unten eine Akzentfarbe, dann färbt sich alles um.</p>
+  <div class="phone" id="phone">
+    <div id="phone-scene" title="Antippen zum Pausieren"><svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 220" role="img" aria-labelledby="s27-t">
+<title id="s27-t" data-part="t">Övi-Welt – Tag</title>
+<defs>
+  <linearGradient id="s27-sky" data-part="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F5"/><stop offset="1" stop-color="#EAF6FB"/></linearGradient>
+  <clipPath id="s27-frame" data-part="frame"><rect width="390" height="220"/></clipPath>
+</defs>
+<g clip-path="url(#s27-frame)">
+<rect id="s27-sky" data-part="sky" width="390" height="220" fill="url(#s27-sky)"/>
+<g id="s27-sun" data-part="sun"><circle cx="322" cy="52" r="34" fill="#FFE9B8" opacity=".7"/><circle cx="322" cy="52" r="21" fill="#FFD27A"/></g>
+<g id="s27-clouds" data-part="clouds" fill="#FFFFFF">
+  <g id="s27-cloud-1" data-part="cloud-1"><rect x="40" y="38" width="62" height="18" rx="9"/><circle cx="62" cy="38" r="12"/><circle cx="80" cy="36" r="9"/></g>
+  <g id="s27-cloud-2" data-part="cloud-2" opacity=".85"><rect x="176" y="22" width="48" height="14" rx="7"/><circle cx="194" cy="22" r="9"/><circle cx="208" cy="23" r="7"/></g>
+</g>
+<g id="s27-mountains" data-part="mountains">
+  <path d="M0 150 L48 96 L82 124 L140 62 L190 118 L236 84 L290 132 L338 92 L390 126 V220 H0Z" fill="#7D96BD"/>
+  <path d="M0 160 L70 112 L120 140 L176 98 L236 146 L300 116 L390 150 V220 H0Z" fill="#9DB4D3"/>
+  <g fill="#FFFFFF">
+    <path d="M126 77 L140 62 L155 79 L148 76 L141 82 L134 76Z"/>
+    <path d="M226 93 L236 84 L247 96 L241 94 L236 98 L231 94Z"/>
+    <path d="M40 105 L48 96 L57 106 L52 104 L48 108 L44 104Z"/>
+    <path d="M330 99 L338 92 L347 101 L342 99 L338 103 L334 99Z"/>
+  </g>
+</g>
+<path id="s27-hills" data-part="hills" d="M0 172 Q80 140 170 160 T390 150 V220 H0Z" fill="#A8D8A0"/>
+<g id="s27-lake" data-part="lake"><path d="M0 178 Q120 170 230 176 T390 178 V190 H0Z" fill="#7CC6C9"/>
+  <path d="M40 182 h26 M150 180 h18 M300 182 h22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
+<g id="s27-town" data-part="town">
+<rect x="262" y="150" width="26" height="28" rx="2" fill="#F6E7CF"/>
+<path d="M259 151 L275.0 136 L291 151Z" fill="#EE8C6E" stroke="#EE8C6E" stroke-width="2" stroke-linejoin="round"/>
+<rect x="271.0" y="157" width="8" height="8" rx="1.5" fill="#8CCBEB"/>
+<rect x="292" y="142" width="22" height="36" rx="2" fill="#FFF3E2"/>
+<path d="M289 143 L303.0 128 L317 143Z" fill="#D9776A" stroke="#D9776A" stroke-width="2" stroke-linejoin="round"/>
+<rect x="299.0" y="149" width="8" height="8" rx="1.5" fill="#8CCBEB"/>
+<rect x="318" y="152" width="30" height="26" rx="2" fill="#F6E7CF"/>
+<path d="M315 153 L333.0 138 L351 153Z" fill="#D9776A" stroke="#D9776A" stroke-width="2" stroke-linejoin="round"/>
+<rect x="329.0" y="159" width="8" height="8" rx="1.5" fill="#8CCBEB"/>
+<rect x="352" y="146" width="24" height="32" rx="2" fill="#FFF3E2"/>
+<path d="M349 147 L364.0 132 L379 147Z" fill="#EE8C6E" stroke="#EE8C6E" stroke-width="2" stroke-linejoin="round"/>
+<rect x="360.0" y="153" width="8" height="8" rx="1.5" fill="#8CCBEB"/>
+<rect x="240" y="128" width="14" height="50" rx="2" fill="#FFF3E2"/>
+<path d="M237 129 L247 106 L257 129Z" fill="#EE8C6E" stroke="#EE8C6E" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="247" cy="140" r="4" fill="#8CCBEB"/>
+</g>
+<g id="s27-track" data-part="track">
+  <rect x="0" y="188" width="390" height="32" fill="#7FBF86"/>
+  <rect x="4" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="26" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="48" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="70" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="92" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="114" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="136" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="158" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="180" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="202" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="224" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="246" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="268" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="290" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="312" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="334" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="356" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="378" y="199" width="10" height="6" rx="2" fill="#B79B7A"/>
+  <rect x="0" y="198" width="390" height="3.5" rx="1.5" fill="#6B7A8F"/>
+</g>
+<g id="s27-oevi" data-part="oevi"><g transform="translate(40 151.0) scale(0.3)"><defs><clipPath id="s27-sd-body" data-part="sd-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s27-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s27-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s27-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s27-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s27-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s27-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s27-sd-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s27-face" data-part="face">
+  <rect id="s27-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s27-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="s27-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="s27-mouth" data-part="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="s27-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s27-extras" data-part="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g></g></g>
+
+</g>
+</svg>
+</div>
+    <div class="phone-body">
+      <div class="phone-title">Guten Morgen ☀️ <span class="status-pill">Alles pünktlich</span></div>
+      <div class="dep"><svg class="pictogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="s28-t">
+<title id="s28-t" data-part="t">Tram</title>
+<rect id="s28-bg" data-part="bg" width="64" height="64" rx="18" fill="#0E7C86"/>
+<g id="s28-glyph" data-part="glyph">
+  <path d="M32 21 L27 14 L37 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="19" y="20" width="26" height="27" rx="8" fill="#fff"/>
+  <rect x="23" y="24" width="18" height="10" rx="4" fill="#0E7C86"/>
+  <circle cx="26" cy="41" r="2.2" fill="#0E7C86"/><circle cx="38" cy="41" r="2.2" fill="#0E7C86"/>
+  <path d="M17 52 H47" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</svg>
+<div><b>9 → Hirzenbach</b><small>Zürich, Central · Kante B</small></div><div class="count"><span class="flip" id="c1">3</span>′<small>07:12</small></div><div class="progress"><i></i></div></div>
+      <div class="dep"><svg class="pictogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="s29-t">
+<title id="s29-t" data-part="t">S-Bahn</title>
+<rect id="s29-bg" data-part="bg" width="64" height="64" rx="18" fill="#3D7CC9"/>
+<g id="s29-glyph" data-part="glyph">
+  <rect x="19" y="15" width="26" height="33" rx="8" fill="#fff"/>
+  <rect x="23" y="20" width="18" height="12" rx="4" fill="#3D7CC9"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Nunito, Arial Rounded MT Bold, sans-serif" font-weight="900" font-size="10" fill="#3D7CC9">S</text>
+  <path d="M25 48 L21 54 M39 48 L43 54" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</svg>
+<div><b>S3 → Wetzikon</b><small>Zürich HB · Gleis 41 · <span class="late">+2′</span></small></div><div class="count"><span class="flip" id="c2">8</span>′<small>07:17</small></div></div>
+      <div class="dep"><svg class="pictogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="s30-t">
+<title id="s30-t" data-part="t">Schiff</title>
+<rect id="s30-bg" data-part="bg" width="64" height="64" rx="18" fill="#1F7FB5"/>
+<g id="s30-glyph" data-part="glyph">
+  <rect x="34" y="15" width="6" height="10" rx="2" fill="#fff"/>
+  <rect x="21" y="24" width="23" height="11" rx="3.5" fill="#fff"/>
+  <circle cx="27" cy="29.5" r="2" fill="#1F7FB5"/><circle cx="33" cy="29.5" r="2" fill="#1F7FB5"/><circle cx="39" cy="29.5" r="2" fill="#1F7FB5"/>
+  <path d="M13 37 H51 L45 46 Q44 47 42 47 H21 Q19 47 18.5 46Z" fill="#fff"/>
+  <path d="M12 53 q5 -4 10 0 t10 0 t10 0 t10 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</svg>
+<div><b>3732 → Rapperswil</b><small>Zürich Bürkliplatz (See)</small></div><div class="count"><span class="flip" id="c3">21</span>′<small>07:30</small></div></div>
+    </div>
+  </div>
+
+  <h2>Akzentfarbe wählbar</h2>
+  <p class="note">Sechs Akzentfarben, auf Android 12+ zusätzlich „Systemfarben“ (Material You). Övi nimmt die gewählte Farbe an. Status-Farben (pünktlich, verspätet, Ausfall) bleiben immer gleich.</p>
+  <div class="chips" id="chips"><button class="chip" data-accent="petrol" style="--c:#0E7C86" aria-label="Petrol"><span></span>Petrol</button><button class="chip" data-accent="seeblau" style="--c:#2F7FD3" aria-label="Seeblau"><span></span>Seeblau</button><button class="chip" data-accent="alpenglow" style="--c:#D35A87" aria-label="Alpenglühen"><span></span>Alpenglühen</button><button class="chip" data-accent="wiese" style="--c:#3E9B5C" aria-label="Wiese"><span></span>Wiese</button><button class="chip" data-accent="lavendel" style="--c:#7B61C9" aria-label="Lavendel"><span></span>Lavendel</button><button class="chip" data-accent="aprikose" style="--c:#E07A3F" aria-label="Aprikose"><span></span>Aprikose</button></div>
+  <div class="accent-stage">
+    <div class="card accent-mascots"><figure class="accent-mascot" data-accent="petrol"><svg class="mascot bob" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="s1-t">
+<title id="s1-t" data-part="t">Övi – fröhlich, alles pünktlich</title>
+<defs><clipPath id="s1-m-body" data-part="m-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s1-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s1-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s1-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s1-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s1-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s1-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s1-m-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s1-face" data-part="face">
+  <rect id="s1-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s1-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="s1-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="s1-mouth" data-part="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="s1-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s1-extras" data-part="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g>
+</svg>
+</figure><figure class="accent-mascot" data-accent="seeblau"><svg class="mascot bob" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="s2-t">
+<title id="s2-t" data-part="t">Övi – fröhlich, alles pünktlich</title>
+<defs><clipPath id="s2-m-body" data-part="m-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s2-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s2-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s2-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s2-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#1F5C9E"/>
+<g id="s2-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s2-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#2F7FD3"/>
+  <g clip-path="url(#s2-m-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFD27A"/>
+    <rect x="38" y="155" width="124" height="20" fill="#1F5C9E" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#6AA8E8" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s2-face" data-part="face">
+  <rect id="s2-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s2-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="s2-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="s2-mouth" data-part="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="s2-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s2-extras" data-part="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g>
+</svg>
+</figure><figure class="accent-mascot" data-accent="alpenglow"><svg class="mascot bob" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="s3-t">
+<title id="s3-t" data-part="t">Övi – fröhlich, alles pünktlich</title>
+<defs><clipPath id="s3-m-body" data-part="m-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s3-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s3-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s3-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s3-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#A23F66"/>
+<g id="s3-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s3-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#D35A87"/>
+  <g clip-path="url(#s3-m-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFE29A"/>
+    <rect x="38" y="155" width="124" height="20" fill="#A23F66" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#EB8DB0" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s3-face" data-part="face">
+  <rect id="s3-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s3-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="s3-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="s3-mouth" data-part="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="s3-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s3-extras" data-part="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g>
+</svg>
+</figure><figure class="accent-mascot" data-accent="wiese"><svg class="mascot bob" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="s4-t">
+<title id="s4-t" data-part="t">Övi – fröhlich, alles pünktlich</title>
+<defs><clipPath id="s4-m-body" data-part="m-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s4-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s4-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s4-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s4-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#2B7243"/>
+<g id="s4-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s4-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#3E9B5C"/>
+  <g clip-path="url(#s4-m-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#2B7243" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#74C28D" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s4-face" data-part="face">
+  <rect id="s4-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s4-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="s4-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="s4-mouth" data-part="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="s4-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s4-extras" data-part="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g>
+</svg>
+</figure><figure class="accent-mascot" data-accent="lavendel"><svg class="mascot bob" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="s5-t">
+<title id="s5-t" data-part="t">Övi – fröhlich, alles pünktlich</title>
+<defs><clipPath id="s5-m-body" data-part="m-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s5-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s5-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s5-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s5-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#5A449A"/>
+<g id="s5-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s5-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#7B61C9"/>
+  <g clip-path="url(#s5-m-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFD27A"/>
+    <rect x="38" y="155" width="124" height="20" fill="#5A449A" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#A792E3" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s5-face" data-part="face">
+  <rect id="s5-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s5-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="s5-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="s5-mouth" data-part="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="s5-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s5-extras" data-part="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g>
+</svg>
+</figure><figure class="accent-mascot" data-accent="aprikose"><svg class="mascot bob" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="s6-t">
+<title id="s6-t" data-part="t">Övi – fröhlich, alles pünktlich</title>
+<defs><clipPath id="s6-m-body" data-part="m-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s6-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s6-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s6-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s6-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#B9602D"/>
+<g id="s6-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s6-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#E9844A"/>
+  <g clip-path="url(#s6-m-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#0E7C86"/>
+    <rect x="38" y="155" width="124" height="20" fill="#B9602D" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#F7B184" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s6-face" data-part="face">
+  <rect id="s6-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s6-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="s6-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="s6-mouth" data-part="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="s6-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s6-extras" data-part="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g>
+</svg>
+</figure></div>
+    <div class="type-sample">
+      <div class="d">Nächste Abfahrt</div>
+      <div class="t">07:12 · 07:17 · 07:30 · 12:48</div>
+      <div>Fliesstext in Inter: gut lesbar, mit tabellarischen Ziffern, damit Zeiten in Listen sauber untereinander stehen. Ä Ö Ü é è à ç – auch Neuchâtel, Gruyères und Sta. Maria Val Müstair.</div>
+      <div class="toolbar" style="margin-top:8px"><button class="btn">Favorit speichern</button><button class="btn ghost">Abbrechen</button></div>
+    </div>
+  </div>
+
+  <h2>Farben „Swiss-Pastell“</h2>
+  <div class="swatches">
+    <div class="sw"><i style="background:#BFE3F5"></i>Himmel</div><div class="sw"><i style="background:#FFD27A"></i>Sonne</div><div class="sw"><i style="background:#9DB4D3"></i>Berg</div><div class="sw"><i style="background:#A8D8A0"></i>Wiese</div><div class="sw"><i style="background:#7CC6C9"></i>See</div><div class="sw"><i style="background:#F6E7CF"></i>Sand</div><div class="sw"><i style="background:#FFA374"></i>Aprikose</div><div class="sw"><i style="background:#F4B6C2"></i>Rosé</div><div class="sw"><i style="background:#1E2348"></i>Nacht</div><div class="sw"><i style="background:#1F2A37"></i>Tinte</div>
+  </div>
+  <div class="swatches" style="margin-top:10px">
+    <div class="sw"><i style="background:#1F8A5B"></i>Pünktlich</div><div class="sw"><i style="background:#B86E00"></i>Verspätet</div><div class="sw"><i style="background:#C93545"></i>Ausfall</div><div class="sw"><i style="background:#2F6FC0"></i>Info</div>
+  </div>
+
+  <h2>Maskottchen Övi – Stimmungen</h2>
+  <p class="note">Später als Rive-State-Machine: Övi reagiert live auf Pünktlichkeit, Störungen, Tageszeit und Offline-Zustand.</p>
+  <div class="grid"><figure class="card"><svg class="mascot mood-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="s7-t">
+<title id="s7-t" data-part="t">Övi – ruhig</title>
+<defs><clipPath id="s7-m-body" data-part="m-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s7-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s7-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s7-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s7-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s7-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s7-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s7-m-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s7-face" data-part="face">
+  <rect id="s7-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s7-eyes" data-part="eyes">
+  <ellipse cx="82" cy="96" rx="8" ry="11" fill="#1F2A37"/><ellipse cx="118" cy="96" rx="8" ry="11" fill="#1F2A37"/>
+  <circle cx="85" cy="91.5" r="3" fill="#fff"/><circle cx="121" cy="91.5" r="3" fill="#fff"/>
+</g>
+  <g id="s7-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <path id="s7-mouth" data-part="mouth" d="M91 112 Q100 120 109 112" fill="none" stroke="#1F2A37" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g id="s7-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+
+</svg>
+<figcaption>Ruhig</figcaption></figure><figure class="card"><svg class="mascot mood-happy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="s8-t">
+<title id="s8-t" data-part="t">Övi – fröhlich, alles pünktlich</title>
+<defs><clipPath id="s8-m-body" data-part="m-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s8-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s8-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s8-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s8-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s8-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s8-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s8-m-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s8-face" data-part="face">
+  <rect id="s8-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s8-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="s8-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="s8-mouth" data-part="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="s8-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s8-extras" data-part="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g>
+</svg>
+<figcaption>Fröhlich</figcaption></figure><figure class="card"><svg class="mascot mood-worried" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="s9-t">
+<title id="s9-t" data-part="t">Övi – besorgt, Verspätung</title>
+<defs><clipPath id="s9-m-body" data-part="m-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s9-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s9-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+
+<rect id="s9-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s9-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s9-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s9-m-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s9-face" data-part="face">
+  <rect id="s9-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s9-eyes" data-part="eyes">
+  <ellipse cx="80" cy="98" rx="7" ry="10" fill="#1F2A37"/><ellipse cx="116" cy="98" rx="7" ry="10" fill="#1F2A37"/>
+  <circle cx="82" cy="94" r="2.6" fill="#fff"/><circle cx="118" cy="94" r="2.6" fill="#fff"/>
+  <path d="M70 82 L90 78" stroke="#1F2A37" stroke-width="4" stroke-linecap="round"/>
+  <path d="M110 78 L130 82" stroke="#1F2A37" stroke-width="4" stroke-linecap="round"/>
+</g>
+  <g id="s9-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <path id="s9-mouth" data-part="mouth" d="M88 116 q4 -4 8 0 t8 0 t8 0" fill="none" stroke="#1F2A37" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+<g id="s9-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s9-extras" data-part="extras">
+  <path d="M152 62 q7 12 0 16 q-7 -4 0 -16z" fill="#7FC3EA"/>
+  <g transform="translate(22 52)"><circle r="14" cx="14" cy="14" fill="#fff" stroke="#1F2A37" stroke-width="3"/>
+  <path d="M14 7 V14 L19 17" stroke="#1F2A37" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+</g>
+</svg>
+<figcaption>Besorgt</figcaption></figure><figure class="card"><svg class="mascot mood-sad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="s10-t">
+<title id="s10-t" data-part="t">Övi – traurig, Ausfall oder Störung</title>
+<defs><clipPath id="s10-m-body" data-part="m-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s10-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s10-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+
+<rect id="s10-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s10-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s10-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s10-m-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s10-face" data-part="face">
+  <rect id="s10-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s10-eyes" data-part="eyes">
+  <ellipse cx="82" cy="100" rx="7" ry="9" fill="#1F2A37"/><ellipse cx="118" cy="100" rx="7" ry="9" fill="#1F2A37"/>
+  <circle cx="84" cy="97" r="2.4" fill="#fff"/><circle cx="120" cy="97" r="2.4" fill="#fff"/>
+  <path d="M72 86 L90 82" stroke="#1F2A37" stroke-width="4" stroke-linecap="round" transform="rotate(14 81 84)"/>
+  <path d="M110 82 L128 86" stroke="#1F2A37" stroke-width="4" stroke-linecap="round" transform="rotate(-14 119 84)"/>
+  <path d="M126 106 q3 7 0 10 q-3 -3 0 -10z" fill="#7FC3EA"/>
+</g>
+  <g id="s10-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <path id="s10-mouth" data-part="mouth" d="M91 118 Q100 110 109 118" fill="none" stroke="#1F2A37" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g id="s10-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s10-extras" data-part="extras">
+  <g id="s10-cloud" data-part="cloud" fill="#AEB8C8"><circle cx="150" cy="30" r="11"/><circle cx="163" cy="26" r="13"/><circle cx="176" cy="31" r="10"/><rect x="146" y="29" width="34" height="12" rx="6"/></g>
+  <g id="s10-rain" data-part="rain" stroke="#7FC3EA" stroke-width="3" stroke-linecap="round"><path d="M154 46 l-2 6"/><path d="M164 48 l-2 6"/><path d="M174 46 l-2 6"/></g>
+</g>
+</svg>
+<figcaption>Traurig</figcaption></figure><figure class="card"><svg class="mascot mood-sleeping" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="s11-t">
+<title id="s11-t" data-part="t">Övi – schläft, Nachtruhe</title>
+<defs><clipPath id="s11-m-body" data-part="m-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s11-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s11-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+
+<rect id="s11-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s11-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s11-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s11-m-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s11-face" data-part="face">
+  <rect id="s11-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s11-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="4.5" stroke-linecap="round">
+  <path d="M73 96 Q82 104 91 96"/><path d="M109 96 Q118 104 127 96"/>
+</g>
+  <g id="s11-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <ellipse id="s11-mouth" data-part="mouth" cx="100" cy="114" rx="4" ry="3" fill="#1F2A37"/>
+</g>
+<g id="s11-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#C9CED8"/><circle cx="137" cy="153" r="7" fill="#C9CED8"/></g>
+<g id="s11-extras" data-part="extras" fill="#1F2A37" font-family="Nunito, Arial Rounded MT Bold, sans-serif" font-weight="900">
+  <text x="148" y="50" font-size="22">Z</text><text x="166" y="34" font-size="16" opacity=".7">z</text><text x="179" y="22" font-size="12" opacity=".5">z</text>
+</g>
+</svg>
+<figcaption>Schläft</figcaption></figure></div>
+
+  <h2>Verkehrsmittel-Piktogramme</h2>
+  <p class="note">Eigene, runde Piktogramme (keine Logos von Transportunternehmen). Alle Hintergründe haben ≥ 3:1 Kontrast zur weissen Glyphe.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(104px,1fr))"><figure class="picto"><svg class="pictogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="s12-t">
+<title id="s12-t" data-part="t">Zug</title>
+<rect id="s12-bg" data-part="bg" width="64" height="64" rx="18" fill="#4B63CF"/>
+<g id="s12-glyph" data-part="glyph">
+  <path d="M18 44 V26 Q18 14 32 14 Q46 14 46 26 V44 Q46 48 42 48 H22 Q18 48 18 44Z" fill="#fff"/>
+  <path d="M22.5 32 L25 21 Q25.5 19.5 27 19.5 H37 Q38.5 19.5 39 21 L41.5 32Z" fill="#4B63CF"/>
+  <path d="M22 37 H42" stroke="#4B63CF" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="25" cy="42.5" r="2.2" fill="#4B63CF"/><circle cx="39" cy="42.5" r="2.2" fill="#4B63CF"/>
+  <path d="M25 48 L21 54 M39 48 L43 54" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</svg>
+<figcaption>Zug</figcaption></figure><figure class="picto"><svg class="pictogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="s13-t">
+<title id="s13-t" data-part="t">S-Bahn</title>
+<rect id="s13-bg" data-part="bg" width="64" height="64" rx="18" fill="#3D7CC9"/>
+<g id="s13-glyph" data-part="glyph">
+  <rect x="19" y="15" width="26" height="33" rx="8" fill="#fff"/>
+  <rect x="23" y="20" width="18" height="12" rx="4" fill="#3D7CC9"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Nunito, Arial Rounded MT Bold, sans-serif" font-weight="900" font-size="10" fill="#3D7CC9">S</text>
+  <path d="M25 48 L21 54 M39 48 L43 54" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</svg>
+<figcaption>S-Bahn</figcaption></figure><figure class="picto"><svg class="pictogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="s14-t">
+<title id="s14-t" data-part="t">Tram</title>
+<rect id="s14-bg" data-part="bg" width="64" height="64" rx="18" fill="#0E7C86"/>
+<g id="s14-glyph" data-part="glyph">
+  <path d="M32 21 L27 14 L37 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="19" y="20" width="26" height="27" rx="8" fill="#fff"/>
+  <rect x="23" y="24" width="18" height="10" rx="4" fill="#0E7C86"/>
+  <circle cx="26" cy="41" r="2.2" fill="#0E7C86"/><circle cx="38" cy="41" r="2.2" fill="#0E7C86"/>
+  <path d="M17 52 H47" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</svg>
+<figcaption>Tram</figcaption></figure><figure class="picto"><svg class="pictogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="s15-t">
+<title id="s15-t" data-part="t">Bus</title>
+<rect id="s15-bg" data-part="bg" width="64" height="64" rx="18" fill="#C9622A"/>
+<g id="s15-glyph" data-part="glyph">
+  <rect x="17" y="16" width="30" height="31" rx="7" fill="#fff"/>
+  <rect x="21" y="21" width="22" height="12" rx="3.5" fill="#C9622A"/>
+  <circle cx="24" cy="40" r="2.2" fill="#C9622A"/><circle cx="40" cy="40" r="2.2" fill="#C9622A"/>
+  <rect x="20" y="45" width="7" height="7" rx="2.5" fill="#fff"/><rect x="37" y="45" width="7" height="7" rx="2.5" fill="#fff"/>
+  <path d="M15 22 V28 M49 22 V28" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</svg>
+<figcaption>Bus</figcaption></figure><figure class="picto"><svg class="pictogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="s16-t">
+<title id="s16-t" data-part="t">Schiff</title>
+<rect id="s16-bg" data-part="bg" width="64" height="64" rx="18" fill="#1F7FB5"/>
+<g id="s16-glyph" data-part="glyph">
+  <rect x="34" y="15" width="6" height="10" rx="2" fill="#fff"/>
+  <rect x="21" y="24" width="23" height="11" rx="3.5" fill="#fff"/>
+  <circle cx="27" cy="29.5" r="2" fill="#1F7FB5"/><circle cx="33" cy="29.5" r="2" fill="#1F7FB5"/><circle cx="39" cy="29.5" r="2" fill="#1F7FB5"/>
+  <path d="M13 37 H51 L45 46 Q44 47 42 47 H21 Q19 47 18.5 46Z" fill="#fff"/>
+  <path d="M12 53 q5 -4 10 0 t10 0 t10 0 t10 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</svg>
+<figcaption>Schiff</figcaption></figure><figure class="picto"><svg class="pictogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="s17-t">
+<title id="s17-t" data-part="t">Luftseilbahn</title>
+<rect id="s17-bg" data-part="bg" width="64" height="64" rx="18" fill="#C2477A"/>
+<g id="s17-glyph" data-part="glyph">
+  <path d="M10 18 L54 10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M32 14 V23" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="32" cy="14" r="3" fill="#fff"/>
+  <rect x="19" y="23" width="26" height="25" rx="7" fill="#fff"/>
+  <rect x="22.5" y="27" width="19" height="9" rx="3" fill="#C2477A"/>
+  <path d="M32 27 V36" stroke="#fff" stroke-width="2"/>
+</g>
+</svg>
+<figcaption>Luftseilbahn</figcaption></figure><figure class="picto"><svg class="pictogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="s18-t">
+<title id="s18-t" data-part="t">Standseilbahn</title>
+<rect id="s18-bg" data-part="bg" width="64" height="64" rx="18" fill="#7656C4"/>
+<g id="s18-glyph" data-part="glyph">
+  <path d="M11 52 L53 24" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <g transform="rotate(-33.7 32 36)">
+    <rect x="19" y="24" width="26" height="17" rx="5" fill="#fff"/>
+    <rect x="22" y="27" width="8" height="7" rx="2" fill="#7656C4"/><rect x="34" y="27" width="8" height="7" rx="2" fill="#7656C4"/>
+  </g>
+</g>
+</svg>
+<figcaption>Standseilbahn</figcaption></figure><figure class="picto"><svg class="pictogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="s19-t">
+<title id="s19-t" data-part="t">Zahnradbahn</title>
+<rect id="s19-bg" data-part="bg" width="64" height="64" rx="18" fill="#5E7A2E"/>
+<g id="s19-glyph" data-part="glyph">
+  <path d="M11 52 L53 30" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <g transform="rotate(-27.6 31 36)"><rect x="18" y="22" width="26" height="18" rx="5" fill="#fff"/>
+  <rect x="21" y="25" width="20" height="7" rx="2.5" fill="#5E7A2E"/></g>
+  <circle cx="22" cy="48" r="4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="2.4 1.6"/>
+</g>
+</svg>
+<figcaption>Zahnradbahn</figcaption></figure><figure class="picto"><svg class="pictogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="s20-t">
+<title id="s20-t" data-part="t">Metro</title>
+<rect id="s20-bg" data-part="bg" width="64" height="64" rx="18" fill="#33415C"/>
+<g id="s20-glyph" data-part="glyph">
+  <rect x="18" y="15" width="28" height="33" rx="10" fill="#fff"/>
+  <text x="32" y="38" text-anchor="middle" font-family="Nunito, Arial Rounded MT Bold, sans-serif" font-weight="900" font-size="16" fill="#33415C">M</text>
+  <path d="M25 48 L21 54 M39 48 L43 54" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</svg>
+<figcaption>Metro</figcaption></figure></div>
+
+  <h2>Övi-Welt: Header-Szenen</h2>
+  <p class="note">Wolken ziehen, Sterne funkeln, Övi fährt vorbei, im Winter schneit es. In der App wechselt die Szene nach Tageszeit, Wetter und Saison.</p>
+  <div class="grid wide"><figure class="card wide"><svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 220" role="img" aria-labelledby="s21-t">
+<title id="s21-t" data-part="t">Övi-Welt – Tag</title>
+<defs>
+  <linearGradient id="s21-sky" data-part="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F5"/><stop offset="1" stop-color="#EAF6FB"/></linearGradient>
+  <clipPath id="s21-frame" data-part="frame"><rect width="390" height="220"/></clipPath>
+</defs>
+<g clip-path="url(#s21-frame)">
+<rect id="s21-sky" data-part="sky" width="390" height="220" fill="url(#s21-sky)"/>
+<g id="s21-sun" data-part="sun"><circle cx="322" cy="52" r="34" fill="#FFE9B8" opacity=".7"/><circle cx="322" cy="52" r="21" fill="#FFD27A"/></g>
+<g id="s21-clouds" data-part="clouds" fill="#FFFFFF">
+  <g id="s21-cloud-1" data-part="cloud-1"><rect x="40" y="38" width="62" height="18" rx="9"/><circle cx="62" cy="38" r="12"/><circle cx="80" cy="36" r="9"/></g>
+  <g id="s21-cloud-2" data-part="cloud-2" opacity=".85"><rect x="176" y="22" width="48" height="14" rx="7"/><circle cx="194" cy="22" r="9"/><circle cx="208" cy="23" r="7"/></g>
+</g>
+<g id="s21-mountains" data-part="mountains">
+  <path d="M0 150 L48 96 L82 124 L140 62 L190 118 L236 84 L290 132 L338 92 L390 126 V220 H0Z" fill="#7D96BD"/>
+  <path d="M0 160 L70 112 L120 140 L176 98 L236 146 L300 116 L390 150 V220 H0Z" fill="#9DB4D3"/>
+  <g fill="#FFFFFF">
+    <path d="M126 77 L140 62 L155 79 L148 76 L141 82 L134 76Z"/>
+    <path d="M226 93 L236 84 L247 96 L241 94 L236 98 L231 94Z"/>
+    <path d="M40 105 L48 96 L57 106 L52 104 L48 108 L44 104Z"/>
+    <path d="M330 99 L338 92 L347 101 L342 99 L338 103 L334 99Z"/>
+  </g>
+</g>
+<path id="s21-hills" data-part="hills" d="M0 172 Q80 140 170 160 T390 150 V220 H0Z" fill="#A8D8A0"/>
+<g id="s21-lake" data-part="lake"><path d="M0 178 Q120 170 230 176 T390 178 V190 H0Z" fill="#7CC6C9"/>
+  <path d="M40 182 h26 M150 180 h18 M300 182 h22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
+<g id="s21-town" data-part="town">
+<rect x="262" y="150" width="26" height="28" rx="2" fill="#F6E7CF"/>
+<path d="M259 151 L275.0 136 L291 151Z" fill="#EE8C6E" stroke="#EE8C6E" stroke-width="2" stroke-linejoin="round"/>
+<rect x="271.0" y="157" width="8" height="8" rx="1.5" fill="#8CCBEB"/>
+<rect x="292" y="142" width="22" height="36" rx="2" fill="#FFF3E2"/>
+<path d="M289 143 L303.0 128 L317 143Z" fill="#D9776A" stroke="#D9776A" stroke-width="2" stroke-linejoin="round"/>
+<rect x="299.0" y="149" width="8" height="8" rx="1.5" fill="#8CCBEB"/>
+<rect x="318" y="152" width="30" height="26" rx="2" fill="#F6E7CF"/>
+<path d="M315 153 L333.0 138 L351 153Z" fill="#D9776A" stroke="#D9776A" stroke-width="2" stroke-linejoin="round"/>
+<rect x="329.0" y="159" width="8" height="8" rx="1.5" fill="#8CCBEB"/>
+<rect x="352" y="146" width="24" height="32" rx="2" fill="#FFF3E2"/>
+<path d="M349 147 L364.0 132 L379 147Z" fill="#EE8C6E" stroke="#EE8C6E" stroke-width="2" stroke-linejoin="round"/>
+<rect x="360.0" y="153" width="8" height="8" rx="1.5" fill="#8CCBEB"/>
+<rect x="240" y="128" width="14" height="50" rx="2" fill="#FFF3E2"/>
+<path d="M237 129 L247 106 L257 129Z" fill="#EE8C6E" stroke="#EE8C6E" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="247" cy="140" r="4" fill="#8CCBEB"/>
+</g>
+<g id="s21-track" data-part="track">
+  <rect x="0" y="188" width="390" height="32" fill="#7FBF86"/>
+  <rect x="4" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="26" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="48" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="70" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="92" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="114" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="136" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="158" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="180" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="202" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="224" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="246" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="268" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="290" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="312" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="334" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="356" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="378" y="199" width="10" height="6" rx="2" fill="#B79B7A"/>
+  <rect x="0" y="198" width="390" height="3.5" rx="1.5" fill="#6B7A8F"/>
+</g>
+<g id="s21-oevi" data-part="oevi"><g transform="translate(40 151.0) scale(0.3)"><defs><clipPath id="s21-sd-body" data-part="sd-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s21-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s21-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s21-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s21-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s21-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s21-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s21-sd-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s21-face" data-part="face">
+  <rect id="s21-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s21-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="s21-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="s21-mouth" data-part="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="s21-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s21-extras" data-part="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g></g></g>
+
+</g>
+</svg>
+<figcaption>Tag · Sommer</figcaption></figure><figure class="card wide"><svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 220" role="img" aria-labelledby="s22-t">
+<title id="s22-t" data-part="t">Övi-Welt – Nacht</title>
+<defs>
+  <linearGradient id="s22-sky" data-part="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2348"/><stop offset="1" stop-color="#3A3F7A"/></linearGradient>
+  <mask id="s22-moon-mask" data-part="moon-mask"><rect width="390" height="220" fill="#fff"/><circle cx="334" cy="44" r="18" fill="#000"/></mask>
+  <filter id="s22-glow" data-part="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="s22-frame" data-part="frame"><rect width="390" height="220"/></clipPath>
+</defs>
+<g clip-path="url(#s22-frame)">
+<rect id="s22-sky" data-part="sky" width="390" height="220" fill="url(#s22-sky)"/>
+<g id="s22-stars" data-part="stars" fill="#FFF6D6"><circle cx="331" cy="18" r="0.9"/><circle cx="383" cy="39" r="0.9"/><circle cx="118" cy="21" r="1.6"/><circle cx="56" cy="90" r="1.6"/><circle cx="283" cy="15" r="1.6"/><circle cx="220" cy="8" r="0.9"/><circle cx="51" cy="31" r="0.9"/><circle cx="262" cy="81" r="0.9"/><circle cx="291" cy="29" r="1.6"/><circle cx="336" cy="93" r="1.6"/><circle cx="218" cy="32" r="1.2"/><circle cx="305" cy="39" r="0.9"/><circle cx="85" cy="93" r="1.2"/><circle cx="178" cy="39" r="0.9"/><circle cx="114" cy="101" r="1.2"/><circle cx="56" cy="15" r="1.2"/><circle cx="53" cy="49" r="1.2"/><circle cx="313" cy="37" r="0.9"/><circle cx="377" cy="62" r="1.6"/><circle cx="67" cy="52" r="0.9"/><circle cx="286" cy="41" r="1.6"/><circle cx="320" cy="117" r="1.2"/><circle cx="299" cy="28" r="1.6"/><circle cx="39" cy="9" r="1.6"/><circle cx="120" cy="102" r="1.2"/><circle cx="44" cy="113" r="0.9"/><circle cx="55" cy="52" r="1.2"/><circle cx="236" cy="85" r="1.2"/><circle cx="87" cy="51" r="1.2"/><circle cx="111" cy="89" r="1.2"/><circle cx="363" cy="91" r="1.6"/><circle cx="40" cy="81" r="1.6"/><circle cx="91" cy="72" r="1.6"/><circle cx="129" cy="24" r="1.2"/><circle cx="198" cy="38" r="1.6"/><circle cx="356" cy="75" r="0.9"/><circle cx="354" cy="45" r="0.9"/><circle cx="121" cy="109" r="0.9"/><circle cx="165" cy="55" r="1.2"/><circle cx="37" cy="31" r="1.6"/><circle cx="371" cy="44" r="0.9"/><circle cx="339" cy="67" r="1.2"/><circle cx="333" cy="62" r="0.9"/><circle cx="139" cy="21" r="0.9"/><circle cx="385" cy="75" r="1.6"/><circle cx="138" cy="99" r="1.6"/><circle cx="223" cy="118" r="1.6"/><circle cx="208" cy="50" r="0.9"/><circle cx="74" cy="69" r="1.2"/><circle cx="50" cy="100" r="0.9"/><circle cx="60" cy="23" r="1.6"/><circle cx="85" cy="105" r="1.6"/><circle cx="220" cy="80" r="0.9"/><circle cx="201" cy="52" r="1.6"/><circle cx="243" cy="71" r="1.2"/></g>
+<g id="s22-moon" data-part="moon"><circle cx="322" cy="52" r="30" fill="#FFF6D6" opacity=".12"/><circle cx="322" cy="52" r="20" fill="#FFF6D6" mask="url(#s22-moon-mask)"/></g>
+<path id="s22-shooting-star" data-part="shooting-star" d="M60 30 l40 14" stroke="#FFF6D6" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+<g id="s22-mountains" data-part="mountains">
+  <path d="M0 150 L48 96 L82 124 L140 62 L190 118 L236 84 L290 132 L338 92 L390 126 V220 H0Z" fill="#3A3E73"/>
+  <path d="M0 160 L70 112 L120 140 L176 98 L236 146 L300 116 L390 150 V220 H0Z" fill="#4A4F8C"/>
+  <g fill="#C9CFF0">
+    <path d="M126 77 L140 62 L155 79 L148 76 L141 82 L134 76Z"/>
+    <path d="M226 93 L236 84 L247 96 L241 94 L236 98 L231 94Z"/>
+    <path d="M40 105 L48 96 L57 106 L52 104 L48 108 L44 104Z"/>
+    <path d="M330 99 L338 92 L347 101 L342 99 L338 103 L334 99Z"/>
+  </g>
+</g>
+<path id="s22-hills" data-part="hills" d="M0 172 Q80 140 170 160 T390 150 V220 H0Z" fill="#2E5E5A"/>
+<g id="s22-lake" data-part="lake"><path d="M0 178 Q120 170 230 176 T390 178 V190 H0Z" fill="#2B4A6B"/>
+  <path d="M312 181 h20 M316 185 h12" stroke="#FFF6D6" stroke-width="2" stroke-linecap="round" opacity=".6"/></g>
+<g id="s22-town" data-part="town">
+<rect x="262" y="150" width="26" height="28" rx="2" fill="#565C96"/>
+<path d="M259 151 L275.0 136 L291 151Z" fill="#7A5A86" stroke="#7A5A86" stroke-width="2" stroke-linejoin="round"/>
+<rect x="271.0" y="157" width="8" height="8" rx="1.5" fill="#FFD27A" filter="url(#s22-glow)"/>
+<rect x="292" y="142" width="22" height="36" rx="2" fill="#4C5288"/>
+<path d="M289 143 L303.0 128 L317 143Z" fill="#6B4E78" stroke="#6B4E78" stroke-width="2" stroke-linejoin="round"/>
+<rect x="299.0" y="149" width="8" height="8" rx="1.5" fill="#FFD27A" filter="url(#s22-glow)"/>
+<rect x="318" y="152" width="30" height="26" rx="2" fill="#565C96"/>
+<path d="M315 153 L333.0 138 L351 153Z" fill="#6B4E78" stroke="#6B4E78" stroke-width="2" stroke-linejoin="round"/>
+<rect x="329.0" y="159" width="8" height="8" rx="1.5" fill="#FFD27A" filter="url(#s22-glow)"/>
+<rect x="352" y="146" width="24" height="32" rx="2" fill="#4C5288"/>
+<path d="M349 147 L364.0 132 L379 147Z" fill="#7A5A86" stroke="#7A5A86" stroke-width="2" stroke-linejoin="round"/>
+<rect x="360.0" y="153" width="8" height="8" rx="1.5" fill="#FFD27A" filter="url(#s22-glow)"/>
+<rect x="240" y="128" width="14" height="50" rx="2" fill="#4C5288"/>
+<path d="M237 129 L247 106 L257 129Z" fill="#7A5A86" stroke="#7A5A86" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="247" cy="140" r="4" fill="#FFD27A" filter="url(#s22-glow)"/>
+</g>
+<g id="s22-track" data-part="track">
+  <rect x="0" y="188" width="390" height="32" fill="#244B48"/>
+  <rect x="4" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="26" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="48" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="70" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="92" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="114" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="136" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="158" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="180" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="202" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="224" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="246" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="268" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="290" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="312" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="334" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="356" y="199" width="10" height="6" rx="2" fill="#5B5470"/><rect x="378" y="199" width="10" height="6" rx="2" fill="#5B5470"/>
+  <rect x="0" y="198" width="390" height="3.5" rx="1.5" fill="#8E97B8"/>
+</g>
+<g id="s22-oevi" data-part="oevi"><g transform="translate(40 151.0) scale(0.3)"><defs><clipPath id="s22-sn-body" data-part="sn-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s22-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s22-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+
+<rect id="s22-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s22-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s22-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s22-sn-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s22-face" data-part="face">
+  <rect id="s22-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s22-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="4.5" stroke-linecap="round">
+  <path d="M73 96 Q82 104 91 96"/><path d="M109 96 Q118 104 127 96"/>
+</g>
+  <g id="s22-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <ellipse id="s22-mouth" data-part="mouth" cx="100" cy="114" rx="4" ry="3" fill="#1F2A37"/>
+</g>
+<g id="s22-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#C9CED8"/><circle cx="137" cy="153" r="7" fill="#C9CED8"/></g>
+<g id="s22-extras" data-part="extras" fill="#1F2A37" font-family="Nunito, Arial Rounded MT Bold, sans-serif" font-weight="900">
+  <text x="148" y="50" font-size="22">Z</text><text x="166" y="34" font-size="16" opacity=".7">z</text><text x="179" y="22" font-size="12" opacity=".5">z</text>
+</g></g></g>
+</g>
+</svg>
+<figcaption>Nacht</figcaption></figure><figure class="card wide"><svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 220" role="img" aria-labelledby="s23-t">
+<title id="s23-t" data-part="t">Övi-Welt – Tag im Winter</title>
+<defs>
+  <linearGradient id="s23-sky" data-part="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE0EE"/><stop offset="1" stop-color="#F1F6FA"/></linearGradient>
+  <clipPath id="s23-frame" data-part="frame"><rect width="390" height="220"/></clipPath>
+</defs>
+<g clip-path="url(#s23-frame)">
+<rect id="s23-sky" data-part="sky" width="390" height="220" fill="url(#s23-sky)"/>
+<g id="s23-sun" data-part="sun"><circle cx="322" cy="52" r="34" fill="#FFE9B8" opacity=".7"/><circle cx="322" cy="52" r="21" fill="#FFD27A"/></g>
+<g id="s23-clouds" data-part="clouds" fill="#FFFFFF">
+  <g id="s23-cloud-1" data-part="cloud-1"><rect x="40" y="38" width="62" height="18" rx="9"/><circle cx="62" cy="38" r="12"/><circle cx="80" cy="36" r="9"/></g>
+  <g id="s23-cloud-2" data-part="cloud-2" opacity=".85"><rect x="176" y="22" width="48" height="14" rx="7"/><circle cx="194" cy="22" r="9"/><circle cx="208" cy="23" r="7"/></g>
+</g>
+<g id="s23-mountains" data-part="mountains">
+  <path d="M0 150 L48 96 L82 124 L140 62 L190 118 L236 84 L290 132 L338 92 L390 126 V220 H0Z" fill="#7D96BD"/>
+  <path d="M0 160 L70 112 L120 140 L176 98 L236 146 L300 116 L390 150 V220 H0Z" fill="#9DB4D3"/>
+  <g fill="#FFFFFF">
+    <path d="M126 77 L140 62 L155 79 L148 76 L141 82 L134 76Z"/>
+    <path d="M226 93 L236 84 L247 96 L241 94 L236 98 L231 94Z"/>
+    <path d="M40 105 L48 96 L57 106 L52 104 L48 108 L44 104Z"/>
+    <path d="M330 99 L338 92 L347 101 L342 99 L338 103 L334 99Z"/>
+  </g>
+</g>
+<path id="s23-hills" data-part="hills" d="M0 172 Q80 140 170 160 T390 150 V220 H0Z" fill="#E8F1F8"/>
+<g id="s23-lake" data-part="lake"><path d="M0 178 Q120 170 230 176 T390 178 V190 H0Z" fill="#7CC6C9"/>
+  <path d="M40 182 h26 M150 180 h18 M300 182 h22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
+<g id="s23-town" data-part="town">
+<rect x="262" y="150" width="26" height="28" rx="2" fill="#F6E7CF"/>
+<path d="M259 151 L275.0 136 L291 151Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="271.0" y="157" width="8" height="8" rx="1.5" fill="#8CCBEB"/>
+<rect x="292" y="142" width="22" height="36" rx="2" fill="#FFF3E2"/>
+<path d="M289 143 L303.0 128 L317 143Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="299.0" y="149" width="8" height="8" rx="1.5" fill="#8CCBEB"/>
+<rect x="318" y="152" width="30" height="26" rx="2" fill="#F6E7CF"/>
+<path d="M315 153 L333.0 138 L351 153Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="329.0" y="159" width="8" height="8" rx="1.5" fill="#8CCBEB"/>
+<rect x="352" y="146" width="24" height="32" rx="2" fill="#FFF3E2"/>
+<path d="M349 147 L364.0 132 L379 147Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<rect x="360.0" y="153" width="8" height="8" rx="1.5" fill="#8CCBEB"/>
+<rect x="240" y="128" width="14" height="50" rx="2" fill="#FFF3E2"/>
+<path d="M237 129 L247 106 L257 129Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="247" cy="140" r="4" fill="#8CCBEB"/>
+</g>
+<g id="s23-track" data-part="track">
+  <rect x="0" y="188" width="390" height="32" fill="#DCE8F2"/>
+  <rect x="4" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="26" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="48" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="70" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="92" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="114" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="136" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="158" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="180" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="202" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="224" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="246" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="268" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="290" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="312" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="334" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="356" y="199" width="10" height="6" rx="2" fill="#B79B7A"/><rect x="378" y="199" width="10" height="6" rx="2" fill="#B79B7A"/>
+  <rect x="0" y="198" width="390" height="3.5" rx="1.5" fill="#6B7A8F"/>
+</g>
+<g id="s23-oevi" data-part="oevi"><g transform="translate(40 151.0) scale(0.3)"><defs><clipPath id="s23-sd-body" data-part="sd-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s23-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s23-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s23-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s23-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s23-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s23-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s23-sd-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s23-face" data-part="face">
+  <rect id="s23-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s23-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="s23-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="s23-mouth" data-part="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="s23-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s23-extras" data-part="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g></g></g>
+<g id="s23-weather-snow" data-part="weather-snow" fill="#fff" opacity=".95"><circle cx="169" cy="42" r="2.2"/><circle cx="337" cy="16" r="1.6"/><circle cx="278" cy="28" r="2.2"/><circle cx="302" cy="18" r="2.8"/><circle cx="113" cy="13" r="1.6"/><circle cx="226" cy="111" r="1.6"/><circle cx="127" cy="27" r="2.8"/><circle cx="221" cy="19" r="2.8"/><circle cx="67" cy="61" r="2.8"/><circle cx="325" cy="153" r="1.6"/><circle cx="299" cy="153" r="2.2"/><circle cx="29" cy="60" r="1.6"/><circle cx="289" cy="38" r="2.2"/><circle cx="218" cy="40" r="2.8"/><circle cx="64" cy="150" r="2.2"/><circle cx="290" cy="178" r="1.6"/><circle cx="56" cy="152" r="2.8"/><circle cx="331" cy="52" r="2.2"/><circle cx="53" cy="144" r="2.8"/><circle cx="36" cy="148" r="1.6"/><circle cx="320" cy="56" r="2.2"/><circle cx="352" cy="140" r="2.2"/><circle cx="164" cy="123" r="2.8"/><circle cx="236" cy="96" r="2.2"/><circle cx="131" cy="50" r="2.8"/><circle cx="128" cy="24" r="2.8"/><circle cx="157" cy="138" r="2.2"/><circle cx="179" cy="118" r="2.2"/><circle cx="315" cy="22" r="1.6"/><circle cx="266" cy="111" r="1.6"/><circle cx="179" cy="42" r="2.2"/><circle cx="219" cy="14" r="2.8"/><circle cx="43" cy="146" r="2.8"/><circle cx="164" cy="91" r="2.8"/><circle cx="183" cy="156" r="2.2"/><circle cx="300" cy="120" r="1.6"/><circle cx="51" cy="73" r="2.2"/><circle cx="360" cy="174" r="1.6"/><circle cx="35" cy="83" r="2.8"/><circle cx="299" cy="178" r="2.2"/><circle cx="149" cy="102" r="2.8"/><circle cx="181" cy="9" r="2.2"/><circle cx="185" cy="47" r="2.8"/><circle cx="63" cy="130" r="1.6"/><circle cx="115" cy="77" r="1.6"/></g>
+</g>
+</svg>
+<figcaption>Tag · Winter mit Schnee</figcaption></figure></div>
+
+  <h2>Leerzustände</h2>
+  <div class="grid wide" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"><figure class="card"><svg class="empty" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" role="img" aria-labelledby="s24-t">
+<title id="s24-t" data-part="t">Noch keine Favoriten</title>
+<circle id="s24-backdrop" data-part="backdrop" cx="140" cy="112" r="92" fill="#EAF6FB"/>
+<g id="s24-star" data-part="star"><g transform="translate(178 34)">
+  <path d="M30 4 L38 21 L57 23 L43 36 L47 55 L30 45 L13 55 L17 36 L3 23 L22 21Z" fill="#FFD27A" stroke="#E9B44C" stroke-width="3" stroke-linejoin="round"/>
+</g></g>
+<g id="s24-sparkles" data-part="sparkles" fill="#FFA374"><circle cx="170" cy="40" r="3"/><circle cx="246" cy="58" r="3.5"/><circle cx="232" cy="102" r="2.5"/></g>
+<g transform="translate(46 30) scale(0.86)"><defs><clipPath id="s24-ef-body" data-part="ef-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s24-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s24-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s24-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s24-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s24-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s24-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s24-ef-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s24-face" data-part="face">
+  <rect id="s24-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s24-eyes" data-part="eyes">
+  <ellipse cx="82" cy="96" rx="8" ry="11" fill="#1F2A37"/><ellipse cx="118" cy="96" rx="8" ry="11" fill="#1F2A37"/>
+  <circle cx="85" cy="91.5" r="3" fill="#fff"/><circle cx="121" cy="91.5" r="3" fill="#fff"/>
+</g>
+  <g id="s24-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <path id="s24-mouth" data-part="mouth" d="M91 112 Q100 120 109 112" fill="none" stroke="#1F2A37" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g id="s24-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+</g>
+<g id="s24-binoculars" data-part="binoculars"><g transform="translate(112 116)">
+  <circle cx="10" cy="10" r="10" fill="#1F2A37"/><circle cx="34" cy="10" r="10" fill="#1F2A37"/><rect x="10" y="4" width="24" height="10" fill="#1F2A37"/>
+  <circle cx="10" cy="10" r="5" fill="#8CCBEB"/><circle cx="34" cy="10" r="5" fill="#8CCBEB"/>
+</g></g>
+</svg>
+<figcaption>Noch keine Favoriten</figcaption></figure><figure class="card"><svg class="empty" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" role="img" aria-labelledby="s25-t">
+<title id="s25-t" data-part="t">Keine Störungen – alles im Lot</title>
+<defs><clipPath id="s25-c" data-part="c"><rect width="280" height="220" rx="28"/></clipPath></defs>
+<g clip-path="url(#s25-c)">
+<rect width="280" height="220" fill="#EAF6FB"/>
+<g id="s25-sun" data-part="sun"><circle cx="210" cy="56" r="40" fill="#FFE9B8" opacity=".8"/><circle cx="210" cy="56" r="24" fill="#FFD27A"/>
+  <g stroke="#FFD27A" stroke-width="4" stroke-linecap="round"><path d="M242.0 56.0 L250.0 56.0"/><path d="M232.6 78.6 L238.3 84.3"/><path d="M210.0 88.0 L210.0 96.0"/><path d="M187.4 78.6 L181.7 84.3"/><path d="M178.0 56.0 L170.0 56.0"/><path d="M187.4 33.4 L181.7 27.7"/><path d="M210.0 24.0 L210.0 16.0"/><path d="M232.6 33.4 L238.3 27.7"/></g></g>
+<path d="M0 170 L50 120 L90 150 L140 100 L200 160 L280 120 V220 H0Z" fill="#9DB4D3" opacity=".7"/>
+<g id="s25-viaduct" data-part="viaduct"><rect x="20" y="150" width="240" height="14" rx="3" fill="#D9B48F"/><rect x="20" y="160" width="240" height="60" fill="#E7C7A3"/><path d="M30 200 V168 Q50 146 70 168 V200" fill="#BFE3F5"/><path d="M82 200 V168 Q102 146 122 168 V200" fill="#BFE3F5"/><path d="M134 200 V168 Q154 146 174 168 V200" fill="#BFE3F5"/><path d="M186 200 V168 Q206 146 226 168 V200" fill="#BFE3F5"/><path d="M238 200 V168 Q258 146 278 168 V200" fill="#BFE3F5"/></g>
+<g transform="translate(96 66) scale(0.44)"><defs><clipPath id="s25-ed-body" data-part="ed-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s25-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s25-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s25-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s25-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s25-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s25-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s25-ed-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s25-face" data-part="face">
+  <rect id="s25-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s25-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="s25-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="s25-mouth" data-part="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="s25-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s25-extras" data-part="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g></g>
+<g id="s25-check" data-part="check"><g transform="translate(30 30)"><circle cx="22" cy="22" r="22" fill="#1F8A5B"/><path d="M12 22 L19 29 L33 15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</g>
+</svg>
+<figcaption>Keine Störungen</figcaption></figure><figure class="card"><svg class="empty" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" role="img" aria-labelledby="s26-t">
+<title id="s26-t" data-part="t">Offline – Funkloch</title>
+<circle id="s26-backdrop" data-part="backdrop" cx="140" cy="116" r="92" fill="#EEF0F6"/>
+<path d="M30 186 H250" stroke="#6B7A8F" stroke-width="4" stroke-linecap="round"/>
+<g id="s26-snail" data-part="snail">
+  <path d="M70 184 Q66 150 96 146 L170 146 Q200 148 204 184Z" fill="#EFC99A"/>
+  <path d="M184 150 L192 126 M196 152 L208 130" stroke="#EFC99A" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="192" cy="124" r="5" fill="#1F2A37"/><circle cx="209" cy="128" r="5" fill="#1F2A37"/>
+  <circle cx="186" cy="166" r="3" fill="#1F2A37"/>
+  <path d="M180 174 Q186 178 192 174" fill="none" stroke="#1F2A37" stroke-width="2.5" stroke-linecap="round"/>
+  <circle id="s26-shell" data-part="shell" cx="128" cy="130" r="44" fill="#FFA374"/>
+  <path d="M128 130 m0 -6 a6 6 0 1 1 -6 6 a14 14 0 1 1 14 14 a22 22 0 1 1 -22 -22 a30 30 0 1 1 30 30" fill="none" stroke="#E0784A" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s26-mast" data-part="mast"><g transform="translate(120 34)">
+  <path d="M8 56 L8 18" stroke="#1F2A37" stroke-width="4" stroke-linecap="round"/>
+  <path d="M0 56 L8 30 L16 56" fill="none" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="8" cy="16" r="5" fill="#C93545"/>
+  <g fill="none" stroke="#AEB8C8" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 5">
+    <path d="M-6 6 Q8 -8 22 6"/><path d="M-14 0 Q8 -20 30 0"/>
+  </g>
+</g></g>
+</svg>
+<figcaption>Offline</figcaption></figure></div>
+
+  <h2>App-Icon</h2>
+  <div class="icon-wrap"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="s31-t">
+<title id="s31-t" data-part="t">Övi App-Icon</title>
+<defs>
+  <linearGradient id="s31-bg" data-part="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F5"/><stop offset="1" stop-color="#EAF6FB"/></linearGradient>
+<clipPath id="s31-squircle" data-part="squircle"><rect width="1024" height="1024" rx="224"/></clipPath>
+</defs>
+<g clip-path="url(#s31-squircle)">
+<rect width="1024" height="1024" fill="url(#s31-bg)"/>
+<path d="M0 760 L190 560 L330 680 L520 470 L720 690 L860 580 L1024 700 V1024 H0Z" fill="#9DB4D3"/>
+<path d="M470 525 L520 470 L572 532 L548 522 L520 544 L494 522Z" fill="#fff"/>
+<path d="M0 840 Q300 760 560 820 T1024 800 V1024 H0Z" fill="#A8D8A0"/>
+<g transform="translate(192 150) scale(3.2)"><defs><clipPath id="s31-ai-body" data-part="ai-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s31-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s31-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s31-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s31-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s31-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s31-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s31-ai-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s31-face" data-part="face">
+  <rect id="s31-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s31-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="s31-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="s31-mouth" data-part="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="s31-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s31-extras" data-part="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g></g>
+</g>
+</svg>
+<svg class="s" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="s32-t">
+<title id="s32-t" data-part="t">Övi App-Icon</title>
+<defs>
+  <linearGradient id="s32-bg" data-part="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F5"/><stop offset="1" stop-color="#EAF6FB"/></linearGradient>
+<clipPath id="s32-squircle" data-part="squircle"><rect width="1024" height="1024" rx="224"/></clipPath>
+</defs>
+<g clip-path="url(#s32-squircle)">
+<rect width="1024" height="1024" fill="url(#s32-bg)"/>
+<path d="M0 760 L190 560 L330 680 L520 470 L720 690 L860 580 L1024 700 V1024 H0Z" fill="#9DB4D3"/>
+<path d="M470 525 L520 470 L572 532 L548 522 L520 544 L494 522Z" fill="#fff"/>
+<path d="M0 840 Q300 760 560 820 T1024 800 V1024 H0Z" fill="#A8D8A0"/>
+<g transform="translate(192 150) scale(3.2)"><defs><clipPath id="s32-ai-body" data-part="ai-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s32-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s32-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s32-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s32-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s32-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s32-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s32-ai-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s32-face" data-part="face">
+  <rect id="s32-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s32-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="s32-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="s32-mouth" data-part="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="s32-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s32-extras" data-part="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g></g>
+</g>
+</svg>
+<svg class="xs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="s33-t">
+<title id="s33-t" data-part="t">Övi App-Icon</title>
+<defs>
+  <linearGradient id="s33-bg" data-part="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F5"/><stop offset="1" stop-color="#EAF6FB"/></linearGradient>
+<clipPath id="s33-squircle" data-part="squircle"><rect width="1024" height="1024" rx="224"/></clipPath>
+</defs>
+<g clip-path="url(#s33-squircle)">
+<rect width="1024" height="1024" fill="url(#s33-bg)"/>
+<path d="M0 760 L190 560 L330 680 L520 470 L720 690 L860 580 L1024 700 V1024 H0Z" fill="#9DB4D3"/>
+<path d="M470 525 L520 470 L572 532 L548 522 L520 544 L494 522Z" fill="#fff"/>
+<path d="M0 840 Q300 760 560 820 T1024 800 V1024 H0Z" fill="#A8D8A0"/>
+<g transform="translate(192 150) scale(3.2)"><defs><clipPath id="s33-ai-body" data-part="ai-body"><rect x="38" y="50" width="124" height="118" rx="38"/></clipPath></defs>
+<ellipse id="s33-shadow" data-part="shadow" cx="100" cy="184" rx="60" ry="8" fill="#1F2A37" opacity=".12"/>
+<g id="s33-pantograph" data-part="pantograph" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 46 L84 30 L118 17"/>
+  <path d="M104 14 H134"/>
+</g>
+<g id="s33-spark" data-part="spark" fill="#FFD27A"><path d="M138 8 l3 5 l5 -1 l-3 5 l3 4 l-6 -1 l-3 5 l-1 -6 l-6 -1 l5 -3z"/></g>
+<rect id="s33-roof" data-part="roof" x="78" y="41" width="44" height="12" rx="6" fill="#0A5A61"/>
+<g id="s33-wheels" data-part="wheels" fill="#1F2A37"><rect x="54" y="164" width="28" height="13" rx="6.5"/><rect x="118" y="164" width="28" height="13" rx="6.5"/></g>
+<g id="s33-body" data-part="body">
+  <rect x="38" y="50" width="124" height="118" rx="38" fill="#0E7C86"/>
+  <g clip-path="url(#s33-ai-body)">
+    <rect x="38" y="136" width="124" height="11" fill="#FFA374"/>
+    <rect x="38" y="155" width="124" height="20" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M66 60 H134" stroke="#3FA3AB" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="s33-face" data-part="face">
+  <rect id="s33-windshield" data-part="windshield" x="54" y="68" width="92" height="60" rx="24" fill="#EAF7F8"/>
+  <path d="M62 80 Q66 72 76 71" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="s33-eyes" data-part="eyes" fill="none" stroke="#1F2A37" stroke-width="5" stroke-linecap="round">
+  <path d="M73 99 Q82 85 91 99"/><path d="M109 99 Q118 85 127 99"/>
+</g>
+  <g id="s33-cheeks" data-part="cheeks" fill="#F4B6C2"><ellipse cx="67" cy="113" rx="7" ry="4.5"/><ellipse cx="133" cy="113" rx="7" ry="4.5"/></g>
+  <g id="s33-mouth" data-part="mouth"><path d="M86 109 Q100 128 114 109 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M93 118 Q100 114 107 118 Q100 124 93 118Z" fill="#F4B6C2"/></g>
+</g>
+<g id="s33-headlights" data-part="headlights"><circle cx="63" cy="153" r="7" fill="#FFE29A"/><circle cx="137" cy="153" r="7" fill="#FFE29A"/></g>
+<g id="s33-extras" data-part="extras" fill="#F27A93">
+  <path d="M160 52 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z"/>
+  <path d="M24 70 c0 -4 5 -5 6.5 -1.3 c1.5 -3.7 6.5 -2.7 6.5 1.3 c0 4.6 -6.5 8 -6.5 8 s-6.5 -3.4 -6.5 -8z" opacity=".8"/>
+</g></g>
+</g>
+</svg>
+</div>
+
+  <footer>Övi · Designvorschau · Schriften: Nunito &amp; Inter (SIL OFL) · Bewegung wird bei „Bewegung reduzieren“ automatisch abgeschaltet.</footer>
+</main>
+<script>
+(() => {
+  const seeds = {"petrol": "#0E7C86", "seeblau": "#2F7FD3", "alpenglow": "#D35A87", "wiese": "#3E9B5C", "lavendel": "#7B61C9", "aprikose": "#E07A3F"};
+  const root = document.documentElement;
+  const chips = document.querySelectorAll('.chip');
+  const mascots = document.querySelectorAll('.accent-mascot');
+  function setAccent(key) {
+    root.style.setProperty('--accent', seeds[key]);
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.accent === key)));
+    mascots.forEach(m => m.classList.toggle('active', m.dataset.accent === key));
+    try { localStorage.setItem('oevi-accent', key); } catch (e) {}
+  }
+  chips.forEach(c => c.addEventListener('click', () => setAccent(c.dataset.accent)));
+  let saved = null; try { saved = localStorage.getItem('oevi-accent'); } catch (e) {}
+  setAccent(saved && seeds[saved] ? saved : 'petrol');
+
+  document.getElementById('theme').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+  const scene = document.getElementById('phone-scene');
+  scene.addEventListener('click', () => scene.classList.toggle('paused'));
+
+  // Fallblatt-Countdown
+  const counters = [['c1', 3], ['c2', 8], ['c3', 21]];
+  setInterval(() => {
+    counters.forEach(pair => {
+      pair[1] = pair[1] <= 1 ? (pair[0] === 'c1' ? 9 : pair[1] + 14) : pair[1] - 1;
+      const el = document.getElementById(pair[0]);
+      el.textContent = pair[1];
+      el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+    });
+  }, 4000);
+})();
+</script>
+</body>
+</html>

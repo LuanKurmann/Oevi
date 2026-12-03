@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+<title id="t">Zug</title>
+<rect id="bg" width="64" height="64" rx="18" fill="#4B63CF"/>
+<g id="glyph">
+  <path d="M18 44 V26 Q18 14 32 14 Q46 14 46 26 V44 Q46 48 42 48 H22 Q18 48 18 44Z" fill="#fff"/>
+  <path d="M22.5 32 L25 21 Q25.5 19.5 27 19.5 H37 Q38.5 19.5 39 21 L41.5 32Z" fill="#4B63CF"/>
+  <path d="M22 37 H42" stroke="#4B63CF" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="25" cy="42.5" r="2.2" fill="#4B63CF"/><circle cx="39" cy="42.5" r="2.2" fill="#4B63CF"/>
+  <path d="M25 48 L21 54 M39 48 L43 54" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</svg>

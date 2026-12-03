@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+<title id="t">Luftseilbahn</title>
+<rect id="bg" width="64" height="64" rx="18" fill="#C2477A"/>
+<g id="glyph">
+  <path d="M10 18 L54 10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M32 14 V23" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="32" cy="14" r="3" fill="#fff"/>
+  <rect x="19" y="23" width="26" height="25" rx="7" fill="#fff"/>
+  <rect x="22.5" y="27" width="19" height="9" rx="3" fill="#C2477A"/>
+  <path d="M32 27 V36" stroke="#fff" stroke-width="2"/>
+</g>
+</svg>

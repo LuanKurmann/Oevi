@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+<title id="t">Zahnradbahn</title>
+<rect id="bg" width="64" height="64" rx="18" fill="#5E7A2E"/>
+<g id="glyph">
+  <path d="M11 52 L53 30" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <g transform="rotate(-27.6 31 36)"><rect x="18" y="22" width="26" height="18" rx="5" fill="#fff"/>
+  <rect x="21" y="25" width="20" height="7" rx="2.5" fill="#5E7A2E"/></g>
+  <circle cx="22" cy="48" r="4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="2.4 1.6"/>
+</g>
+</svg>
