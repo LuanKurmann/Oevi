@@ -1,0 +1,65 @@
+{
+  "@@locale": "en",
+  "appTitle": "Övi",
+  "navToday": "Today",
+  "navSearch": "Search",
+  "navDisruptions": "Disruptions",
+  "navMore": "More",
+  "greetingMorning": "Good morning",
+  "greetingDay": "Hello",
+  "greetingEvening": "Good evening",
+  "greetingNight": "Good night",
+  "sceneSemantics": "Illustration: Övi, the little tram, rides through a Swiss landscape",
+  "emptyFavoritesTitle": "No favourites yet",
+  "emptyFavoritesMessage": "Save your stops to see at a glance when you're off.",
+  "emptyFavoritesAction": "Find a stop",
+  "searchComingTitle": "Search is coming soon",
+  "searchComingMessage": "Övi is learning every stop in Switzerland.",
+  "noDisruptionsTitle": "All good",
+  "noDisruptionsMessage": "No known disruptions on your lines.",
+  "moreAppearance": "Appearance",
+  "moreAppearanceSubtitle": "Colour, light/dark, language",
+  "morePrivacy": "Privacy",
+  "morePrivacySubtitle": "No account, no tracking",
+  "moreAbout": "About Övi",
+  "moreAboutSubtitle": "Data sources and licences",
+  "appearanceAccentTitle": "What colour is your Övi?",
+  "appearanceThemeTitle": "Light or dark",
+  "appearanceThemeSystem": "System",
+  "appearanceThemeLight": "Light",
+  "appearanceThemeDark": "Dark",
+  "appearanceLanguageTitle": "Language",
+  "appearanceLanguageSystem": "Same as system",
+  "accentSelected": "{accent}, selected",
+  "@accentSelected": {
+    "description": "Screenreader: Akzent ist ausgewählt",
+    "placeholders": {
+      "accent": {
+        "type": "String"
+      }
+    }
+  },
+  "mascotPreviewSemantics": "Övi in {accent}",
+  "@mascotPreviewSemantics": {
+    "description": "Screenreader: Vorschau des Maskottchens",
+    "placeholders": {
+      "accent": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyTitle": "Your data stays with you",
+  "privacyBody": "Övi needs no account and collects no usage data. Favourites and settings are stored only on this device. For timetable queries, stop identifiers are sent to opentransportdata.swiss; your IP address is technically visible to it.",
+  "aboutDataSource": "Timetable data: opentransportdata.swiss",
+  "aboutUnofficial": "Övi is not an official app of any transport company.",
+  "aboutLicenses": "Open-source licences",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "description": "Versionsanzeige",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@ import 'package:oevi/design_system/tokens/tokens.g.dart';
 /// Zugriff im Widget-Baum über `context.oeviColors`.
 @immutable
 class OeviColors extends ThemeExtension<OeviColors> {
-  const OeviColors({
+  const new({
     required this.status,
     required this.neutral,
     required this.accent,

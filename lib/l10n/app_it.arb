@@ -1,0 +1,65 @@
+{
+  "@@locale": "it",
+  "appTitle": "Övi",
+  "navToday": "Oggi",
+  "navSearch": "Cerca",
+  "navDisruptions": "Perturbazioni",
+  "navMore": "Altro",
+  "greetingMorning": "Buongiorno",
+  "greetingDay": "Ciao",
+  "greetingEvening": "Buonasera",
+  "greetingNight": "Buonanotte",
+  "sceneSemantics": "Illustrazione: Övi, il piccolo tram, attraversa un paesaggio svizzero",
+  "emptyFavoritesTitle": "Ancora nessun preferito",
+  "emptyFavoritesMessage": "Salva le tue fermate per vedere a colpo d'occhio quando si parte.",
+  "emptyFavoritesAction": "Cerca una fermata",
+  "searchComingTitle": "La ricerca arriva presto",
+  "searchComingMessage": "Övi sta imparando tutte le fermate della Svizzera.",
+  "noDisruptionsTitle": "Tutto a posto",
+  "noDisruptionsMessage": "Nessuna perturbazione nota sulle tue linee.",
+  "moreAppearance": "Aspetto",
+  "moreAppearanceSubtitle": "Colore, chiaro/scuro, lingua",
+  "morePrivacy": "Protezione dei dati",
+  "morePrivacySubtitle": "Nessun account, nessun tracciamento",
+  "moreAbout": "Informazioni su Övi",
+  "moreAboutSubtitle": "Fonti dei dati e licenze",
+  "appearanceAccentTitle": "Di che colore è il tuo Övi?",
+  "appearanceThemeTitle": "Chiaro o scuro",
+  "appearanceThemeSystem": "Sistema",
+  "appearanceThemeLight": "Chiaro",
+  "appearanceThemeDark": "Scuro",
+  "appearanceLanguageTitle": "Lingua",
+  "appearanceLanguageSystem": "Come il sistema",
+  "accentSelected": "{accent}, selezionato",
+  "@accentSelected": {
+    "description": "Screenreader: Akzent ist ausgewählt",
+    "placeholders": {
+      "accent": {
+        "type": "String"
+      }
+    }
+  },
+  "mascotPreviewSemantics": "Övi nel colore {accent}",
+  "@mascotPreviewSemantics": {
+    "description": "Screenreader: Vorschau des Maskottchens",
+    "placeholders": {
+      "accent": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyTitle": "I tuoi dati restano con te",
+  "privacyBody": "Övi non richiede un account e non raccoglie dati di utilizzo. Preferiti e impostazioni vengono salvati solo su questo dispositivo. Per gli orari, gli identificativi delle fermate vengono trasmessi a opentransportdata.swiss; il tuo indirizzo IP è tecnicamente visibile.",
+  "aboutDataSource": "Dati d'orario: opentransportdata.swiss",
+  "aboutUnofficial": "Övi non è un'app ufficiale di un'impresa di trasporto.",
+  "aboutLicenses": "Licenze open source",
+  "aboutVersion": "Versione {version}",
+  "@aboutVersion": {
+    "description": "Versionsanzeige",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
+}

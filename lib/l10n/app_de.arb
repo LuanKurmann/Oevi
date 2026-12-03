@@ -1,0 +1,170 @@
+{
+  "@@locale": "de",
+  "appTitle": "Övi",
+  "@appTitle": {
+    "description": "App-Name"
+  },
+  "navToday": "Heute",
+  "@navToday": {
+    "description": "Tab: Startseite mit Favoriten"
+  },
+  "navSearch": "Suchen",
+  "@navSearch": {
+    "description": "Tab: Haltestellensuche"
+  },
+  "navDisruptions": "Störungen",
+  "@navDisruptions": {
+    "description": "Tab: Störungen"
+  },
+  "navMore": "Mehr",
+  "@navMore": {
+    "description": "Tab: Einstellungen und Infos"
+  },
+  "greetingMorning": "Guten Morgen",
+  "@greetingMorning": {
+    "description": "Begrüssung am Morgen"
+  },
+  "greetingDay": "Hoi zäme",
+  "@greetingDay": {
+    "description": "Begrüssung tagsüber"
+  },
+  "greetingEvening": "Guten Abend",
+  "@greetingEvening": {
+    "description": "Begrüssung am Abend"
+  },
+  "greetingNight": "Gute Nacht",
+  "@greetingNight": {
+    "description": "Begrüssung in der Nacht"
+  },
+  "sceneSemantics": "Illustration: Övi, das kleine Tram, fährt durch eine Schweizer Landschaft",
+  "@sceneSemantics": {
+    "description": "Screenreader-Beschreibung der Kopfillustration"
+  },
+  "emptyFavoritesTitle": "Noch keine Favoriten",
+  "@emptyFavoritesTitle": {
+    "description": "Leerzustand: keine Favoriten (Titel)"
+  },
+  "emptyFavoritesMessage": "Speichere deine Haltestellen, dann siehst du hier auf einen Blick, wann es losgeht.",
+  "@emptyFavoritesMessage": {
+    "description": "Leerzustand: keine Favoriten (Text)"
+  },
+  "emptyFavoritesAction": "Haltestelle suchen",
+  "@emptyFavoritesAction": {
+    "description": "Button: zur Suche"
+  },
+  "searchComingTitle": "Die Suche ist bald da",
+  "@searchComingTitle": {
+    "description": "Platzhalter Suche (Titel)"
+  },
+  "searchComingMessage": "Övi lernt gerade alle Haltestellen der Schweiz kennen.",
+  "@searchComingMessage": {
+    "description": "Platzhalter Suche (Text)"
+  },
+  "noDisruptionsTitle": "Alles im Lot",
+  "@noDisruptionsTitle": {
+    "description": "Leerzustand: keine Störungen (Titel)"
+  },
+  "noDisruptionsMessage": "Für deine Linien sind keine Störungen bekannt.",
+  "@noDisruptionsMessage": {
+    "description": "Leerzustand: keine Störungen (Text)"
+  },
+  "moreAppearance": "Darstellung",
+  "@moreAppearance": {
+    "description": "Menüpunkt Darstellung"
+  },
+  "moreAppearanceSubtitle": "Farbe, Hell/Dunkel, Sprache",
+  "@moreAppearanceSubtitle": {
+    "description": "Untertitel Darstellung"
+  },
+  "morePrivacy": "Datenschutz",
+  "@morePrivacy": {
+    "description": "Menüpunkt Datenschutz"
+  },
+  "morePrivacySubtitle": "Kein Konto, kein Tracking",
+  "@morePrivacySubtitle": {
+    "description": "Untertitel Datenschutz"
+  },
+  "moreAbout": "Über Övi",
+  "@moreAbout": {
+    "description": "Menüpunkt Über Övi"
+  },
+  "moreAboutSubtitle": "Datenquellen und Lizenzen",
+  "@moreAboutSubtitle": {
+    "description": "Untertitel Über Övi"
+  },
+  "appearanceAccentTitle": "Welche Farbe hat dein Övi?",
+  "@appearanceAccentTitle": {
+    "description": "Abschnitt Akzentfarbe"
+  },
+  "appearanceThemeTitle": "Hell oder dunkel",
+  "@appearanceThemeTitle": {
+    "description": "Abschnitt Hell/Dunkel"
+  },
+  "appearanceThemeSystem": "System",
+  "@appearanceThemeSystem": {
+    "description": "Option: wie System"
+  },
+  "appearanceThemeLight": "Hell",
+  "@appearanceThemeLight": {
+    "description": "Option: hell"
+  },
+  "appearanceThemeDark": "Dunkel",
+  "@appearanceThemeDark": {
+    "description": "Option: dunkel"
+  },
+  "appearanceLanguageTitle": "Sprache",
+  "@appearanceLanguageTitle": {
+    "description": "Abschnitt Sprache"
+  },
+  "appearanceLanguageSystem": "Wie System",
+  "@appearanceLanguageSystem": {
+    "description": "Option: Systemsprache"
+  },
+  "accentSelected": "{accent}, ausgewählt",
+  "@accentSelected": {
+    "description": "Screenreader: Akzent ist ausgewählt",
+    "placeholders": {
+      "accent": {
+        "type": "String"
+      }
+    }
+  },
+  "mascotPreviewSemantics": "Övi in der Farbe {accent}",
+  "@mascotPreviewSemantics": {
+    "description": "Screenreader: Vorschau des Maskottchens",
+    "placeholders": {
+      "accent": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyTitle": "Deine Daten bleiben bei dir",
+  "@privacyTitle": {
+    "description": "Titel Datenschutz-Seite"
+  },
+  "privacyBody": "Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten und Einstellungen werden nur auf diesem Gerät gespeichert. Für Fahrplanabfragen werden Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar.",
+  "@privacyBody": {
+    "description": "Kurzfassung Datenschutz"
+  },
+  "aboutDataSource": "Fahrplandaten: opentransportdata.swiss",
+  "@aboutDataSource": {
+    "description": "Hinweis auf die Datenquelle"
+  },
+  "aboutUnofficial": "Övi ist keine offizielle App eines Transportunternehmens.",
+  "@aboutUnofficial": {
+    "description": "Hinweis: inoffizielle App"
+  },
+  "aboutLicenses": "Open-Source-Lizenzen",
+  "@aboutLicenses": {
+    "description": "Button: Open-Source-Lizenzen"
+  },
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "description": "Versionsanzeige",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
+}

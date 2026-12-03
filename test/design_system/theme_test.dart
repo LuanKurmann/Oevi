@@ -15,7 +15,10 @@ void main() {
     });
 
     test('gleiche Farben ergeben 1:1', () {
-      expect(contrastRatio(OeviPalette.sky, OeviPalette.sky), closeTo(1, 0.001));
+      expect(
+        contrastRatio(OeviPalette.sky, OeviPalette.sky),
+        closeTo(1, 0.001),
+      );
     });
 
     test('ist symmetrisch', () {
@@ -64,15 +67,34 @@ void main() {
       }
 
       test('Text-Farben auf allen Flächen ≥ 4.5:1', () {
-        for (final bg in [neutral.background, neutral.surface, neutral.surfaceVariant]) {
-          expect(contrastRatio(neutral.ink, bg), greaterThanOrEqualTo(kMinTextContrast));
-          expect(contrastRatio(neutral.inkMuted, bg), greaterThanOrEqualTo(kMinTextContrast));
+        for (final bg in [
+          neutral.background,
+          neutral.surface,
+          neutral.surfaceVariant,
+        ]) {
+          expect(
+            contrastRatio(neutral.ink, bg),
+            greaterThanOrEqualTo(kMinTextContrast),
+          );
+          expect(
+            contrastRatio(neutral.inkMuted, bg),
+            greaterThanOrEqualTo(kMinTextContrast),
+          );
         }
       });
 
       test('Status-Farben als Text auf Flächen ≥ 4.5:1', () {
-        for (final bg in [neutral.background, neutral.surface, neutral.surfaceVariant]) {
-          for (final c in [status.onTime, status.delayed, status.cancelled, status.info]) {
+        for (final bg in [
+          neutral.background,
+          neutral.surface,
+          neutral.surfaceVariant,
+        ]) {
+          for (final c in [
+            status.onTime,
+            status.delayed,
+            status.cancelled,
+            status.info,
+          ]) {
             expect(
               contrastRatio(c, bg),
               greaterThanOrEqualTo(kMinTextContrast),
@@ -80,8 +102,14 @@ void main() {
             );
           }
         }
-        expect(contrastRatio(status.delayed, status.delayedContainer), greaterThanOrEqualTo(kMinTextContrast));
-        expect(contrastRatio(status.cancelled, status.cancelledContainer), greaterThanOrEqualTo(kMinTextContrast));
+        expect(
+          contrastRatio(status.delayed, status.delayedContainer),
+          greaterThanOrEqualTo(kMinTextContrast),
+        );
+        expect(
+          contrastRatio(status.cancelled, status.cancelledContainer),
+          greaterThanOrEqualTo(kMinTextContrast),
+        );
       });
     });
   }
@@ -99,7 +127,11 @@ void main() {
       OeviModeColors.cogwheel,
       OeviModeColors.metro,
     ]) {
-      expect(contrastRatio(c, white), greaterThanOrEqualTo(kMinGraphicContrast), reason: '$c');
+      expect(
+        contrastRatio(c, white),
+        greaterThanOrEqualTo(kMinGraphicContrast),
+        reason: '$c',
+      );
     }
   });
 
@@ -131,8 +163,14 @@ void main() {
   });
 
   test('OeviColors.lerp schaltet bei der Hälfte um', () {
-    final a = OeviTheme.build(accent: OeviAccent.petrol, brightness: Brightness.light).extension<OeviColors>()!;
-    final b = OeviTheme.build(accent: OeviAccent.wiese, brightness: Brightness.dark).extension<OeviColors>()!;
+    final a = OeviTheme.build(
+      accent: OeviAccent.petrol,
+      brightness: Brightness.light,
+    ).extension<OeviColors>()!;
+    final b = OeviTheme.build(
+      accent: OeviAccent.wiese,
+      brightness: Brightness.dark,
+    ).extension<OeviColors>()!;
     expect(a.lerp(b, 0.2).accent, OeviAccent.petrol);
     expect(a.lerp(b, 0.8).accent, OeviAccent.wiese);
     expect(a.lerp(null, 0.8), a);
@@ -141,10 +179,19 @@ void main() {
   });
 
   test('Text-Stile nutzen die gebündelten Schriften', () {
-    final theme = OeviTheme.build(accent: OeviAccent.petrol, brightness: Brightness.light);
-    expect(theme.textTheme.headlineMedium!.fontFamily, OeviTypography.displayFamily);
+    final theme = OeviTheme.build(
+      accent: OeviAccent.petrol,
+      brightness: Brightness.light,
+    );
+    expect(
+      theme.textTheme.headlineMedium!.fontFamily,
+      OeviTypography.displayFamily,
+    );
     expect(theme.textTheme.bodyLarge!.fontFamily, OeviTypography.textFamily);
-    final time = OeviTheme.style(OeviTypography.departureTime, const Color(0xFF000000));
+    final time = OeviTheme.style(
+      OeviTypography.departureTime,
+      const Color(0xFF000000),
+    );
     expect(time.fontFeatures, contains(const FontFeature.tabularFigures()));
   });
 }

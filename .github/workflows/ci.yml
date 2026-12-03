@@ -1,0 +1,128 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "ccr-*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.50.1"
+
+jobs:
+  quality:
+    name: Format, Analyse, Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Abhängigkeiten
+        run: flutter pub get
+
+      - name: Formatierung
+        run: dart format --output=none --set-exit-if-changed lib test tool packages
+
+      - name: Design-Tokens aktuell
+        run: python3 design/tools/generate_tokens.py --check
+
+      - name: Übersetzungen vollständig
+        run: |
+          flutter gen-l10n
+          if [ -s build/untranslated_messages.json ] && [ "$(cat build/untranslated_messages.json)" != "{}" ]; then
+            cat build/untranslated_messages.json
+            exit 1
+          fi
+
+      - name: Analyse
+        run: flutter analyze --fatal-infos
+
+      - name: App-Tests (inkl. Golden, Architektur, Barrierefreiheit)
+        run: flutter test --coverage
+
+      - name: Coverage-Gate App
+        run: >
+          dart run tool/coverage_gate.dart coverage/lcov.info 85
+          lib/core/=95 /domain/=95 /application/=95 /data/=95
+
+      - name: ojp_client-Tests
+        working-directory: packages/ojp_client
+        run: |
+          dart test --coverage=coverage
+          dart pub global activate coverage
+          dart pub global run coverage:format_coverage --lcov --in=coverage --out=coverage/lcov.info --report-on=lib
+
+      - name: Coverage-Gate ojp_client
+        run: dart run tool/coverage_gate.dart packages/ojp_client/coverage/lcov.info 95
+
+      - name: Golden-Abweichungen hochladen
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: test/goldens/failures/
+          if-no-files-found: ignore
+
+  security:
+    name: Secrets & Abhängigkeiten
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Secret-Scan (gitleaks)
+        run: >
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest
+          detect --source /repo --redact --no-banner
+
+      - name: Bekannte Schwachstellen (osv-scanner)
+        run: >
+          docker run --rm -v "$PWD:/src" ghcr.io/google/osv-scanner:latest
+          scan source --lockfile /src/pubspec.lock
+
+  android:
+    name: Android-Build (debug)
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter build apk --debug
+
+  ios:
+    name: iOS-Build (ohne Signatur)
+    needs: quality
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter build ios --debug --no-codesign

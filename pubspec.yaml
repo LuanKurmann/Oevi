@@ -20,6 +20,7 @@ dependencies:
   go_router: ^18.1.5
   intl: ^0.20.3
   material_ui: ^1.12.0
+  meta: ^1.19.0
   ojp_client:
     path: packages/ojp_client
   shared_preferences: ^2.5.6

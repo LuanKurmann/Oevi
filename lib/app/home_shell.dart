@@ -1,0 +1,52 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:oevi/l10n/generated/app_localizations.dart';
+
+/// Grundgerüst mit Tab-Leiste.
+class HomeShell extends StatelessWidget {
+  const new({required this.navigationShell, super.key});
+
+  final StatefulNavigationShell navigationShell;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      body: navigationShell,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: navigationShell.currentIndex,
+        onDestinationSelected: (index) {
+          unawaited(HapticFeedback.selectionClick());
+          navigationShell.goBranch(
+            index,
+            // Erneutes Antippen des aktiven Tabs springt zu dessen Anfang.
+            initialLocation: index == navigationShell.currentIndex,
+          );
+        },
+        destinations: [
+          NavigationDestination(
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home_rounded),
+            label: l10n.navToday,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.search_rounded),
+            label: l10n.navSearch,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.warning_amber_rounded),
+            selectedIcon: const Icon(Icons.warning_rounded),
+            label: l10n.navDisruptions,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.more_horiz_rounded),
+            label: l10n.navMore,
+          ),
+        ],
+      ),
+    );
+  }
+}

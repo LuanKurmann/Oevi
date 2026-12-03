@@ -1,0 +1,75 @@
+# Entwicklung
+
+## Voraussetzungen
+
+- Flutter **3.50.1** (Dart 3.14). CI nutzt genau diese Version.
+- Python 3 (Token- und SVG-Generatoren in `design/tools/`)
+- Für Android: JDK 17 und das Android SDK. Für iOS: Xcode (iOS 17+).
+
+## Erste Schritte
+
+```bash
+flutter pub get                 # erzeugt auch die Übersetzungen (lib/l10n/generated)
+cp config/example.json config/dev.local.json   # API-Key eintragen (wird nie committet)
+flutter run --dart-define-from-file=config/dev.local.json
+```
+
+Den API-Key gibt es kostenlos bei [opentransportdata.swiss](https://api-manager.opentransportdata.swiss).
+Ohne Key startet die App trotzdem, sie kann dann aber keine Fahrplandaten laden.
+
+## Projektaufbau
+
+```
+lib/
+  app/              App-Widget, Router, Tab-Leiste
+  core/             Querschnitt: Result/Failure, Konfiguration, Provider
+  design_system/    Tokens (generiert), Theme, gemeinsame Widgets
+  features/<name>/
+    domain/         reines Dart: Modelle, Regeln, Schnittstellen
+    data/           Implementierungen (Speicher, Netz)
+    application/    Riverpod-Provider und Controller
+    presentation/   Bildschirme und Widgets
+  l10n/             ARB-Dateien (de ist die Vorlage) + generierter Code
+packages/
+  ojp_client/       reiner Dart-Client für OJP 2.0 (ohne Flutter)
+design/             Tokens, SVG-Generatoren, Illustrationen, KI-Prompts
+tool/               Hilfsskripte (Coverage-Gate)
+```
+
+Die Schichtenregeln werden in `test/architecture_test.dart` geprüft.
+
+## Häufige Aufgaben
+
+| Aufgabe | Befehl |
+|---|---|
+| Alle Tests | `flutter test` |
+| Nur `ojp_client` | `cd packages/ojp_client && dart test` |
+| Golden-Bilder aktualisieren | `flutter test --tags golden --update-goldens` |
+| Coverage prüfen | `flutter test --coverage && dart run tool/coverage_gate.dart coverage/lcov.info 85 lib/core/=95 /domain/=95 /application/=95 /data/=95` |
+| Tokens neu erzeugen | `python3 design/tools/generate_tokens.py` (nach Änderung an `design/tokens.json`) |
+| SVGs + Vorschau neu erzeugen | `python3 design/tools/generate_svgs.py && python3 design/tools/build_preview.py` |
+| Neuer Text | in allen vier `lib/l10n/app_*.arb` eintragen, dann `flutter gen-l10n` |
+
+## Regeln
+
+- **Keine Secrets im Repository.** Keys nur über `--dart-define(-from-file)`. CI prüft mit gitleaks.
+- **Keine Tracking-, Analytics- oder Werbe-SDKs.** Ein Architekturtest prüft `pubspec.yaml`.
+- **Kein Logging von Standorten, Haltestellen oder Anfragen.** Koordinaten werden vor dem Senden auf ca. 100 m gerundet.
+- Neue Texte immer in **allen vier Sprachen** (CI bricht sonst ab).
+- Neue Bildschirme brauchen einen Widget-Test und, falls visuell wichtig, ein Golden.
+- Animationen respektieren „Bewegung reduzieren“ (`MediaQuery.disableAnimationsOf`).
+- Material-Widgets kommen aus `package:material_ui` (nicht mehr aus `package:flutter/material.dart`).
+
+## CI
+
+`.github/workflows/ci.yml` führt aus:
+
+1. Formatierung, Token-Check, Übersetzungs-Check, `flutter analyze --fatal-infos`
+2. Tests der App (Unit, Widget, Golden, Architektur, Barrierefreiheit) und von `ojp_client`
+3. Coverage-Gates: App ≥ 85 % gesamt, ≥ 95 % für `core`, `domain`, `application`, `data`; `ojp_client` ≥ 95 %
+4. Secret-Scan (gitleaks) und Schwachstellen-Scan (osv-scanner)
+5. Android-Debug-Build und iOS-Build ohne Signatur
+
+Golden-Bilder werden unter Linux erzeugt. Auf macOS oder Windows können sie leicht abweichen.
+
+Architekturentscheide stehen in [docs/adr/](adr/).
