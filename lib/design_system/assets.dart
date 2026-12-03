@@ -6,6 +6,13 @@ abstract final class OeviAssets {
 
   static String scene(String name) => '$_base/scenes/$name.svg';
 
+  /// Szene ohne Övi (Övi wird in der App als eigene Ebene animiert).
+  static String sceneBackground(String name) => '$_base/scenes/${name}_bg.svg';
+
+  /// Övi in Seitenansicht in der gewählten Akzentfarbe.
+  static String mascotSide(String mood, OeviAccent accent) =>
+      '$_base/mascot/side/oevi_side_${mood}_${accent.id}.svg';
+
   static String mascot(String mood) => '$_base/mascot/oevi_$mood.svg';
 
   static String mascotForAccent(OeviAccent accent) =>

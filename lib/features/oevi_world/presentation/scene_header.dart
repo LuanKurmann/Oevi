@@ -5,6 +5,7 @@ import 'package:oevi/design_system/tokens/tokens.g.dart';
 import 'package:oevi/design_system/widgets/oevi_illustration.dart';
 import 'package:oevi/features/oevi_world/application/scene_provider.dart';
 import 'package:oevi/features/oevi_world/domain/scene.dart';
+import 'package:oevi/features/oevi_world/presentation/driving_oevi.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
 
 /// Kopfillustration „Övi-Welt“ mit tageszeitabhängiger Begrüssung.
@@ -34,10 +35,16 @@ class SceneHeader extends ConsumerWidget {
           ),
           child: AspectRatio(
             aspectRatio: aspectRatio,
-            child: OeviIllustration(
-              OeviAssets.scene(scene.assetName),
-              semanticLabel: l10n.sceneSemantics,
-              fit: BoxFit.cover,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                OeviIllustration(
+                  OeviAssets.sceneBackground(scene.assetName),
+                  semanticLabel: l10n.sceneSemantics,
+                  fit: BoxFit.cover,
+                ),
+                DrivingOevi(sleeping: scene.mascotSleeping),
+              ],
             ),
           ),
         ),

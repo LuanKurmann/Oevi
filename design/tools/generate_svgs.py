@@ -216,6 +216,16 @@ def mascot_side(mood: str, accent: dict, uid: str = "ms") -> str:
 {extras}'''
 
 
+# Haltepunkt von Övi in der Szene (x in Szenen-Einheiten). Muss mit
+# `OeviDrive.stopX` in lib/features/oevi_world/domain/drive_path.dart übereinstimmen.
+STOP_X = 140
+
+
+def mascot_side_svg(mood: str, accent_key: str) -> str:
+    acc = TOKENS["accents"]["options"][accent_key]
+    return svg(240, 112, mascot_side(mood, acc, f"s-{mood}"), MOODS[mood] + " (Seitenansicht)")
+
+
 def scene_mascot(x: float, rail_top: float, scale: float, mood: str, uid: str) -> str:
     """Övi in Seitenansicht, Räder auf der Schiene bei rail_top (für Szenen)."""
     acc = TOKENS["accents"]["options"][TOKENS["accents"]["default"]]
@@ -331,7 +341,7 @@ def track(rail: str, sleeper: str, ground: str) -> str:
 </g>'''
 
 
-def scene_day(season: str = "summer") -> str:
+def scene_day(season: str = "summer", with_mascot: bool = True) -> str:
     winter = season == "winter"
     meadow = "#E8F1F8" if winter else P["meadow"]
     ground = "#DCE8F2" if winter else P["meadowDeep"]
@@ -361,13 +371,13 @@ def scene_day(season: str = "summer") -> str:
   <path d="M40 182 h26 M150 180 h18 M300 182 h22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
 {houses(P["sand"], "#FFF3E2", roof, roof_b, "#8CCBEB", False)}
 {track(P["rail"], P["sleeper"], ground)}
-{scene_mascot(28, 198, 0.46, "happy", "sd")}
+{scene_mascot(STOP_X, 198, 0.46, "happy", "sd") if with_mascot else ""}
 {snowflakes}
 </g>'''
     return svg(390, 220, body, "Övi-Welt – Tag" + (" im Winter" if winter else ""))
 
 
-def scene_night() -> str:
+def scene_night(with_mascot: bool = True) -> str:
     import random
     rnd = random.Random(42)
     stars = "".join(f'<circle cx="{rnd.randint(4, 386)}" cy="{rnd.randint(4, 120)}" r="{rnd.choice([0.9, 1.2, 1.6])}"/>' for _ in range(55))
@@ -388,7 +398,7 @@ def scene_night() -> str:
   <path d="M312 181 h20 M316 185 h12" stroke="{N["star"]}" stroke-width="2" stroke-linecap="round" opacity=".6"/></g>
 {houses(N["house"], "#4C5288", N["roof"], "#6B4E78", N["window"], True)}
 {track("#8E97B8", "#5B5470", N["meadowDeep"])}
-{scene_mascot(28, 198, 0.46, "sleeping", "sn")}
+{scene_mascot(STOP_X, 198, 0.46, "sleeping", "sn") if with_mascot else ""}
 </g>'''
     return svg(390, 220, body, "Övi-Welt – Nacht")
 
@@ -482,6 +492,13 @@ def main() -> None:
     write("scenes/day_summer.svg", scene_day("summer"))
     write("scenes/day_winter.svg", scene_day("winter"))
     write("scenes/night.svg", scene_night())
+    # Hintergründe ohne Övi: In der App fährt Övi als eigene Ebene darüber.
+    write("scenes/day_summer_bg.svg", scene_day("summer", with_mascot=False))
+    write("scenes/day_winter_bg.svg", scene_day("winter", with_mascot=False))
+    write("scenes/night_bg.svg", scene_night(with_mascot=False))
+    for key in accents:
+        for mood in MOODS:
+            write(f"mascot/side/oevi_side_{mood}_{key}.svg", mascot_side_svg(mood, key))
     write("empty_states/no_favorites.svg", empty_no_favorites())
     write("empty_states/no_disruptions.svg", empty_no_disruptions())
     write("empty_states/offline.svg", empty_offline())

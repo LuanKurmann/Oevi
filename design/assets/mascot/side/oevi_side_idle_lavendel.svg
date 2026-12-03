@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" width="240" height="112" role="img" aria-labelledby="t">
+<title id="t">Övi – ruhig (Seitenansicht)</title>
+<defs><clipPath id="s-idle-body"><path d="M38 34 H184 Q220 34 225 70 V84 Q225 96 213 96 H30 Q20 96 20 86 V48 Q20 34 38 34Z"/></clipPath></defs>
+<ellipse id="shadow" cx="120" cy="110" rx="100" ry="4" fill="#1F2A37" opacity=".12"/>
+<g id="pantograph" fill="none" stroke="#1F2A37" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M104 34 L120 18 L106 6"/><path d="M94 6 H124"/>
+</g>
+<rect id="roof" x="88" y="28" width="40" height="8" rx="4" fill="#5A449A"/>
+<g id="wheels"><g><circle cx="52" cy="101" r="9" fill="#1F2A37"/><circle cx="52" cy="101" r="3" fill="#8E97B8"/></g><g><circle cx="80" cy="101" r="9" fill="#1F2A37"/><circle cx="80" cy="101" r="3" fill="#8E97B8"/></g><g><circle cx="160" cy="101" r="9" fill="#1F2A37"/><circle cx="160" cy="101" r="3" fill="#8E97B8"/></g><g><circle cx="188" cy="101" r="9" fill="#1F2A37"/><circle cx="188" cy="101" r="3" fill="#8E97B8"/></g></g>
+<g id="body">
+  <path d="M38 34 H184 Q220 34 225 70 V84 Q225 96 213 96 H30 Q20 96 20 86 V48 Q20 34 38 34Z" fill="#7B61C9"/>
+  <g clip-path="url(#s-idle-body)">
+    <rect x="18" y="76" width="210" height="7" fill="#FFD27A"/>
+    <rect x="18" y="88" width="210" height="10" fill="#5A449A" opacity=".35"/>
+  </g>
+  <path d="M40 40 H170" stroke="#A792E3" stroke-width="3.5" stroke-linecap="round"/>
+  <g id="windows"><rect x="34" y="46" width="30" height="22" rx="7" fill="#EAF7F8"/><rect x="72" y="46" width="30" height="22" rx="7" fill="#EAF7F8"/><rect x="110" y="46" width="30" height="22" rx="7" fill="#EAF7F8"/></g>
+</g>
+<g id="face">
+  <path id="windshield" d="M152 51 Q152 46 157 46 H190 Q212 47 219 72 H157 Q152 72 152 67Z" fill="#EAF7F8"/>
+  <path d="M158 51 Q160 49 166 49" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="eyes"><ellipse cx="197" cy="56" rx="4" ry="5.5" fill="#1F2A37"/><circle cx="198.5" cy="53.5" r="1.6" fill="#fff"/></g>
+  <ellipse id="cheeks" cx="193" cy="66" rx="4.5" ry="3" fill="#F4B6C2"/>
+  <path id="mouth" d="M204 64 Q208 67 211 64" fill="none" stroke="#1F2A37" stroke-width="2.4" stroke-linecap="round"/>
+</g>
+<g id="headlights"><circle cx="221" cy="86" r="4" fill="#FFE29A"/></g>
+
+</svg>

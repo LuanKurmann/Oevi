@@ -38,6 +38,7 @@ flutter:
   assets:
     - design/assets/mascot/
     - design/assets/mascot/accents/
+    - design/assets/mascot/side/
     - design/assets/pictograms/
     - design/assets/scenes/
     - design/assets/empty_states/

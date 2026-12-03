@@ -15,6 +15,8 @@ Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss).
 
 ## Screenshots
 
+![Övi fährt durch die Övi-Welt](docs/screenshots/oevi_faehrt.gif)
+
 <p>
   <img src="docs/screenshots/01_heute.png" width="200" alt="Heute">
   <img src="docs/screenshots/02_heute_nacht_dunkel.png" width="200" alt="Heute, Nacht, dunkel">

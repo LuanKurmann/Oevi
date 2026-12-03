@@ -69,13 +69,18 @@ jobs:
         run: dart run tool/coverage_gate.dart packages/ojp_client/coverage/lcov.info 95
 
       - name: Screenshots erzeugen
-        run: flutter test --tags screenshot --run-skipped --update-goldens
+        run: |
+          flutter test --tags screenshot --run-skipped --update-goldens
+          pip install --quiet pillow
+          python3 tool/make_drive_gif.py
 
       - name: Screenshots hochladen
         uses: actions/upload-artifact@v4
         with:
           name: oevi-screenshots
-          path: docs/screenshots/*.png
+          path: |
+            docs/screenshots/*.png
+            docs/screenshots/*.gif
           retention-days: 30
 
       - name: Golden-Abweichungen hochladen
