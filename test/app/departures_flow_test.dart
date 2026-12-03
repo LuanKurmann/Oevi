@@ -12,6 +12,7 @@ import 'package:oevi/features/favorites/application/favorites_controller.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
 import 'package:oevi/features/favorites/presentation/favorite_card.dart';
 import 'package:oevi/features/stops/application/stop_providers.dart';
+import 'package:oevi/features/stops/domain/geo_point.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/transit/application/transit_providers.dart';
 import 'package:oevi/features/transit/data/shared_prefs_stores.dart';
@@ -32,6 +33,12 @@ class _FailingGateway implements TransitGateway {
   @override
   Future<Result<List<Stop>>> searchStops(String query) async =>
       searchWorks ? Result.ok([demoStop('Bern')]) : Result.err(failure);
+
+  @override
+  Future<Result<List<Stop>>> stopsNear(
+    GeoPoint position, {
+    int radiusMeters = 1000,
+  }) async => Result.err(failure);
 }
 
 Future<void> _search(WidgetTester tester, String query) async {

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OJP xmlns:siri="http://www.siri.org.uk/siri" xmlns="http://www.vdv.de/ojp" version="2.0">
+  <OJPResponse>
+    <siri:ServiceDelivery>
+      <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+      <siri:ProducerRef>anonymisiert</siri:ProducerRef>
+      <OJPStopEventDelivery>
+        <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+        <siri:DefaultLanguage>de</siri:DefaultLanguage>
+        <CalcTime>8</CalcTime>
+        <StopEventResponseContext/>
+        <StopEventResult>
+          <Id>1</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:30357:0:990281</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Luzern Gütsch (Talstation)</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:54:00Z</TimetabledTime>
+                </ServiceDeparture>
+                <Order>1</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100619:plan:a577172d-e950-470b-a829-2f4e35051ed7</JourneyRef>
+              <PublicCode>2510</PublicCode>
+              <siri:LineRef>ojp:93251:0</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>telecabin</PtMode>
+                <siri:FunicularSubmode>funicular</siri:FunicularSubmode>
+                <Name>
+                  <Text xml:lang="de">Standseilbahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">FUN</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Standseilbahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">FUN</Text>
+                </ShortName>
+                <ProductCategoryRef>6</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">2510</Text>
+              </PublishedServiceName>
+              <TrainNumber>72222</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:30357:0:990281</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Luzern Gütsch (Talstation)</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:820</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:30358::1</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Luzern, Château Gütsch</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>2</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:30357:0:990281</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Luzern Gütsch (Talstation)</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:58:00Z</TimetabledTime>
+                </ServiceDeparture>
+                <Order>1</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100619:plan:52d0e667-5439-461c-9a74-ad0002ecec92</JourneyRef>
+              <PublicCode>2510</PublicCode>
+              <siri:LineRef>ojp:93251:0</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>telecabin</PtMode>
+                <siri:FunicularSubmode>funicular</siri:FunicularSubmode>
+                <Name>
+                  <Text xml:lang="de">Standseilbahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">FUN</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Standseilbahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">FUN</Text>
+                </ShortName>
+                <ProductCategoryRef>6</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">2510</Text>
+              </PublishedServiceName>
+              <TrainNumber>72224</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:30357:0:990281</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Luzern Gütsch (Talstation)</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:820</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:30358::1</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Luzern, Château Gütsch</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+      </OJPStopEventDelivery>
+    </siri:ServiceDelivery>
+  </OJPResponse>
+</OJP>

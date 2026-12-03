@@ -51,18 +51,37 @@ Die Schichtenregeln werden in `test/architecture_test.dart` geprüft.
 | Nur `ojp_client` | `cd packages/ojp_client && dart test` |
 | Golden-Bilder aktualisieren | `flutter test --tags golden --update-goldens` |
 | Coverage prüfen | `flutter test --coverage && dart run tool/coverage_gate.dart coverage/lcov.info 85 lib/core/=95 /domain/=95 /application/=95 /data/=95` |
-| Screenshots (1080 × 2400) nach `docs/screenshots/` | `flutter test --tags screenshot --run-skipped --update-goldens` |
+| Screenshots (1080 × 2400) nach `docs/screenshots/` | `TZ=Europe/Zurich flutter test --tags screenshot --run-skipped --update-goldens` (die Zeitzone braucht es für die Tafeln mit aufgezeichneten Echtdaten) |
 | GIFs der Övi-Welt (alle Szenen und Wetter) | `flutter test test/screenshots/drive_animation_test.dart --run-skipped --update-goldens && python3 tool/make_drive_gif.py` |
 | APK bauen | `flutter build apk --release` → `build/app/outputs/flutter-apk/app-release.apk` |
 | Tokens neu erzeugen | `python3 design/tools/generate_tokens.py` (nach Änderung an `design/tokens.json`) |
 | SVGs + Vorschau neu erzeugen | `python3 design/tools/generate_svgs.py && python3 design/tools/build_preview.py` |
 | Neuer Text | in allen vier `lib/l10n/app_*.arb` eintragen, dann `flutter gen-l10n` |
 
+## Standort („In der Nähe“)
+
+Der Standort läuft über einen eigenen Methodenkanal `ch.oevi/location`
+(`android/app/src/main/kotlin/ch/oevi/oevi/LocationChannel.kt`,
+`ios/Runner/LocationChannel.swift`), ohne Plugin und ohne Google Play
+Services (ADR 0007). Berechtigungstexte: Android erklärt in der App
+(`nearbyIntro*` in den ARB-Dateien), iOS über
+`ios/Runner/<sprache>.lproj/InfoPlist.strings`. In Tests ersetzt
+`FakeLocationSource` (`test/helpers/fake_location.dart`) den Kanal.
+
+## Echte Fahrplandaten prüfen
+
+Mit Key lassen sich Anfragen von Hand gegen die API schicken, z. B. mit
+einem kleinen Dart-Skript ausserhalb des Repos, das `HttpOjpTransport`
+mit `Platform.environment['OJP_API_KEY']` nutzt. Antworten vor dem
+Einchecken kürzen und anonymisieren (siehe
+`packages/ojp_client/test/fixtures/README.md`). Den Key nie ausgeben,
+loggen oder committen.
+
 ## Regeln
 
 - **Keine Secrets im Repository.** Keys nur über `--dart-define(-from-file)`. CI prüft mit gitleaks.
 - **Keine Tracking-, Analytics- oder Werbe-SDKs.** Ein Architekturtest prüft `pubspec.yaml`.
-- **Kein Logging von Standorten, Haltestellen oder Anfragen.** Koordinaten werden vor dem Senden auf ca. 100 m gerundet.
+- **Kein Logging von Standorten, Haltestellen oder Anfragen.** Koordinaten werden vor dem Senden auf ca. 100 m gerundet, der Standort wird nie gespeichert und nur „während der Nutzung“ abgefragt.
 - Neue Texte immer in **allen vier Sprachen** (CI bricht sonst ab).
 - Neue Bildschirme brauchen einen Widget-Test und, falls visuell wichtig, ein Golden.
 - Animationen respektieren „Bewegung reduzieren“ (`MediaQuery.disableAnimationsOf`).

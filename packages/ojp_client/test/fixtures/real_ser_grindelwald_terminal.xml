@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OJP xmlns:siri="http://www.siri.org.uk/siri" xmlns="http://www.vdv.de/ojp" version="2.0">
+  <OJPResponse>
+    <siri:ServiceDelivery>
+      <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+      <siri:ProducerRef>anonymisiert</siri:ProducerRef>
+      <OJPStopEventDelivery>
+        <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+        <siri:DefaultLanguage>de</siri:DefaultLanguage>
+        <CalcTime>9</CalcTime>
+        <StopEventResponseContext/>
+        <StopEventResult>
+          <Id>1</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:5226</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Grindelwald Terminal</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:57:00Z</TimetabledTime>
+                </ServiceDeparture>
+                <Order>1</Order>
+              </CallAtStop>
+              <WalkDistance>0</WalkDistance>
+              <WalkDuration>PT0S</WalkDuration>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:101770:SKI-20002</JourneyRef>
+              <PublicCode>2444</PublicCode>
+              <siri:LineRef>ojp:93244:4</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>telecabin</PtMode>
+                <siri:FunicularSubmode>funicular</siri:FunicularSubmode>
+                <Name>
+                  <Text xml:lang="de">Kabinenbahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">GB</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Gondelbahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">GB</Text>
+                </ShortName>
+                <ProductCategoryRef>7</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">2444</Text>
+              </PublishedServiceName>
+              <TrainNumber>20476</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:5226</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Grindelwald Terminal</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:200</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:7361</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Eigergletscher</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>2</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:5226:0:642315</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Grindelwald Terminal</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">1</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T11:04:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T11:04:00Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>8</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100017:plan:257</JourneyRef>
+              <PublicCode>R61</PublicCode>
+              <siri:LineRef>ojp:91061:_x0020_</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>local</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">R</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Regio</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">R</Text>
+                </ShortName>
+                <ProductCategoryRef>24</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">R61</Text>
+              </PublishedServiceName>
+              <TrainNumber>257</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:7492_gen:ch:1:sloid:7492:0:94927_pf:2B</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Interlaken Ost</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:35</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:7380:0:764814</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Grindelwald</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+      </OJPStopEventDelivery>
+    </siri:ServiceDelivery>
+  </OJPResponse>
+</OJP>

@@ -1,0 +1,2 @@
+/* Berechtigungstext „In der Nähe“ (de) */
+"NSLocationWhenInUseUsageDescription" = "Övi zeigt dir Haltestellen in deiner Nähe. Der Standort wird nur dafür verwendet, vor dem Senden auf rund 100 m gerundet und nie gespeichert.";

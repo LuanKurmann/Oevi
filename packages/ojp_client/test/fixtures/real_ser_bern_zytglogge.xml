@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OJP xmlns:siri="http://www.siri.org.uk/siri" xmlns="http://www.vdv.de/ojp" version="2.0">
+  <OJPResponse>
+    <siri:ServiceDelivery>
+      <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+      <siri:ProducerRef>anonymisiert</siri:ProducerRef>
+      <OJPStopEventDelivery>
+        <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+        <siri:DefaultLanguage>de</siri:DefaultLanguage>
+        <CalcTime>29</CalcTime>
+        <StopEventResponseContext/>
+        <StopEventResult>
+          <Id>1</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:7110:0:1</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Bern, Zytglogge</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">F</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:56:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:59:18Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>16</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100626:plan:2e807d77-ee24-49f6-b0c0-7cbad77abc46</JourneyRef>
+              <PublicCode>7</PublicCode>
+              <siri:LineRef>ojp:91007:_x0020_</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">7</Text>
+              </PublishedServiceName>
+              <TrainNumber>11041</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:90044:0:16</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Bern, Bümpliz</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:827</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:87480:0:2</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Ostring</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>2</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:7110:0:2</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Bern, Zytglogge</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">E</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:56:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:57:30Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>15</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100626:plan:63776e6c-5769-4104-9e25-7e24e944a4f4</JourneyRef>
+              <PublicCode>6</PublicCode>
+              <siri:LineRef>ojp:91006:A</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">6</Text>
+              </PublishedServiceName>
+              <TrainNumber>6486</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:7063:0:12</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Worb Dorf</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:827</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:90014:0:2</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Fischermätteli</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>3</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:7110:0:2</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Bern, Zytglogge</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">E</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:56:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:57:12Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>9</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100626:plan:1d87888c-9552-4863-9250-28359db30864</JourneyRef>
+              <PublicCode>8</PublicCode>
+              <siri:LineRef>ojp:91008:_x0020_</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">8</Text>
+              </PublishedServiceName>
+              <TrainNumber>21010</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:89002:0:2</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Bern, Saali</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:827</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:82262:0:627</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Brünnen Bhf</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>4</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:7110:0:4</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Bern, Zytglogge</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">A</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:57:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:59:54Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>14</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100626:plan:704addf0-ee6d-4635-aeb1-15b94f6af168</JourneyRef>
+              <PublicCode>10</PublicCode>
+              <siri:LineRef>ojp:92010:_x0020_</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>bus</PtMode>
+                <siri:BusSubmode>localBus</siri:BusSubmode>
+                <Name>
+                  <Text xml:lang="de">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">B</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Bus</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">B</Text>
+                </ShortName>
+                <ProductCategoryRef>29</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">10</Text>
+              </PublishedServiceName>
+              <TrainNumber>47210</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:90052:0:1</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Ostermundigen, Rüti</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:827</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:95932:0:2</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Schliern</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+      </OJPStopEventDelivery>
+    </siri:ServiceDelivery>
+  </OJPResponse>
+</OJP>

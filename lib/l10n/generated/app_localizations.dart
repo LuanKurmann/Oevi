@@ -291,7 +291,7 @@ abstract class AppLocalizations {
   /// Kurzfassung Datenschutz
   ///
   /// In de, this message translates to:
-  /// **'Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar.'**
+  /// **'Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar. Den Standort nutzt Övi nur, wenn du «In der Nähe» öffnest und es erlaubst, und nur, solange die App offen ist. Er wird vor dem Senden auf rund 100 m gerundet und nie gespeichert.'**
   String get privacyBody;
 
   /// Hinweis auf die Datenquelle
@@ -803,6 +803,144 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Demo-Fahrplan: Övi zeigt erfundene Abfahrten, weil dieser Version der Zugang zur Fahrplan-API fehlt.'**
   String get demoBanner;
+
+  /// Überschrift „In der Nähe“
+  ///
+  /// In de, this message translates to:
+  /// **'In der Nähe'**
+  String get nearbyTitle;
+
+  /// Untertitel des Einstiegs in der Suche
+  ///
+  /// In de, this message translates to:
+  /// **'Haltestellen rund um dich'**
+  String get nearbyEntrySubtitle;
+
+  /// Einwilligung: Titel
+  ///
+  /// In de, this message translates to:
+  /// **'Was fährt hier in der Nähe?'**
+  String get nearbyIntroTitle;
+
+  /// Einwilligung: Erklärung
+  ///
+  /// In de, this message translates to:
+  /// **'Dafür braucht Övi deinen Standort – nur jetzt und nur, solange die App offen ist. Er wird auf rund 100 m gerundet, bevor er an den Fahrplan geht, und nirgends gespeichert.'**
+  String get nearbyIntroMessage;
+
+  /// Einwilligung: Knopf
+  ///
+  /// In de, this message translates to:
+  /// **'Standort verwenden'**
+  String get nearbyIntroAllow;
+
+  /// Ladezustand
+  ///
+  /// In de, this message translates to:
+  /// **'Övi schaut sich um …'**
+  String get nearbyLocating;
+
+  /// Keine Treffer: Titel
+  ///
+  /// In de, this message translates to:
+  /// **'Weit und breit keine Haltestelle'**
+  String get nearbyEmptyTitle;
+
+  /// Keine Treffer: Text
+  ///
+  /// In de, this message translates to:
+  /// **'Auch im Umkreis von 5 km hat Övi nichts gefunden. Suche die Haltestelle lieber mit Namen.'**
+  String get nearbyEmptyMessage;
+
+  /// Erlaubnis abgelehnt: Titel
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Standort, kein Radar'**
+  String get nearbyDeniedTitle;
+
+  /// Erlaubnis abgelehnt: Text
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne deine Erlaubnis findet Övi keine Haltestellen in der Nähe. Die Suche per Name funktioniert natürlich trotzdem.'**
+  String get nearbyDeniedMessage;
+
+  /// Erlaubnis dauerhaft abgelehnt
+  ///
+  /// In de, this message translates to:
+  /// **'Der Standortzugriff ist ausgeschaltet. Du kannst ihn in den Einstellungen erlauben – am besten «nur während der Nutzung».'**
+  String get nearbyDeniedForeverMessage;
+
+  /// Knopf: erneut fragen
+  ///
+  /// In de, this message translates to:
+  /// **'Nochmals fragen'**
+  String get nearbyAskAgain;
+
+  /// Knopf: Einstellungen öffnen
+  ///
+  /// In de, this message translates to:
+  /// **'Einstellungen öffnen'**
+  String get nearbyOpenSettings;
+
+  /// Standortdienste aus: Titel
+  ///
+  /// In de, this message translates to:
+  /// **'Standortdienste sind aus'**
+  String get nearbyServiceOffTitle;
+
+  /// Standortdienste aus: Text
+  ///
+  /// In de, this message translates to:
+  /// **'Schalte die Standortdienste ein und versuch es nochmals.'**
+  String get nearbyServiceOffMessage;
+
+  /// Standort nicht gefunden: Titel
+  ///
+  /// In de, this message translates to:
+  /// **'Övi findet dich nicht'**
+  String get nearbyUnavailableTitle;
+
+  /// Standort nicht gefunden: Text
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Standort liess sich gerade nicht bestimmen. Unter freiem Himmel klappt es oft besser.'**
+  String get nearbyUnavailableMessage;
+
+  /// Hinweis ungefährer Standort
+  ///
+  /// In de, this message translates to:
+  /// **'Nur ungefährer Standort: Die Entfernungen können daneben liegen.'**
+  String get nearbyApproximate;
+
+  /// Entfernung in Metern
+  ///
+  /// In de, this message translates to:
+  /// **'{meters} m'**
+  String nearbyDistanceMeters(int meters);
+
+  /// Entfernung in Kilometern
+  ///
+  /// In de, this message translates to:
+  /// **'{km} km'**
+  String nearbyDistanceKm(double km);
+
+  /// Gehzeit kurz
+  ///
+  /// In de, this message translates to:
+  /// **'{minutes} Min. zu Fuss'**
+  String nearbyWalk(int minutes);
+
+  /// Screenreader: Treffer
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, {distance} entfernt, {walk}'**
+  String nearbyStopSemantics(String name, String distance, String walk);
+
+  /// Screenreader: Radar
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =0{Radar: keine Haltestelle gefunden} =1{Radar: 1 Haltestelle in der Nähe} other{Radar: {count} Haltestellen in der Nähe}}'**
+  String nearbyRadarSemantics(int count);
 }
 
 class _AppLocalizationsDelegate

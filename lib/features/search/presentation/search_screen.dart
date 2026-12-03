@@ -12,6 +12,7 @@ import 'package:oevi/design_system/widgets/staggered_entrance.dart';
 import 'package:oevi/features/departures/presentation/status_views.dart';
 import 'package:oevi/features/departures/presentation/transit_visuals.dart';
 import 'package:oevi/features/favorites/presentation/favorite_toggle.dart';
+import 'package:oevi/features/nearby/presentation/nearby_entry.dart';
 import 'package:oevi/features/stops/application/stop_providers.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/transit/application/transit_providers.dart';
@@ -123,19 +124,27 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Widget _recent(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final recent = ref.watch(recentStopsProvider);
+    final nearby = NearbyEntry(
+      onTap: () {
+        FocusScope.of(context).unfocus();
+        unawaited(context.push(Routes.nearby));
+      },
+    );
     if (recent.isEmpty) {
-      return Center(
-        child: SingleChildScrollView(
-          child: EmptyState(
+      return ListView(
+        children: [
+          nearby,
+          EmptyState(
             illustration: OeviAssets.mascot('happy'),
             title: l10n.searchIdleTitle,
             message: l10n.searchIdleMessage,
           ),
-        ),
+        ],
       );
     }
     return ListView(
       children: [
+        nearby,
         Padding(
           padding: const EdgeInsets.fromLTRB(
             OeviSpacing.lg,

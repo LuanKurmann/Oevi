@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OJP xmlns:siri="http://www.siri.org.uk/siri" xmlns="http://www.vdv.de/ojp" version="2.0">
+  <OJPResponse>
+    <siri:ServiceDelivery>
+      <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+      <siri:ProducerRef>anonymisiert</siri:ProducerRef>
+      <OJPStopEventDelivery>
+        <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+        <siri:DefaultLanguage>de</siri:DefaultLanguage>
+        <CalcTime>98</CalcTime>
+        <StopEventResponseContext/>
+        <StopEventResult>
+          <Id>1</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:1008:4:8</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Genève</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITH_ASSISTANCE_WHEN_NOTIFIED</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">7</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:57:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:58:00Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>1</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:96638-002</JourneyRef>
+              <PublicCode>TER</PublicCode>
+              <siri:LineRef>ojp:9101K:Y</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>local</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">TER</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Train Express Regional</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">TER</Text>
+                </ShortName>
+                <ProductCategoryRef>24</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">TER</Text>
+              </PublishedServiceName>
+              <TrainNumber>96638</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:1008:4:8</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Genève</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>8774700</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Grenoble</Text>
+              </DestinationText>
+              <Deviation>true</Deviation>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>2</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:1008:3:6</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Genève</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_NOT_WHEELCHAIR_ACCESSIBLE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">5</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T12:27:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T12:27:42Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>1</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:45-001</JourneyRef>
+              <PublicCode>EC</PublicCode>
+              <siri:LineRef>ojp:9102O:Y</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>international</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">EC</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">EuroCity</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">EC</Text>
+                </ShortName>
+                <ProductCategoryRef>21</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">EC</Text>
+              </PublishedServiceName>
+              <TrainNumber>45</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:1008:3:6</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Genève</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>8301700</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Milano Centrale</Text>
+              </DestinationText>
+              <Deviation>true</Deviation>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>3</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:1008:1:1</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Genève</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITH_ASSISTANCE_WHEN_NOTIFIED</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">1</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T13:15:00Z</TimetabledTime>
+                </ServiceDeparture>
+                <Order>12</Order>
+                <NotServicedStop>true</NotServicedStop>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:23425-001</JourneyRef>
+              <PublicCode>RL2</PublicCode>
+              <siri:LineRef>ojp:910L2:B</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>local</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">R</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Regio</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">R</Text>
+                </ShortName>
+                <ProductCategoryRef>24</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">RL2</Text>
+              </PublishedServiceName>
+              <TrainNumber>23425</TrainNumber>
+              <OriginStopPointRef>8774600</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Annemasse</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:1023:1:1</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Coppet</Text>
+              </DestinationText>
+              <Deviation>true</Deviation>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>4</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:1008:2:2</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Genève</Text>
+                </StopPointName>
+                <PlannedQuay>
+                  <Text xml:lang="de">2</Text>
+                </PlannedQuay>
+                <EstimatedQuay>
+                  <Text xml:lang="de">1A-D</Text>
+                </EstimatedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T13:15:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T13:15:12Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>1</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:93425-955</JourneyRef>
+              <PublicCode>RL2</PublicCode>
+              <siri:LineRef>ojp:910L2:B</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>local</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">R</Text>
+                </ShortName>
+              </Mode>
+              <PublishedServiceName>
+                <Text xml:lang="de">RL2</Text>
+              </PublishedServiceName>
+              <TrainNumber>93425</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:1008:2:2</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Genève</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:1023:1:1</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Coppet</Text>
+              </DestinationText>
+              <Unplanned>true</Unplanned>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+      </OJPStopEventDelivery>
+    </siri:ServiceDelivery>
+  </OJPResponse>
+</OJP>

@@ -425,7 +425,7 @@ packages/
 | Widgets-Bridge | `home_widget` |
 | Hintergrund | `workmanager` (Android) bzw. `BGTaskScheduler` über Platform Channel (iOS) |
 | Notifications | `flutter_local_notifications` |
-| Standort | `geolocator` (nur „while in use“) |
+| Standort | eigener Plattformkanal ohne Google Play Services (nur „while in use“, siehe ADR 0007) |
 | Animationen | `rive`, `lottie` (sparsam) |
 | i18n | `flutter_localizations` + ARB-Dateien (`gen-l10n`) |
 

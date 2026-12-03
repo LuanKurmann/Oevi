@@ -1,0 +1,2 @@
+/* Berechtigungstext „In der Nähe“ (fr) */
+"NSLocationWhenInUseUsageDescription" = "Övi t’affiche les arrêts à proximité. Ta position ne sert qu’à cela, elle est arrondie à environ 100 m avant l’envoi et n’est jamais enregistrée.";

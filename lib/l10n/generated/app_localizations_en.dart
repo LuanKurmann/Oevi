@@ -110,7 +110,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Övi needs no account and collects no usage data. Favourites, search history, settings and cached departures stay on this device only. For timetable requests, search terms and stop identifiers are sent to opentransportdata.swiss; your IP address is technically visible in the process.';
+      'Övi needs no account and collects no usage data. Favourites, search history, settings and cached departures stay on this device only. For timetable requests, search terms and stop identifiers are sent to opentransportdata.swiss; your IP address is technically visible in the process. Övi only uses your location when you open “Nearby” and allow it, and only while the app is open. It is rounded to about 100 m before sending and never stored.';
 
   @override
   String get aboutDataSource => 'Timetable data: opentransportdata.swiss';
@@ -419,4 +419,102 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get demoBanner =>
       'Demo timetable: Övi shows made-up departures because this build has no access to the timetable API.';
+
+  @override
+  String get nearbyTitle => 'Nearby';
+
+  @override
+  String get nearbyEntrySubtitle => 'Stops around you';
+
+  @override
+  String get nearbyIntroTitle => 'What’s leaving near you?';
+
+  @override
+  String get nearbyIntroMessage =>
+      'For this, Övi needs your location – only now and only while the app is open. It is rounded to about 100 m before it goes to the timetable, and it is never stored.';
+
+  @override
+  String get nearbyIntroAllow => 'Use my location';
+
+  @override
+  String get nearbyLocating => 'Övi is looking around …';
+
+  @override
+  String get nearbyEmptyTitle => 'No stop for miles';
+
+  @override
+  String get nearbyEmptyMessage =>
+      'Övi found nothing within 5 km either. Try searching for the stop by name.';
+
+  @override
+  String get nearbyDeniedTitle => 'No location, no radar';
+
+  @override
+  String get nearbyDeniedMessage =>
+      'Without your permission, Övi can’t find stops nearby. Searching by name still works, of course.';
+
+  @override
+  String get nearbyDeniedForeverMessage =>
+      'Location access is turned off. You can allow it in Settings – ideally “only while using the app”.';
+
+  @override
+  String get nearbyAskAgain => 'Ask again';
+
+  @override
+  String get nearbyOpenSettings => 'Open Settings';
+
+  @override
+  String get nearbyServiceOffTitle => 'Location services are off';
+
+  @override
+  String get nearbyServiceOffMessage =>
+      'Turn on location services and try again.';
+
+  @override
+  String get nearbyUnavailableTitle => 'Övi can’t find you';
+
+  @override
+  String get nearbyUnavailableMessage =>
+      'Your location couldn’t be determined right now. It often works better outdoors.';
+
+  @override
+  String get nearbyApproximate =>
+      'Approximate location only: distances may be off.';
+
+  @override
+  String nearbyDistanceMeters(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String nearbyDistanceKm(double km) {
+    final intl.NumberFormat kmNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kmString = kmNumberFormat.format(km);
+
+    return '$kmString km';
+  }
+
+  @override
+  String nearbyWalk(int minutes) {
+    return '$minutes min walk';
+  }
+
+  @override
+  String nearbyStopSemantics(String name, String distance, String walk) {
+    return '$name, $distance away, $walk';
+  }
+
+  @override
+  String nearbyRadarSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Radar: $count stops nearby',
+      one: 'Radar: 1 stop nearby',
+      zero: 'Radar: no stops found',
+    );
+    return '$_temp0';
+  }
 }

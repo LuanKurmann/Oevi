@@ -34,7 +34,13 @@ enum TransportMode {
   ///
   /// [ptMode] ist der OJP-`PtMode` (z. B. `rail`, `tram`), [submode] der
   /// SIRI-Untermodus (z. B. `suburbanRailway`), [shortName] die Kurzbezeichnung
-  /// (z. B. `S`, `IC`).
+  /// der Produktkategorie (z. B. `S`, `IC`, `FUN`).
+  ///
+  /// Achtung (beobachtet bei opentransportdata.swiss): Zahnradbahnen,
+  /// Standseilbahnen und Gondelbahnen kommen alle als `telecabin` mit
+  /// `FunicularSubmode` = `funicular`. Unterscheiden lassen sie sich nur über
+  /// die Kurzbezeichnung (`CC`, `FUN`, `GB`, …), die es nur bei Abfahrten
+  /// gibt. Ohne Kurzbezeichnung gilt darum vorsichtig „Seilbahn“.
   static TransportMode fromOjp({
     required String? ptMode,
     String? submode,
@@ -46,7 +52,9 @@ enum TransportMode {
 
     switch (mode) {
       case 'rail':
-        if (sub.contains('rackandpinion')) return TransportMode.cogwheel;
+        if (sub.contains('rackandpinion') || short == 'CC') {
+          return TransportMode.cogwheel;
+        }
         if (sub.contains('suburban') || short == 'S' || short == 'SN') {
           return TransportMode.sbahn;
         }
@@ -65,9 +73,11 @@ enum TransportMode {
         return TransportMode.ship;
       case 'telecabin':
       case 'cableway':
-        return TransportMode.cablecar;
       case 'funicular':
-        return TransportMode.funicular;
+        return _fromCableShortName(short) ??
+            (mode == 'funicular'
+                ? TransportMode.funicular
+                : TransportMode.cablecar);
       case 'metro':
       case 'underground':
         return TransportMode.metro;
@@ -75,4 +85,12 @@ enum TransportMode {
         return TransportMode.other;
     }
   }
+
+  /// Bergbahnen nach Schweizer Produktkategorie.
+  static TransportMode? _fromCableShortName(String short) => switch (short) {
+    'CC' => TransportMode.cogwheel, // Zahnradbahn (crémaillère)
+    'FUN' => TransportMode.funicular, // Standseilbahn
+    'GB' || 'LB' || 'PB' || 'SL' || 'KB' => TransportMode.cablecar,
+    _ => null,
+  };
 }

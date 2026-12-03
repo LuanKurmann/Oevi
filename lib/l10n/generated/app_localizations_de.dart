@@ -111,7 +111,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar.';
+      'Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar. Den Standort nutzt Övi nur, wenn du «In der Nähe» öffnest und es erlaubst, und nur, solange die App offen ist. Er wird vor dem Senden auf rund 100 m gerundet und nie gespeichert.';
 
   @override
   String get aboutDataSource => 'Fahrplandaten: opentransportdata.swiss';
@@ -422,4 +422,102 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get demoBanner =>
       'Demo-Fahrplan: Övi zeigt erfundene Abfahrten, weil dieser Version der Zugang zur Fahrplan-API fehlt.';
+
+  @override
+  String get nearbyTitle => 'In der Nähe';
+
+  @override
+  String get nearbyEntrySubtitle => 'Haltestellen rund um dich';
+
+  @override
+  String get nearbyIntroTitle => 'Was fährt hier in der Nähe?';
+
+  @override
+  String get nearbyIntroMessage =>
+      'Dafür braucht Övi deinen Standort – nur jetzt und nur, solange die App offen ist. Er wird auf rund 100 m gerundet, bevor er an den Fahrplan geht, und nirgends gespeichert.';
+
+  @override
+  String get nearbyIntroAllow => 'Standort verwenden';
+
+  @override
+  String get nearbyLocating => 'Övi schaut sich um …';
+
+  @override
+  String get nearbyEmptyTitle => 'Weit und breit keine Haltestelle';
+
+  @override
+  String get nearbyEmptyMessage =>
+      'Auch im Umkreis von 5 km hat Övi nichts gefunden. Suche die Haltestelle lieber mit Namen.';
+
+  @override
+  String get nearbyDeniedTitle => 'Kein Standort, kein Radar';
+
+  @override
+  String get nearbyDeniedMessage =>
+      'Ohne deine Erlaubnis findet Övi keine Haltestellen in der Nähe. Die Suche per Name funktioniert natürlich trotzdem.';
+
+  @override
+  String get nearbyDeniedForeverMessage =>
+      'Der Standortzugriff ist ausgeschaltet. Du kannst ihn in den Einstellungen erlauben – am besten «nur während der Nutzung».';
+
+  @override
+  String get nearbyAskAgain => 'Nochmals fragen';
+
+  @override
+  String get nearbyOpenSettings => 'Einstellungen öffnen';
+
+  @override
+  String get nearbyServiceOffTitle => 'Standortdienste sind aus';
+
+  @override
+  String get nearbyServiceOffMessage =>
+      'Schalte die Standortdienste ein und versuch es nochmals.';
+
+  @override
+  String get nearbyUnavailableTitle => 'Övi findet dich nicht';
+
+  @override
+  String get nearbyUnavailableMessage =>
+      'Dein Standort liess sich gerade nicht bestimmen. Unter freiem Himmel klappt es oft besser.';
+
+  @override
+  String get nearbyApproximate =>
+      'Nur ungefährer Standort: Die Entfernungen können daneben liegen.';
+
+  @override
+  String nearbyDistanceMeters(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String nearbyDistanceKm(double km) {
+    final intl.NumberFormat kmNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kmString = kmNumberFormat.format(km);
+
+    return '$kmString km';
+  }
+
+  @override
+  String nearbyWalk(int minutes) {
+    return '$minutes Min. zu Fuss';
+  }
+
+  @override
+  String nearbyStopSemantics(String name, String distance, String walk) {
+    return '$name, $distance entfernt, $walk';
+  }
+
+  @override
+  String nearbyRadarSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Radar: $count Haltestellen in der Nähe',
+      one: 'Radar: 1 Haltestelle in der Nähe',
+      zero: 'Radar: keine Haltestelle gefunden',
+    );
+    return '$_temp0';
+  }
 }

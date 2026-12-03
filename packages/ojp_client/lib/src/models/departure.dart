@@ -72,11 +72,11 @@ final class Departure {
   /// Massgebliches Gleis: Prognose, sonst Fahrplan.
   String? get effectiveQuay => estimatedQuay ?? plannedQuay;
 
-  /// Gleis bzw. Kante hat sich geändert.
+  /// Gleis bzw. Kante hat sich geändert (siehe [isQuayChange]).
   bool get quayChanged =>
       estimatedQuay != null &&
       plannedQuay != null &&
-      estimatedQuay != plannedQuay;
+      isQuayChange(plannedQuay!, estimatedQuay!);
 
   @override
   bool operator ==(Object other) =>
@@ -124,3 +124,24 @@ bool _listEquals<T>(List<T> a, List<T> b) {
   }
   return true;
 }
+
+/// Ist [estimated] ein anderes Gleis als [planned]?
+///
+/// Echte Daten präzisieren oft nur: geplant `41/42`, prognostiziert `42`,
+/// oder geplant `7`, prognostiziert `7AB` (Sektoren). Das ist keine
+/// Gleisänderung. Verglichen werden darum die Gleisnummern ohne Sektoren.
+bool isQuayChange(String planned, String estimated) {
+  final p = _quayBases(planned);
+  final e = _quayBases(estimated);
+  if (p.isEmpty || e.isEmpty) return planned.trim() != estimated.trim();
+  return !e.every(p.contains);
+}
+
+Set<String> _quayBases(String quay) => {
+  for (final part in quay.toUpperCase().split('/'))
+    if (part.trim().isNotEmpty) _quayBase(part.trim()),
+};
+
+/// `1A-D` → `1`, `7AB` → `7`, Kante `B` → `B`.
+String _quayBase(String part) =>
+    RegExp(r'^\d+').firstMatch(part)?.group(0) ?? part;

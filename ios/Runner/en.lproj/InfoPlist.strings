@@ -1,0 +1,2 @@
+/* Berechtigungstext „In der Nähe“ (en) */
+"NSLocationWhenInUseUsageDescription" = "Övi shows you stops nearby. Your location is used only for this, rounded to about 100 m before sending and never stored.";

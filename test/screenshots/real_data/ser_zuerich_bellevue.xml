@@ -1,0 +1,960 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OJP xmlns:siri="http://www.siri.org.uk/siri" xmlns="http://www.vdv.de/ojp" version="2.0">
+  <OJPResponse>
+    <siri:ServiceDelivery>
+      <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+      <siri:ProducerRef>anonymisiert</siri:ProducerRef>
+      <OJPStopEventDelivery>
+        <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+        <siri:DefaultLanguage>de</siri:DefaultLanguage>
+        <CalcTime>36</CalcTime>
+        <StopEventResponseContext/>
+        <StopEventResult>
+          <Id>1</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::5</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">F</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:52:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:54:24Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>12</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:496392cc-eed6-4204-a948-cff807faa639</JourneyRef>
+              <PublicCode>9</PublicCode>
+              <siri:LineRef>ojp:91009:I</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">9</Text>
+              </PublishedServiceName>
+              <TrainNumber>16482</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:91190::1</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich, Heuried</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91194::0</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Hirzenbach</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>2</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::0</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">C</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:53:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:54:06Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>11</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:fecb90be-fce1-470d-914b-6540b0b99db6</JourneyRef>
+              <PublicCode>5</PublicCode>
+              <siri:LineRef>ojp:91005:H</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">5</Text>
+              </PublishedServiceName>
+              <TrainNumber>16675</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:91245::1</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich, Laubegg</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:3059::0</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Bahnhof Stadelhofen</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>3</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::1</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">D</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:53:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:55:18Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>8</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:528ba263-8fc2-47db-ac56-067da8880ff9</JourneyRef>
+              <PublicCode>11</PublicCode>
+              <siri:LineRef>ojp:91011:C</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">11</Text>
+              </PublishedServiceName>
+              <TrainNumber>16939</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:76182::0</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich Tiefenbrunnen, Bahnhof</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91067::1</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Bahnhofstrasse/HB</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>4</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::0</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">C</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:54:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:58:42Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>24</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:aa6c8497-1847-4579-bd96-f12fb61984d9</JourneyRef>
+              <PublicCode>2</PublicCode>
+              <siri:LineRef>ojp:91002:H</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">2</Text>
+              </PublishedServiceName>
+              <TrainNumber>15905</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:96007::0</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Schlieren, Geissweid</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91233::1</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Klusplatz</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>5</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::2</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">B</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:54:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:54:42Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>6</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:c332bd09-cad3-4f12-af1b-a01fc31fe5e5</JourneyRef>
+              <PublicCode>15</PublicCode>
+              <siri:LineRef>ojp:91015:E</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">15</Text>
+              </PublishedServiceName>
+              <TrainNumber>17045</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:91067::1</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich, Bahnhofstrasse/HB</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:76182::0</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Bahnhof Tiefenbrunnen</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>6</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::4</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">E</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:54:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:58:00Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>6</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:7b3105e3-e14b-4635-b45f-28e9cd5abe61</JourneyRef>
+              <PublicCode>8</PublicCode>
+              <siri:LineRef>ojp:91008:H</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">8</Text>
+              </PublishedServiceName>
+              <TrainNumber>16971</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:91230::0</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich, Kirche Fluntern</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91178::3</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Hardturm</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>7</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::3</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">A</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:55:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:55:48Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>11</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:0b82aa45-b88e-41ea-9ccf-ce94e6470434</JourneyRef>
+              <PublicCode>4</PublicCode>
+              <siri:LineRef>ojp:91004:F</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">4</Text>
+              </PublishedServiceName>
+              <TrainNumber>16802</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:91315_gen:ch:1:sloid:91315::0_pf:10000</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich, Rehalp</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91067::0</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Bahnhofstrasse/HB</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>8</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::1</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">D</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:56:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:57:36Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>7</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:da1ff3de-6312-4185-82a2-5995f3f9a013</JourneyRef>
+              <PublicCode>2</PublicCode>
+              <siri:LineRef>ojp:91002:H</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">2</Text>
+              </PublishedServiceName>
+              <TrainNumber>17064</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:91233::1</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich, Klusplatz</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:96007::1</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Schlieren, Geissweid</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>9</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::5</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">F</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:56:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:59:06Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>18</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:b82265e9-ab01-4ea7-aaf5-6077fa00217e</JourneyRef>
+              <PublicCode>8</PublicCode>
+              <siri:LineRef>ojp:91008:H</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">8</Text>
+              </PublishedServiceName>
+              <TrainNumber>16250</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:91178::0</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich, Hardturm</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91230::2</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Kirche Fluntern</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>10</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::2</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">B</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:57:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:57:42Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>6</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:4e6a30f7-f57a-4101-9c07-83329ab134a3</JourneyRef>
+              <PublicCode>4</PublicCode>
+              <siri:LineRef>ojp:91004:F</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">4</Text>
+              </PublishedServiceName>
+              <TrainNumber>17210</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:91067::1</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich, Bahnhofstrasse/HB</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91315_gen:ch:1:sloid:91315::0_pf:10000</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Rehalp</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>11</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::3</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">A</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:57:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:58:06Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>8</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:d8de335a-96eb-47d5-a0ab-0574d5c80be4</JourneyRef>
+              <PublicCode>15</PublicCode>
+              <siri:LineRef>ojp:91015:E</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">15</Text>
+              </PublishedServiceName>
+              <TrainNumber>17127</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:76182::0</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich Tiefenbrunnen, Bahnhof</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:88078::3</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Central</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>12</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::0</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">C</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:58:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:57:24Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>7</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:9447f4a5-bc2d-46a1-ae5c-83ecb815dd15</JourneyRef>
+              <PublicCode>11</PublicCode>
+              <siri:LineRef>ojp:91011:C</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">11</Text>
+              </PublishedServiceName>
+              <TrainNumber>17077</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:88078::3</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich, Central</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:76182::0</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Bahnhof Tiefenbrunnen</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>13</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::1</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">D</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:58:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:58:42Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>2</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:1a421712-d9b1-4e73-9d32-c04c2acdc40d</JourneyRef>
+              <PublicCode>5</PublicCode>
+              <siri:LineRef>ojp:91005:H</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">5</Text>
+              </PublishedServiceName>
+              <TrainNumber>17546</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:3059::1</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich Stadelhofen, Bahnhof</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91245::0</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Laubegg</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>14</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::4</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">E</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T11:00:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T11:00:30Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>21</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:f4833112-355f-4d18-8d43-cfb0ce6839e2</JourneyRef>
+              <PublicCode>9</PublicCode>
+              <siri:LineRef>ojp:91009:I</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">9</Text>
+              </PublishedServiceName>
+              <TrainNumber>16385</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:91194::0</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich, Hirzenbach</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91190::0</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Heuried</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>15</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:76193::5</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich, Bellevue</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">F</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T11:00:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T11:00:24Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>12</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100648:plan:208662a6-7157-4aec-a139-4acea3aac87c</JourneyRef>
+              <PublicCode>9</PublicCode>
+              <siri:LineRef>ojp:91009:I</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>tram</PtMode>
+                <siri:TramSubmode>cityTram</siri:TramSubmode>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Tram</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">T</Text>
+                </ShortName>
+                <ProductCategoryRef>2</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">9</Text>
+              </PublishedServiceName>
+              <TrainNumber>16848</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:91190::1</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich, Heuried</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:3849</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:91194::0</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Hirzenbach</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+      </OJPStopEventDelivery>
+    </siri:ServiceDelivery>
+  </OJPResponse>
+</OJP>

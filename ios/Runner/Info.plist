@@ -31,6 +31,8 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Övi zeigt dir Haltestellen in deiner Nähe. Der Standort wird nur dafür verwendet, vor dem Senden auf rund 100 m gerundet und nie gespeichert.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

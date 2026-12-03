@@ -8,7 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 /// - `domain/` ist reines Dart: kein Flutter, kein Riverpod, kein Speicher,
 ///   kein Netzwerk und keine anderen Schichten.
 ///   Ausnahme: die generierten Design-Tokens (Akzentfarbe als Wert).
-/// - `data/` kennt keine Oberfläche.
+/// - `data/` kennt keine Oberfläche. Plattformkanäle
+///   (`package:flutter/services.dart`) sind erlaubt, sie sind kein UI.
 /// - `core/` kennt keine Features.
 void main() {
   final importPattern = RegExp(
@@ -60,7 +61,8 @@ void main() {
       importsIn((p) => p.contains('/data/')),
       (i) =>
           i.startsWith('package:material_ui') ||
-          i.startsWith('package:flutter/') ||
+          (i.startsWith('package:flutter/') &&
+              i != 'package:flutter/services.dart') ||
           i.contains('/presentation/'),
     );
   });

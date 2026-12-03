@@ -1,5 +1,7 @@
 import 'package:oevi/core/result.dart';
 import 'package:oevi/features/departures/domain/departure.dart';
+import 'package:oevi/features/nearby/domain/nearby_stop.dart';
+import 'package:oevi/features/stops/domain/geo_point.dart';
 import 'package:oevi/features/stops/domain/name_matching.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/transit/domain/transit_gateway.dart';
@@ -27,6 +29,21 @@ class DemoTransitGateway implements TransitGateway {
           (score, i, s.stop),
     ]..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
     return Result.ok([for (final (_, _, s) in scored.take(10)) s]);
+  }
+
+  /// Demo-Haltestellen im Umkreis, nach Entfernung sortiert. Liegt keine
+  /// im Umkreis (der Demo-Fahrplan kennt nur 15 Haltestellen), kommen die
+  /// sechs nächsten – so lässt sich „In der Nähe“ überall ausprobieren.
+  @override
+  Future<Result<List<Stop>>> stopsNear(
+    GeoPoint position, {
+    int radiusMeters = 1000,
+  }) async {
+    await _wait();
+    final ranked = rankNearby(position, [for (final s in _stops) s.stop]);
+    final inside = ranked.where((n) => n.distanceMeters <= radiusMeters);
+    final hits = inside.isNotEmpty ? inside : ranked.take(6);
+    return Result.ok([for (final n in hits) n.stop]);
   }
 
   @override

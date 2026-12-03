@@ -1,0 +1,969 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OJP xmlns:siri="http://www.siri.org.uk/siri" xmlns="http://www.vdv.de/ojp" version="2.0">
+  <OJPResponse>
+    <siri:ServiceDelivery>
+      <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+      <siri:ProducerRef>anonymisiert</siri:ProducerRef>
+      <OJPStopEventDelivery>
+        <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+        <siri:DefaultLanguage>de</siri:DefaultLanguage>
+        <CalcTime>27</CalcTime>
+        <StopEventResponseContext/>
+        <StopEventResult>
+          <Id>1</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:9:17</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">17</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:53:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:54:00Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>14</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100061:2366-001</JourneyRef>
+              <PublicCode>IR35</PublicCode>
+              <siri:LineRef>ojp:91035:A</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>interregionalRail</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">IR</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Aare Linth</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">IR</Text>
+                </ShortName>
+                <ProductCategoryRef>1</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">IR35</Text>
+              </PublishedServiceName>
+              <TrainNumber>2366</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:9000:4:7</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Chur</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:82</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:7000:55:50</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Bern</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>2</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:503:43</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">43/44</Text>
+                </PlannedQuay>
+                <EstimatedQuay>
+                  <Text xml:lang="de">43</Text>
+                </EstimatedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:54:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:54:18Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>14</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:18543-001</JourneyRef>
+              <PublicCode>S5</PublicCode>
+              <siri:LineRef>ojp:91005:C</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>local</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">S-Bahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+                <ProductCategoryRef>27</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">S5</Text>
+              </PublishedServiceName>
+              <TrainNumber>18543</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:2204:5:7</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zug</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:3209:3:6</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Pfäffikon SZ</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>3</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:501:34</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">34</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:55:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:55:18Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>15</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:18842-001</JourneyRef>
+              <PublicCode>S8</PublicCode>
+              <siri:LineRef>ojp:91008:C</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>local</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">S-Bahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+                <ProductCategoryRef>27</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">S8</Text>
+              </PublishedServiceName>
+              <TrainNumber>18842</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:3209:4:7</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Pfäffikon SZ</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:6000:5:9</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Winterthur</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>4</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:502:42</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">41/42</Text>
+                </PlannedQuay>
+                <EstimatedQuay>
+                  <Text xml:lang="de">42</Text>
+                </EstimatedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:56:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:57:18Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>10</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:18342-001</JourneyRef>
+              <PublicCode>S3</PublicCode>
+              <siri:LineRef>ojp:91003:D</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>local</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">S-Bahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+                <ProductCategoryRef>27</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">S3</Text>
+              </PublishedServiceName>
+              <TrainNumber>18342</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:3123:1:1</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Wetzikon ZH</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:3020:3:4</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Zürich Hardbrücke</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>5</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:503:43</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">43/44</Text>
+                </PlannedQuay>
+                <EstimatedQuay>
+                  <Text xml:lang="de">44</Text>
+                </EstimatedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:58:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:58:18Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>17</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:18943-001</JourneyRef>
+              <PublicCode>S9</PublicCode>
+              <siri:LineRef>ojp:91009:D</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>local</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">S-Bahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+                <ProductCategoryRef>27</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">S9</Text>
+              </PublishedServiceName>
+              <TrainNumber>18943</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:3424:1:1</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Schaffhausen</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:3125:2:3</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Uster</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>6</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:6:11</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">11</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:59:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T10:59:30Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>4</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:770-001</JourneyRef>
+              <PublicCode>IC3</PublicCode>
+              <siri:LineRef>ojp:91003:C</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>highSpeedRail</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">IC</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">InterCity</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">IC</Text>
+                </ShortName>
+                <ProductCategoryRef>23</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">IC3</Text>
+              </PublishedServiceName>
+              <TrainNumber>770</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:9000:5:9</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Chur</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:10:5:9</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Basel SBB</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>7</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:502:42</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">41/42</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T10:59:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T11:01:12Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>8</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:19144-001</JourneyRef>
+              <PublicCode>S11</PublicCode>
+              <siri:LineRef>ojp:91011:A</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>local</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">S-Bahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+                <ProductCategoryRef>27</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">S11</Text>
+              </PublishedServiceName>
+              <TrainNumber>19144</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:6020:2:2</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Seuzach</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:2113:3:4</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Aarau</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>8</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:503:43</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">43/44</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T11:00:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T11:00:30Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>12</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:18643-001</JourneyRef>
+              <PublicCode>S6</PublicCode>
+              <siri:LineRef>ojp:91006:D</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>local</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">S-Bahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+                <ProductCategoryRef>27</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">S6</Text>
+              </PublishedServiceName>
+              <TrainNumber>18643</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:3504:2:2</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Baden</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:3105:2:3</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Uetikon</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>9</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:503:43</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">43/44</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T11:01:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T11:02:00Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>12</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:19145-001</JourneyRef>
+              <PublicCode>S11</PublicCode>
+              <siri:LineRef>ojp:91011:A</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>local</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">S-Bahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+                <ProductCategoryRef>27</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">S11</Text>
+              </PublishedServiceName>
+              <TrainNumber>19145</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:2113:3:4</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Aarau</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:6020:2:2</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Seuzach</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>10</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:502:42</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">41/42</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T11:01:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T11:02:24Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>11</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:18644-001</JourneyRef>
+              <PublicCode>S6</PublicCode>
+              <siri:LineRef>ojp:91006:D</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>local</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">S-Bahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+                <ProductCategoryRef>27</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">S6</Text>
+              </PublishedServiceName>
+              <TrainNumber>18644</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:3105:2:3</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Uetikon</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:3504:2:2</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Baden</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>11</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:501:33</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_NOT_WHEELCHAIR_ACCESSIBLE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">33</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T11:02:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T11:02:30Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>9</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:517-001</JourneyRef>
+              <PublicCode>IC5</PublicCode>
+              <siri:LineRef>ojp:91005:A</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>highSpeedRail</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">IC</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">InterCity</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">IC</Text>
+                </ShortName>
+                <ProductCategoryRef>23</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">IC5</Text>
+              </PublishedServiceName>
+              <TrainNumber>517</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:1120:0:860143</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Lausanne</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:6311:3:4</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Rorschach</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>12</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:500:31</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">31</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T11:02:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T11:02:30Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>7</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:816-001</JourneyRef>
+              <PublicCode>IC8</PublicCode>
+              <siri:LineRef>ojp:91008:E</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>highSpeedRail</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">IC</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">InterCity</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">IC</Text>
+                </ShortName>
+                <ProductCategoryRef>23</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">IC8</Text>
+              </PublishedServiceName>
+              <TrainNumber>816</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:6121:2:3</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Romanshorn</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:1609:2:3</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Brig</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>13</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:500:32</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_NOT_WHEELCHAIR_ACCESSIBLE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">32</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T11:04:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T11:04:30Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>5</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:520-001</JourneyRef>
+              <PublicCode>IC5</PublicCode>
+              <siri:LineRef>ojp:91005:A</siri:LineRef>
+              <siri:DirectionRef>R</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>highSpeedRail</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">IC</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">InterCity</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">IC</Text>
+                </ShortName>
+                <ProductCategoryRef>23</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">IC5</Text>
+              </PublishedServiceName>
+              <TrainNumber>520</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:6311:3:4</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Rorschach</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:1120:0:860143</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Lausanne</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>14</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:503:43</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">43/44</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T11:04:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T11:04:54Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>2</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:18345-001</JourneyRef>
+              <PublicCode>S3</PublicCode>
+              <siri:LineRef>ojp:91003:D</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>local</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">S-Bahn</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">S</Text>
+                </ShortName>
+                <ProductCategoryRef>27</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">S3</Text>
+              </PublishedServiceName>
+              <TrainNumber>18345</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:3020:1:1</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Zürich Hardbrücke</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:3123:1:1</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Wetzikon ZH</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>15</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:3000:501:34</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Zürich HB</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITHOUT_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">34</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T11:04:00Z</TimetabledTime>
+                  <EstimatedTime>2026-12-03T11:04:30Z</EstimatedTime>
+                </ServiceDeparture>
+                <Order>6</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100001:10815-011</JourneyRef>
+              <PublicCode>IC8</PublicCode>
+              <siri:LineRef>ojp:91008:E</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>rail</PtMode>
+                <siri:RailSubmode>highSpeedRail</siri:RailSubmode>
+                <Name>
+                  <Text xml:lang="de">Zug</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">IC</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">InterCity</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">IC</Text>
+                </ShortName>
+                <ProductCategoryRef>23</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">IC8</Text>
+              </PublishedServiceName>
+              <TrainNumber>10815</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:1609:2:3</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Brig</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:11</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:6121:2:3</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Romanshorn</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+      </OJPStopEventDelivery>
+    </siri:ServiceDelivery>
+  </OJPResponse>
+</OJP>

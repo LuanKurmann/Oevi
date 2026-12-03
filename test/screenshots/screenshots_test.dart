@@ -1,12 +1,44 @@
 @Tags(['screenshot'])
 library;
 
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:oevi/app/router.dart';
+import 'package:oevi/app/routes.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
+import 'package:oevi/features/nearby/application/nearby_controller.dart';
+import 'package:oevi/features/nearby/domain/location.dart';
+import 'package:oevi/features/nearby/presentation/nearby_entry.dart';
+import 'package:oevi/features/stops/domain/geo_point.dart';
+import 'package:oevi/features/stops/domain/stop.dart';
+import 'package:oevi/features/transit/application/transit_providers.dart';
+import 'package:oevi/features/transit/data/demo_transit_gateway.dart';
+import 'package:oevi/features/transit/data/ojp_transit_gateway.dart';
+import 'package:ojp_client/ojp_client.dart';
 
 import '../app/appearance_test.dart' show openAppearance;
+import '../helpers/fake_location.dart';
 import '../helpers/pump_app.dart';
+
+/// Liefert echte, aufgezeichnete Antworten von opentransportdata.swiss
+/// (`test/screenshots/real_data/`, 3. Dezember 2026, ca. 11:52 Uhr).
+class _RecordedTransport implements OjpTransport {
+  @override
+  Future<String> send(String requestXml) async {
+    final name = switch (requestXml) {
+      final r when r.contains('GeoRestriction') => 'lir_geo_bellevue',
+      final r when r.contains('OJPLocationInformationRequest') => 'lir_zuerich',
+      final r when r.contains('ch:1:sloid:76193') => 'ser_zuerich_bellevue',
+      final r when r.contains('ch:1:sloid:8464') => 'ser_vitznau',
+      _ => 'ser_zuerich_hb',
+    };
+    return File('test/screenshots/real_data/$name.xml').readAsStringSync();
+  }
+}
 
 /// Erzeugt Screenshots in Telefon-Auflösung (1080 × 2400) nach
 /// `docs/screenshots/`. Läuft nicht mit den normalen Tests.
@@ -150,5 +182,139 @@ void main() {
     await tester.tap(find.widgetWithText(ListTile, 'Zürich HB'));
     await settle(tester);
     await shot('13_abfahrtstafel');
+  });
+
+  Future<void> openNearby(WidgetTester tester) async {
+    await openTab(tester, 'Suchen');
+    await tester.tap(find.byType(NearbyEntry));
+    await settle(tester);
+  }
+
+  testWidgets('14 In der Nähe: Einwilligung', (tester) async {
+    await pumpOeviApp(
+      tester,
+      size: size,
+      devicePixelRatio: dpr,
+      overrides: [
+        locationSourceProvider.overrideWithValue(FakeLocationSource()),
+        transitGatewayProvider.overrideWithValue(
+          DemoTransitGateway(clock: () => fixedNow, latency: Duration.zero),
+        ),
+      ],
+    );
+    await openNearby(tester);
+    await shot('14_in_der_naehe_einwilligung');
+  });
+
+  testWidgets('15 In der Nähe: Demo-Treffer', (tester) async {
+    await pumpOeviApp(
+      tester,
+      size: size,
+      devicePixelRatio: dpr,
+      overrides: [
+        locationSourceProvider.overrideWithValue(
+          FakeLocationSource(
+            status: LocationPermission.granted,
+            position: const GeoPoint(47.3725, 8.5428),
+          ),
+        ),
+        transitGatewayProvider.overrideWithValue(
+          DemoTransitGateway(clock: () => fixedNow, latency: Duration.zero),
+        ),
+      ],
+    );
+    await openNearby(tester);
+    await shot('15_in_der_naehe_demo');
+  });
+
+  group('Echtdaten (aufgezeichnet)', () {
+    // Die Antworten stammen vom 3.12.2026, 11:51 Uhr (10:51 UTC). Für
+    // Schweizer Zeiten im Bild mit `TZ=Europe/Zurich` erzeugen.
+    final recordedNow = DateTime.utc(2026, 12, 3, 10, 51);
+
+    Future<ProviderContainer> pumpReal(
+      WidgetTester tester, {
+      Map<String, Object> prefs = const {},
+    }) => pumpOeviApp(
+      tester,
+      size: size,
+      devicePixelRatio: dpr,
+      now: recordedNow,
+      prefs: prefs,
+      overrides: [
+        isDemoModeProvider.overrideWithValue(false),
+        transitGatewayProvider.overrideWithValue(
+          OjpTransitGateway(OjpClient(transport: _RecordedTransport())),
+        ),
+        locationSourceProvider.overrideWithValue(
+          FakeLocationSource(
+            status: LocationPermission.granted,
+            position: const GeoPoint(47.36695, 8.54455),
+          ),
+        ),
+      ],
+    );
+
+    Future<void> openBoard(
+      WidgetTester tester,
+      ProviderContainer container,
+      Stop stop,
+    ) async {
+      await openTab(tester, 'Suchen');
+      unawaited(
+        container
+            .read(routerProvider)
+            .push(Routes.searchStop(stop), extra: stop),
+      );
+      await settle(tester);
+    }
+
+    testWidgets('16 In der Nähe Bellevue', (tester) async {
+      await pumpReal(tester);
+      await openNearby(tester);
+      await shot('16_echt_in_der_naehe_bellevue');
+    });
+
+    testWidgets('17 Tafel Zürich HB', (tester) async {
+      final c = await pumpReal(tester);
+      await openBoard(
+        tester,
+        c,
+        const Stop(
+          id: 'ch:1:sloid:3000',
+          name: 'Zürich HB',
+          modes: [TransitMode.train],
+        ),
+      );
+      await shot('17_echt_tafel_zuerich_hb');
+    });
+
+    testWidgets('18 Tafel Zürich, Bellevue (dunkel)', (tester) async {
+      final c = await pumpReal(tester, prefs: {'settings.themeMode': 'dark'});
+      await openBoard(
+        tester,
+        c,
+        const Stop(
+          id: 'ch:1:sloid:76193',
+          name: 'Zürich, Bellevue',
+          modes: [TransitMode.tram, TransitMode.bus],
+        ),
+      );
+      await shot('18_echt_tafel_bellevue_dunkel');
+    });
+
+    testWidgets('19 Tafel Vitznau (Schiff und Zahnradbahn)', (tester) async {
+      final c = await pumpReal(tester);
+      await openBoard(
+        tester,
+        c,
+        const Stop(
+          id: 'ch:1:sloid:8464',
+          name: 'Vitznau',
+          modes: [TransitMode.cogwheel, TransitMode.ship],
+        ),
+      );
+      await shot('19_echt_tafel_vitznau');
+    });
   });
 }

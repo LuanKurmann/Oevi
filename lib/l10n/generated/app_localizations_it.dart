@@ -111,7 +111,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Övi non richiede un account e non raccoglie dati d’uso. Preferiti, cronologia delle ricerche, impostazioni e partenze memorizzate restano solo su questo dispositivo. Per consultare l’orario, i termini di ricerca e gli identificativi delle fermate vengono trasmessi a opentransportdata.swiss; il tuo indirizzo IP è tecnicamente visibile.';
+      'Övi non richiede un account e non raccoglie dati d’uso. Preferiti, cronologia delle ricerche, impostazioni e partenze memorizzate restano solo su questo dispositivo. Per consultare l’orario, i termini di ricerca e gli identificativi delle fermate vengono trasmessi a opentransportdata.swiss; il tuo indirizzo IP è tecnicamente visibile. Övi usa la tua posizione solo se apri «Nelle vicinanze» e lo consenti, e solo finché l’app è aperta. Prima dell’invio viene arrotondata a circa 100 m e non viene mai salvata.';
 
   @override
   String get aboutDataSource => 'Dati d\'orario: opentransportdata.swiss';
@@ -420,4 +420,102 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get demoBanner =>
       'Orario demo: Övi mostra partenze inventate perché questa versione non ha accesso all’API dell’orario.';
+
+  @override
+  String get nearbyTitle => 'Nelle vicinanze';
+
+  @override
+  String get nearbyEntrySubtitle => 'Le fermate intorno a te';
+
+  @override
+  String get nearbyIntroTitle => 'Cosa parte qui vicino?';
+
+  @override
+  String get nearbyIntroMessage =>
+      'Per questo Övi ha bisogno della tua posizione – solo ora e solo finché l’app è aperta. Viene arrotondata a circa 100 m prima di essere inviata all’orario e non viene salvata da nessuna parte.';
+
+  @override
+  String get nearbyIntroAllow => 'Usa la mia posizione';
+
+  @override
+  String get nearbyLocating => 'Övi si guarda intorno …';
+
+  @override
+  String get nearbyEmptyTitle => 'Nessuna fermata all’orizzonte';
+
+  @override
+  String get nearbyEmptyMessage =>
+      'Nemmeno in un raggio di 5 km Övi ha trovato qualcosa. Cerca piuttosto la fermata per nome.';
+
+  @override
+  String get nearbyDeniedTitle => 'Niente posizione, niente radar';
+
+  @override
+  String get nearbyDeniedMessage =>
+      'Senza il tuo permesso, Övi non trova fermate nelle vicinanze. La ricerca per nome funziona comunque.';
+
+  @override
+  String get nearbyDeniedForeverMessage =>
+      'L’accesso alla posizione è disattivato. Puoi consentirlo nelle impostazioni – meglio «solo durante l’uso».';
+
+  @override
+  String get nearbyAskAgain => 'Chiedi di nuovo';
+
+  @override
+  String get nearbyOpenSettings => 'Apri le impostazioni';
+
+  @override
+  String get nearbyServiceOffTitle => 'I servizi di localizzazione sono spenti';
+
+  @override
+  String get nearbyServiceOffMessage =>
+      'Attiva i servizi di localizzazione e riprova.';
+
+  @override
+  String get nearbyUnavailableTitle => 'Övi non ti trova';
+
+  @override
+  String get nearbyUnavailableMessage =>
+      'Al momento non è stato possibile determinare la tua posizione. All’aperto spesso funziona meglio.';
+
+  @override
+  String get nearbyApproximate =>
+      'Posizione approssimativa: le distanze possono essere imprecise.';
+
+  @override
+  String nearbyDistanceMeters(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String nearbyDistanceKm(double km) {
+    final intl.NumberFormat kmNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kmString = kmNumberFormat.format(km);
+
+    return '$kmString km';
+  }
+
+  @override
+  String nearbyWalk(int minutes) {
+    return '$minutes min a piedi';
+  }
+
+  @override
+  String nearbyStopSemantics(String name, String distance, String walk) {
+    return '$name, a $distance, $walk';
+  }
+
+  @override
+  String nearbyRadarSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Radar: $count fermate nelle vicinanze',
+      one: 'Radar: 1 fermata nelle vicinanze',
+      zero: 'Radar: nessuna fermata trovata',
+    );
+    return '$_temp0';
+  }
 }

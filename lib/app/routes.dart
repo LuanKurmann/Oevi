@@ -4,6 +4,7 @@ import 'package:oevi/features/stops/domain/stop.dart';
 abstract final class Routes {
   static const today = '/heute';
   static const search = '/suchen';
+  static const nearby = '/suchen/naehe';
   static const disruptions = '/stoerungen';
   static const more = '/mehr';
   static const appearance = '/mehr/darstellung';

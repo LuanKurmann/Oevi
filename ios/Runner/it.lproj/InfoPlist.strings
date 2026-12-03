@@ -1,0 +1,2 @@
+/* Berechtigungstext „In der Nähe“ (it) */
+"NSLocationWhenInUseUsageDescription" = "Övi ti mostra le fermate nelle vicinanze. La posizione serve solo a questo, viene arrotondata a circa 100 m prima dell’invio e non viene mai salvata.";

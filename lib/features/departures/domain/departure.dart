@@ -1,4 +1,5 @@
 import 'package:meta/meta.dart';
+import 'package:oevi/features/departures/domain/quay.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 
 /// Eine Abfahrt an einer Haltestelle.
@@ -88,11 +89,12 @@ final class Departure {
   /// Massgebliches Gleis bzw. Kante.
   String? get quay => estimatedQuay ?? plannedQuay;
 
-  /// Gleis bzw. Kante hat sich geändert.
+  /// Gleis bzw. Kante hat sich geändert (Präzisierungen wie `41/42` → `42`
+  /// zählen nicht, siehe [isQuayChange]).
   bool get quayChanged =>
       estimatedQuay != null &&
       plannedQuay != null &&
-      estimatedQuay != plannedQuay;
+      isQuayChange(plannedQuay!, estimatedQuay!);
 
   /// Ist die Abfahrt (mit [grace] Toleranz) schon vorbei?
   bool hasLeft(DateTime now, {Duration grace = const Duration(seconds: 30)}) =>

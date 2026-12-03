@@ -53,6 +53,13 @@ void main() {
       expect(dep(quay: '7').quayChanged, isFalse);
       expect(dep(quay: '7', newQuay: '7').quayChanged, isFalse);
       expect(dep(quay: '7', newQuay: '8').quayChanged, isTrue);
+      // Echte Daten: Präzisierung bzw. Sektoren sind keine Änderung.
+      expect(dep(quay: '41/42', newQuay: '42').quayChanged, isFalse);
+      expect(dep(quay: '7', newQuay: '7AB').quayChanged, isFalse);
+      expect(dep(quay: '2', newQuay: '1A-D').quayChanged, isTrue);
+      expect(dep(quay: '43/44', newQuay: '44/45').quayChanged, isTrue);
+      expect(dep(quay: '/', newQuay: '/').quayChanged, isFalse);
+      expect(dep(quay: '/', newQuay: 'C').quayChanged, isTrue);
       expect(dep(quay: '7', newQuay: '8').quay, '8');
       expect(dep(newQuay: '8').quayChanged, isFalse);
     });

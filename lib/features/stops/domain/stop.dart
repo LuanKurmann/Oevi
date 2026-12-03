@@ -1,4 +1,5 @@
 import 'package:meta/meta.dart';
+import 'package:oevi/features/stops/domain/geo_point.dart';
 
 /// Verkehrsmittel, wie Övi sie darstellt (je eigenes Piktogramm).
 enum TransitMode {
@@ -64,6 +65,10 @@ final class Stop {
 
   /// Hat die Haltestelle eine Position?
   bool get hasPosition => latitude != null && longitude != null;
+
+  /// Position, falls bekannt.
+  GeoPoint? get position =>
+      hasPosition ? GeoPoint(latitude!, longitude!) : null;
 
   Map<String, Object?> toJson() => {
     'id': id,

@@ -134,7 +134,7 @@
   "@privacyTitle": {
     "description": "Titel Datenschutz-Seite"
   },
-  "privacyBody": "Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar.",
+  "privacyBody": "Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar. Den Standort nutzt Övi nur, wenn du «In der Nähe» öffnest und es erlaubst, und nur, solange die App offen ist. Er wird vor dem Senden auf rund 100 m gerundet und nie gespeichert.",
   "@privacyBody": {
     "description": "Kurzfassung Datenschutz"
   },
@@ -563,5 +563,129 @@
   "demoBanner": "Demo-Fahrplan: Övi zeigt erfundene Abfahrten, weil dieser Version der Zugang zur Fahrplan-API fehlt.",
   "@demoBanner": {
     "description": "Hinweis Demo-Modus"
+  },
+  "nearbyTitle": "In der Nähe",
+  "@nearbyTitle": {
+    "description": "Überschrift „In der Nähe“"
+  },
+  "nearbyEntrySubtitle": "Haltestellen rund um dich",
+  "@nearbyEntrySubtitle": {
+    "description": "Untertitel des Einstiegs in der Suche"
+  },
+  "nearbyIntroTitle": "Was fährt hier in der Nähe?",
+  "@nearbyIntroTitle": {
+    "description": "Einwilligung: Titel"
+  },
+  "nearbyIntroMessage": "Dafür braucht Övi deinen Standort – nur jetzt und nur, solange die App offen ist. Er wird auf rund 100 m gerundet, bevor er an den Fahrplan geht, und nirgends gespeichert.",
+  "@nearbyIntroMessage": {
+    "description": "Einwilligung: Erklärung"
+  },
+  "nearbyIntroAllow": "Standort verwenden",
+  "@nearbyIntroAllow": {
+    "description": "Einwilligung: Knopf"
+  },
+  "nearbyLocating": "Övi schaut sich um …",
+  "@nearbyLocating": {
+    "description": "Ladezustand"
+  },
+  "nearbyEmptyTitle": "Weit und breit keine Haltestelle",
+  "@nearbyEmptyTitle": {
+    "description": "Keine Treffer: Titel"
+  },
+  "nearbyEmptyMessage": "Auch im Umkreis von 5 km hat Övi nichts gefunden. Suche die Haltestelle lieber mit Namen.",
+  "@nearbyEmptyMessage": {
+    "description": "Keine Treffer: Text"
+  },
+  "nearbyDeniedTitle": "Kein Standort, kein Radar",
+  "@nearbyDeniedTitle": {
+    "description": "Erlaubnis abgelehnt: Titel"
+  },
+  "nearbyDeniedMessage": "Ohne deine Erlaubnis findet Övi keine Haltestellen in der Nähe. Die Suche per Name funktioniert natürlich trotzdem.",
+  "@nearbyDeniedMessage": {
+    "description": "Erlaubnis abgelehnt: Text"
+  },
+  "nearbyDeniedForeverMessage": "Der Standortzugriff ist ausgeschaltet. Du kannst ihn in den Einstellungen erlauben – am besten «nur während der Nutzung».",
+  "@nearbyDeniedForeverMessage": {
+    "description": "Erlaubnis dauerhaft abgelehnt"
+  },
+  "nearbyAskAgain": "Nochmals fragen",
+  "@nearbyAskAgain": {
+    "description": "Knopf: erneut fragen"
+  },
+  "nearbyOpenSettings": "Einstellungen öffnen",
+  "@nearbyOpenSettings": {
+    "description": "Knopf: Einstellungen öffnen"
+  },
+  "nearbyServiceOffTitle": "Standortdienste sind aus",
+  "@nearbyServiceOffTitle": {
+    "description": "Standortdienste aus: Titel"
+  },
+  "nearbyServiceOffMessage": "Schalte die Standortdienste ein und versuch es nochmals.",
+  "@nearbyServiceOffMessage": {
+    "description": "Standortdienste aus: Text"
+  },
+  "nearbyUnavailableTitle": "Övi findet dich nicht",
+  "@nearbyUnavailableTitle": {
+    "description": "Standort nicht gefunden: Titel"
+  },
+  "nearbyUnavailableMessage": "Dein Standort liess sich gerade nicht bestimmen. Unter freiem Himmel klappt es oft besser.",
+  "@nearbyUnavailableMessage": {
+    "description": "Standort nicht gefunden: Text"
+  },
+  "nearbyApproximate": "Nur ungefährer Standort: Die Entfernungen können daneben liegen.",
+  "@nearbyApproximate": {
+    "description": "Hinweis ungefährer Standort"
+  },
+  "nearbyDistanceMeters": "{meters} m",
+  "@nearbyDistanceMeters": {
+    "description": "Entfernung in Metern",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyDistanceKm": "{km} km",
+  "@nearbyDistanceKm": {
+    "description": "Entfernung in Kilometern",
+    "placeholders": {
+      "km": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "nearbyWalk": "{minutes} Min. zu Fuss",
+  "@nearbyWalk": {
+    "description": "Gehzeit kurz",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyStopSemantics": "{name}, {distance} entfernt, {walk}",
+  "@nearbyStopSemantics": {
+    "description": "Screenreader: Treffer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      },
+      "walk": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyRadarSemantics": "{count, plural, =0{Radar: keine Haltestelle gefunden} =1{Radar: 1 Haltestelle in der Nähe} other{Radar: {count} Haltestellen in der Nähe}}",
+  "@nearbyRadarSemantics": {
+    "description": "Screenreader: Radar",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

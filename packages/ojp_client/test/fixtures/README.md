@@ -7,7 +7,30 @@ Sonderfälle ab: Verspätung, Gleisänderung, Ausfall (`Cancelled`,
 andere Namespace-Präfixe, ältere OJP-1.0-Feldnamen, unvollständige und doppelte
 Einträge sowie Fehlerantworten.
 
-**Sobald ein API-Key vorliegt**, werden echte Antworten von
-opentransportdata.swiss aufgezeichnet, anonymisiert (keine Request-IDs,
-Zeitstempel normalisiert) und als zusätzliche Fixtures ergänzt. Jeder Fehler,
-der in der Praxis auftritt, bekommt eine eigene Fixture.
+## Echte Antworten (`real_*.xml`)
+
+Aufgezeichnet am 3. Dezember 2026 gegen `https://api.opentransportdata.swiss/ojp20`
+und danach **gekürzt und anonymisiert**: ohne `ResponseMessageIdentifier`,
+`ProducerRef` ersetzt, Antwort-Zeitstempel normalisiert, Ergebnis-IDs
+durchnummeriert, `OperatingDays`, `Attribute` und Auslastung entfernt, nur
+wenige Ergebnisse. Der API-Key steht nirgends drin.
+
+| Datei | Inhalt |
+|---|---|
+| `real_lir_zuerich_hb.xml` | Suche „Zürich HB“: SLOIDs, Tram/Bus-Haltestellen |
+| `real_lir_guetsch.xml` | Suche „Gütsch“: Bergbahn ohne Kurzbezeichnung |
+| `real_lir_geo_bellevue.xml` | Umkreissuche Zürich Bellevue (1 km) |
+| `real_lir_geo_empty.xml` | Umkreissuche ohne Treffer (ohne ErrorCondition) |
+| `real_ser_zuerich_hb.xml` | IR/IC/S-Bahn, Echtzeit, Gleis `43/44` → `43` |
+| `real_ser_geneve.xml` | Ausfall (`NotServicedStop`), Extrazug, Gleis `1A-D` |
+| `real_ser_luzern_bahnhofquai.xml` | Schiff `BAT` ohne Echtzeit |
+| `real_ser_vitznau.xml` | Zahnradbahn `CC` und Schiff |
+| `real_ser_guetsch.xml` | Standseilbahn `FUN` |
+| `real_ser_grindelwald_terminal.xml` | Gondelbahn `GB` und Regionalzug |
+| `real_ser_lausanne_flon.xml` | Metro m1/m2 |
+| `real_ser_lugano_centro.xml` | Bus mit Störungsbezug und `Situations` |
+| `real_ser_bern_zytglogge.xml` | Tram und Bus mit Kanten |
+| `real_ser_unknown_stop.xml` | unbekannte ID → `STOPEVENT_NOEVENTFOUND` |
+
+Jeder Fehler, der in der Praxis auftritt, bekommt eine eigene Fixture.
+Tests laufen nie gegen das echte Netz.

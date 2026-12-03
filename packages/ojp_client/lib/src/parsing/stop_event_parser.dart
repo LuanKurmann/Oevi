@@ -52,13 +52,14 @@ Departure? _parseStopEvent(XmlElement event, String language) {
     shortName: shortName,
   );
 
-  final lineName =
-      service.localizedText([
-        'PublishedServiceName', // OJP 2.0
-        'PublishedLineName', // OJP 1.0
-      ], language: language) ??
-      shortName ??
-      '';
+  final lineName = displayLineName(
+    published: service.localizedText([
+      'PublishedServiceName', // OJP 2.0
+      'PublishedLineName', // OJP 1.0
+    ], language: language),
+    shortName: shortName,
+    mode: mode,
+  );
 
   final destination =
       service.localizedText(['DestinationText'], language: language) ?? '';
@@ -91,5 +92,31 @@ Departure? _parseStopEvent(XmlElement event, String language) {
     ],
   );
 }
+
+/// Anzeigename einer Linie.
+///
+/// Bei Schiffen und Bergbahnen liefert opentransportdata.swiss als
+/// `PublishedServiceName` eine interne Nummer (z. B. `3600` für ein Schiff
+/// auf dem Vierwaldstättersee). Dann zeigt Övi wie die Anzeigetafeln die
+/// Produktkategorie (`BAT`, `FUN`, `GB`, `CC`).
+String displayLineName({
+  required String? published,
+  required String? shortName,
+  required TransportMode mode,
+}) {
+  final internalNumber =
+      published != null &&
+      _internalNumberModes.contains(mode) &&
+      RegExp(r'^\d+$').hasMatch(published);
+  if (internalNumber && shortName != null) return shortName;
+  return published ?? shortName ?? '';
+}
+
+const Set<TransportMode> _internalNumberModes = {
+  TransportMode.ship,
+  TransportMode.cablecar,
+  TransportMode.funicular,
+  TransportMode.cogwheel,
+};
 
 bool _isTrue(String? v) => v?.toLowerCase() == 'true';

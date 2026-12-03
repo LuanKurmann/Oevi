@@ -1,6 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:oevi/features/nearby/application/nearby_controller.dart';
+import 'package:oevi/features/nearby/domain/location.dart';
+import 'package:oevi/features/nearby/presentation/nearby_entry.dart';
+import 'package:oevi/features/transit/application/transit_providers.dart';
+import 'package:oevi/features/transit/data/demo_transit_gateway.dart';
+
+import '../helpers/fake_location.dart';
 import '../helpers/pump_app.dart';
 import 'appearance_test.dart' show openAppearance;
 
@@ -34,6 +41,70 @@ void main() {
     await expectGuidelines(tester);
     handle.dispose();
   });
+
+  Future<void> openNearby(
+    WidgetTester tester, {
+    LocationPermission status = LocationPermission.notDetermined,
+    double textScale = 1,
+    Map<String, Object> prefs = const {},
+  }) async {
+    await pumpOeviApp(
+      tester,
+      textScale: textScale,
+      prefs: prefs,
+      overrides: [
+        locationSourceProvider.overrideWithValue(
+          FakeLocationSource(status: status),
+        ),
+        transitGatewayProvider.overrideWithValue(
+          DemoTransitGateway(clock: () => fixedNow, latency: Duration.zero),
+        ),
+      ],
+    );
+    await tester.tap(find.text('Suchen'));
+    await settle(tester);
+    await tester.tap(find.byType(NearbyEntry));
+    await settle(tester);
+  }
+
+  testWidgets('In der Nähe erfüllt die Richtlinien (Einwilligung)', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await openNearby(tester);
+    await expectGuidelines(tester);
+    handle.dispose();
+  });
+
+  testWidgets('In der Nähe erfüllt die Richtlinien (Treffer, dunkel)', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await openNearby(
+      tester,
+      status: LocationPermission.granted,
+      prefs: {'settings.themeMode': 'dark'},
+    );
+    await expectGuidelines(tester);
+    expect(
+      find.bySemanticsLabel(RegExp('^Zürich HB, 90 m entfernt')),
+      findsOneWidget,
+    );
+    expect(
+      find.bySemanticsLabel('Radar: 1 Haltestelle in der Nähe'),
+      findsOneWidget,
+    );
+    handle.dispose();
+  });
+
+  for (final scale in [1.5, 2.0]) {
+    testWidgets('In der Nähe ohne Überlauf bei ${scale * 100}%', (
+      tester,
+    ) async {
+      await openNearby(tester, textScale: scale);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   for (final scale in [1.5, 2.0]) {
     testWidgets('kein Überlauf bei Textgrösse ${scale * 100}%', (tester) async {

@@ -69,6 +69,8 @@ jobs:
         run: dart run tool/coverage_gate.dart packages/ojp_client/coverage/lcov.info 95
 
       - name: Screenshots erzeugen
+        env:
+          TZ: Europe/Zurich
         run: |
           flutter test --tags screenshot --run-skipped --update-goldens
           pip install --quiet pillow

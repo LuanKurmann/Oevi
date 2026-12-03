@@ -67,7 +67,9 @@ extension OjpXmlElement on XmlElement {
     if (container == null) return null;
     final texts = container.childrenNamed('Text').toList();
     if (texts.isEmpty) return _clean(container.innerText);
-    final preferred = texts.where((t) => _langOf(t) == language);
+    final lang = language.toLowerCase();
+    // Manche Meldungen kommen mit `xml:lang="DE"` (gross geschrieben).
+    final preferred = texts.where((t) => _langOf(t)?.toLowerCase() == lang);
     return _clean((preferred.firstOrNull ?? texts.first).innerText);
   }
 }

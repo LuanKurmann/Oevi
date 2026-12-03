@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OJP xmlns:siri="http://www.siri.org.uk/siri" xmlns="http://www.vdv.de/ojp" version="2.0">
+  <OJPResponse>
+    <siri:ServiceDelivery>
+      <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+      <siri:ProducerRef>anonymisiert</siri:ProducerRef>
+      <OJPStopEventDelivery>
+        <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+        <siri:DefaultLanguage>de</siri:DefaultLanguage>
+        <CalcTime>22</CalcTime>
+        <StopEventResponseContext/>
+        <StopEventResult>
+          <Id>1</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:8492:0:806139</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Luzern Bahnhofquai</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">1</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T11:00:00Z</TimetabledTime>
+                </ServiceDeparture>
+                <Order>1</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100144:SKI-15</JourneyRef>
+              <PublicCode>3600</PublicCode>
+              <siri:LineRef>ojp:94360:0</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>water</PtMode>
+                <Name>
+                  <Text xml:lang="de">Schiff</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">BAT</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Schiff</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">BAT</Text>
+                </ShortName>
+                <ProductCategoryRef>10</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">3600</Text>
+              </PublishedServiceName>
+              <TrainNumber>15</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:8492:0:806139</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Luzern Bahnhofquai</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:185</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:8464</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Vitznau</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+        <StopEventResult>
+          <Id>2</Id>
+          <StopEvent>
+            <ThisCall>
+              <CallAtStop>
+                <siri:StopPointRef>ch:1:sloid:8492:0:929446</siri:StopPointRef>
+                <StopPointName>
+                  <Text xml:lang="de">Luzern Bahnhofquai</Text>
+                </StopPointName>
+                <NameSuffix>
+                  <Text xml:lang="de">PLATFORM_ACCESS_WITH_ASSISTANCE</Text>
+                </NameSuffix>
+                <PlannedQuay>
+                  <Text xml:lang="de">3</Text>
+                </PlannedQuay>
+                <ServiceDeparture>
+                  <TimetabledTime>2026-12-03T11:07:00Z</TimetabledTime>
+                </ServiceDeparture>
+                <Order>1</Order>
+              </CallAtStop>
+            </ThisCall>
+            <Service>
+              <OperatingDayRef>2026-12-03</OperatingDayRef>
+              <JourneyRef>ch:1:sjyid:100144:SKI-811</JourneyRef>
+              <PublicCode>3602</PublicCode>
+              <siri:LineRef>ojp:94360:2</siri:LineRef>
+              <siri:DirectionRef>H</siri:DirectionRef>
+              <Mode>
+                <PtMode>water</PtMode>
+                <Name>
+                  <Text xml:lang="de">Schiff</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">BAT</Text>
+                </ShortName>
+              </Mode>
+              <ProductCategory>
+                <Name>
+                  <Text xml:lang="de">Schiff</Text>
+                </Name>
+                <ShortName>
+                  <Text xml:lang="de">BAT</Text>
+                </ShortName>
+                <ProductCategoryRef>10</ProductCategoryRef>
+              </ProductCategory>
+              <PublishedServiceName>
+                <Text xml:lang="de">3602</Text>
+              </PublishedServiceName>
+              <TrainNumber>811</TrainNumber>
+              <OriginStopPointRef>ch:1:sloid:8492:0:929446</OriginStopPointRef>
+              <OriginText>
+                <Text xml:lang="de">Luzern Bahnhofquai</Text>
+              </OriginText>
+              <siri:OperatorRef>ojp:185</siri:OperatorRef>
+              <DestinationStopPointRef>ch:1:sloid:8489</DestinationStopPointRef>
+              <DestinationText>
+                <Text xml:lang="de">Kehrsiten-Bürgenstock</Text>
+              </DestinationText>
+            </Service>
+          </StopEvent>
+        </StopEventResult>
+      </OJPStopEventDelivery>
+    </siri:ServiceDelivery>
+  </OJPResponse>
+</OJP>

@@ -7,6 +7,7 @@ import 'package:oevi/features/disruptions/presentation/disruptions_screen.dart';
 import 'package:oevi/features/more/presentation/about_screen.dart';
 import 'package:oevi/features/more/presentation/more_screen.dart';
 import 'package:oevi/features/more/presentation/privacy_screen.dart';
+import 'package:oevi/features/nearby/presentation/nearby_screen.dart';
 import 'package:oevi/features/search/presentation/search_screen.dart';
 import 'package:oevi/features/settings/presentation/appearance_screen.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
@@ -34,7 +35,13 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: Routes.search,
                 builder: (_, _) => const SearchScreen(),
-                routes: [_stopRoute()],
+                routes: [
+                  _stopRoute(),
+                  GoRoute(
+                    path: 'naehe',
+                    builder: (_, _) => const NearbyScreen(),
+                  ),
+                ],
               ),
             ],
           ),

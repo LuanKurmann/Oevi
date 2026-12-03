@@ -111,7 +111,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Övi n’a pas besoin de compte et ne collecte aucune donnée d’utilisation. Favoris, historique de recherche, réglages et départs mis en cache restent uniquement sur cet appareil. Pour consulter l’horaire, les termes recherchés et les identifiants d’arrêts sont transmis à opentransportdata.swiss ; ton adresse IP est alors techniquement visible.';
+      'Övi n’a pas besoin de compte et ne collecte aucune donnée d’utilisation. Favoris, historique de recherche, réglages et départs mis en cache restent uniquement sur cet appareil. Pour consulter l’horaire, les termes recherchés et les identifiants d’arrêts sont transmis à opentransportdata.swiss ; ton adresse IP est alors techniquement visible. Övi n’utilise ta position que si tu ouvres « À proximité » et l’autorises, et seulement tant que l’app est ouverte. Elle est arrondie à environ 100 m avant l’envoi et n’est jamais enregistrée.';
 
   @override
   String get aboutDataSource => 'Données horaires : opentransportdata.swiss';
@@ -421,4 +421,103 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get demoBanner =>
       'Horaire de démo : Övi affiche des départs fictifs, car cette version n’a pas accès à l’API d’horaire.';
+
+  @override
+  String get nearbyTitle => 'À proximité';
+
+  @override
+  String get nearbyEntrySubtitle => 'Les arrêts autour de toi';
+
+  @override
+  String get nearbyIntroTitle => 'Qu’est-ce qui part près d’ici ?';
+
+  @override
+  String get nearbyIntroMessage =>
+      'Pour cela, Övi a besoin de ta position – seulement maintenant et seulement tant que l’app est ouverte. Elle est arrondie à environ 100 m avant d’être envoyée à l’horaire, et n’est enregistrée nulle part.';
+
+  @override
+  String get nearbyIntroAllow => 'Utiliser ma position';
+
+  @override
+  String get nearbyLocating => 'Övi regarde autour …';
+
+  @override
+  String get nearbyEmptyTitle => 'Aucun arrêt à l’horizon';
+
+  @override
+  String get nearbyEmptyMessage =>
+      'Même dans un rayon de 5 km, Övi n’a rien trouvé. Cherche plutôt l’arrêt par son nom.';
+
+  @override
+  String get nearbyDeniedTitle => 'Pas de position, pas de radar';
+
+  @override
+  String get nearbyDeniedMessage =>
+      'Sans ton autorisation, Övi ne trouve pas d’arrêts à proximité. La recherche par nom fonctionne bien sûr quand même.';
+
+  @override
+  String get nearbyDeniedForeverMessage =>
+      'L’accès à la position est désactivé. Tu peux l’autoriser dans les réglages – idéalement « uniquement pendant l’utilisation ».';
+
+  @override
+  String get nearbyAskAgain => 'Redemander';
+
+  @override
+  String get nearbyOpenSettings => 'Ouvrir les réglages';
+
+  @override
+  String get nearbyServiceOffTitle =>
+      'Le service de localisation est désactivé';
+
+  @override
+  String get nearbyServiceOffMessage =>
+      'Active le service de localisation et réessaie.';
+
+  @override
+  String get nearbyUnavailableTitle => 'Övi ne te trouve pas';
+
+  @override
+  String get nearbyUnavailableMessage =>
+      'Impossible de déterminer ta position pour le moment. À l’air libre, ça marche souvent mieux.';
+
+  @override
+  String get nearbyApproximate =>
+      'Position approximative : les distances peuvent être imprécises.';
+
+  @override
+  String nearbyDistanceMeters(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String nearbyDistanceKm(double km) {
+    final intl.NumberFormat kmNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kmString = kmNumberFormat.format(km);
+
+    return '$kmString km';
+  }
+
+  @override
+  String nearbyWalk(int minutes) {
+    return '$minutes min à pied';
+  }
+
+  @override
+  String nearbyStopSemantics(String name, String distance, String walk) {
+    return '$name, à $distance, $walk';
+  }
+
+  @override
+  String nearbyRadarSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Radar : $count arrêts à proximité',
+      one: 'Radar : 1 arrêt à proximité',
+      zero: 'Radar : aucun arrêt trouvé',
+    );
+    return '$_temp0';
+  }
 }

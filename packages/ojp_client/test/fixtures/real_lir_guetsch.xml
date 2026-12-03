@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OJP xmlns:siri="http://www.siri.org.uk/siri" xmlns="http://www.vdv.de/ojp" version="2.0">
+  <OJPResponse>
+    <siri:ServiceDelivery>
+      <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+      <siri:ProducerRef>anonymisiert</siri:ProducerRef>
+      <OJPLocationInformationDelivery>
+        <siri:ResponseTimestamp>2026-12-03T11:54:00+01:00</siri:ResponseTimestamp>
+        <siri:DefaultLanguage>de</siri:DefaultLanguage>
+        <CalcTime>10</CalcTime>
+        <PlaceResult>
+          <Place>
+            <StopPlace>
+              <StopPlaceRef>ch:1:sloid:95621</StopPlaceRef>
+              <StopPlaceName>
+                <Text xml:lang="de">Lenk, Gütsch</Text>
+              </StopPlaceName>
+              <PrivateCode>
+                <System>EFA</System>
+                <Value>168251</Value>
+              </PrivateCode>
+              <TopographicPlaceRef>23006792:2</TopographicPlaceRef>
+            </StopPlace>
+            <Name>
+              <Text xml:lang="de">Lenk, Gütsch (Lenk im Simmental)</Text>
+            </Name>
+            <GeoPosition>
+              <siri:Longitude>7.44937</siri:Longitude>
+              <siri:Latitude>46.46886</siri:Latitude>
+            </GeoPosition>
+            <Mode>
+              <PtMode>bus</PtMode>
+              <siri:BusSubmode>localBus</siri:BusSubmode>
+            </Mode>
+          </Place>
+          <Complete>true</Complete>
+          <Probability>0.767</Probability>
+        </PlaceResult>
+        <PlaceResult>
+          <Place>
+            <StopPlace>
+              <StopPlaceRef>ch:1:sloid:89793</StopPlaceRef>
+              <StopPlaceName>
+                <Text xml:lang="de">Luzern, Gütsch</Text>
+              </StopPlaceName>
+              <PrivateCode>
+                <System>EFA</System>
+                <Value>163271</Value>
+              </PrivateCode>
+              <TopographicPlaceRef>23012061:4</TopographicPlaceRef>
+            </StopPlace>
+            <Name>
+              <Text xml:lang="de">Luzern, Gütsch (Luzern)</Text>
+            </Name>
+            <GeoPosition>
+              <siri:Longitude>8.29622</siri:Longitude>
+              <siri:Latitude>47.05258</siri:Latitude>
+            </GeoPosition>
+            <Mode>
+              <PtMode>bus</PtMode>
+              <siri:BusSubmode>localBus</siri:BusSubmode>
+            </Mode>
+          </Place>
+          <Complete>true</Complete>
+          <Probability>0.762</Probability>
+        </PlaceResult>
+        <PlaceResult>
+          <Place>
+            <StopPlace>
+              <StopPlaceRef>ch:1:sloid:30358</StopPlaceRef>
+              <StopPlaceName>
+                <Text xml:lang="de">Luzern, Château Gütsch</Text>
+              </StopPlaceName>
+              <PrivateCode>
+                <System>EFA</System>
+                <Value>149174</Value>
+              </PrivateCode>
+              <TopographicPlaceRef>23012061:4</TopographicPlaceRef>
+            </StopPlace>
+            <Name>
+              <Text xml:lang="de">Luzern, Château Gütsch (Luzern)</Text>
+            </Name>
+            <GeoPosition>
+              <siri:Longitude>8.29509</siri:Longitude>
+              <siri:Latitude>47.05123</siri:Latitude>
+            </GeoPosition>
+            <Mode>
+              <PtMode>telecabin</PtMode>
+              <siri:FunicularSubmode>funicular</siri:FunicularSubmode>
+            </Mode>
+          </Place>
+          <Complete>true</Complete>
+          <Probability>0.748</Probability>
+        </PlaceResult>
+      </OJPLocationInformationDelivery>
+    </siri:ServiceDelivery>
+  </OJPResponse>
+</OJP>
