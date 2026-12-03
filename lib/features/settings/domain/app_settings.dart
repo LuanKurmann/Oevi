@@ -14,6 +14,7 @@ final class AppSettings {
     this.accent = OeviAccent.fallback,
     this.themeMode = AppThemeMode.system,
     this.languageCode,
+    this.liveWeather = true,
   });
 
   /// Akzentfarbe (färbt auch Övi).
@@ -25,14 +26,20 @@ final class AppSettings {
   /// Gewählte Sprache, `null` = Systemsprache.
   final String? languageCode;
 
+  /// Echtes Wetter für die erste Lieblingshaltestelle abfragen. Aus →
+  /// keine einzige Wetter-Abfrage, die Övi-Welt folgt der Jahreszeit.
+  final bool liveWeather;
+
   AppSettings copyWith({
     OeviAccent? accent,
     AppThemeMode? themeMode,
     String? Function()? languageCode,
+    bool? liveWeather,
   }) => AppSettings(
     accent: accent ?? this.accent,
     themeMode: themeMode ?? this.themeMode,
     languageCode: languageCode != null ? languageCode() : this.languageCode,
+    liveWeather: liveWeather ?? this.liveWeather,
   );
 
   @override
@@ -40,8 +47,9 @@ final class AppSettings {
       other is AppSettings &&
       other.accent == accent &&
       other.themeMode == themeMode &&
-      other.languageCode == languageCode;
+      other.languageCode == languageCode &&
+      other.liveWeather == liveWeather;
 
   @override
-  int get hashCode => Object.hash(accent, themeMode, languageCode);
+  int get hashCode => Object.hash(accent, themeMode, languageCode, liveWeather);
 }

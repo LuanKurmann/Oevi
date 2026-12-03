@@ -113,6 +113,15 @@ class AppearanceScreen extends ConsumerWidget {
           ),
           const SizedBox(height: OeviSpacing.xxl),
           Text(l10n.appearanceWeatherTitle, style: text.titleLarge),
+          const SizedBox(height: OeviSpacing.xs),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            secondary: const Icon(Icons.cloud_sync_rounded),
+            title: Text(l10n.appearanceLiveWeather),
+            subtitle: Text(l10n.appearanceLiveWeatherHint),
+            value: settings.liveWeather,
+            onChanged: (on) => controller.setLiveWeather(enabled: on),
+          ),
           const SizedBox(height: OeviSpacing.sm),
           Text(l10n.appearanceWeatherHint, style: text.bodyMedium),
           const SizedBox(height: OeviSpacing.md),
@@ -127,7 +136,7 @@ class AppearanceScreen extends ConsumerWidget {
               ),
               for (final w in WeatherCondition.values)
                 ChoiceChip(
-                  avatar: Icon(_weatherIcon(w), size: 18),
+                  avatar: Icon(weatherIcon(w), size: 18),
                   label: Text(weatherLabel(l10n, w)),
                   selected: weatherPreview == w,
                   onSelected: (_) => weather.select(w),
@@ -139,15 +148,6 @@ class AppearanceScreen extends ConsumerWidget {
     );
   }
 }
-
-IconData _weatherIcon(WeatherCondition w) => switch (w) {
-  WeatherCondition.clear => Icons.wb_sunny_rounded,
-  WeatherCondition.cloudy => Icons.cloud_rounded,
-  WeatherCondition.fog => Icons.foggy,
-  WeatherCondition.rain => Icons.water_drop_rounded,
-  WeatherCondition.thunderstorm => Icons.thunderstorm_rounded,
-  WeatherCondition.snow => Icons.ac_unit_rounded,
-};
 
 class _MascotPreview extends StatelessWidget {
   const new({required this.accent, required this.label});

@@ -13,6 +13,7 @@ import 'package:oevi/features/favorites/domain/favorite.dart';
 import 'package:oevi/features/nearby/application/nearby_controller.dart';
 import 'package:oevi/features/nearby/domain/location.dart';
 import 'package:oevi/features/nearby/presentation/nearby_entry.dart';
+import 'package:oevi/features/oevi_world/domain/weather.dart';
 import 'package:oevi/features/stops/domain/geo_point.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/transit/application/transit_providers.dart';
@@ -22,6 +23,7 @@ import 'package:ojp_client/ojp_client.dart';
 
 import '../app/appearance_test.dart' show openAppearance;
 import '../helpers/fake_location.dart';
+import '../helpers/fake_weather.dart';
 import '../helpers/pump_app.dart';
 
 /// Liefert echte, aufgezeichnete Antworten von opentransportdata.swiss
@@ -316,5 +318,40 @@ void main() {
       );
       await shot('19_echt_tafel_vitznau');
     });
+  });
+
+  testWidgets('20 Heute mit echtem Wetter (Regen)', (tester) async {
+    await pumpOeviApp(
+      tester,
+      size: size,
+      devicePixelRatio: dpr,
+      now: DateTime(2026, 12, 3, 7, 42),
+      prefs: favoritePrefs([
+        Favorite(
+          stop: demoStop('Bern, Zytglogge'),
+          label: 'Zuhause',
+          emoji: '🏠',
+        ),
+        Favorite(stop: demoStop('Zürich HB'), label: 'Büro', emoji: '💼'),
+      ]),
+      weather: FakeWeatherSource(
+        weather: (condition: WeatherCondition.rain, temperature: 6.6),
+      ),
+    );
+    await shot('20_heute_echtes_wetter_regen');
+  });
+
+  testWidgets('21 Darstellung: Schalter echtes Wetter', (tester) async {
+    await pumpOeviApp(tester, size: size, devicePixelRatio: dpr);
+    await openAppearance(tester);
+    final toggle = find.widgetWithText(SwitchListTile, 'Echtes Wetter');
+    await tester.scrollUntilVisible(
+      toggle,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -120));
+    await settle(tester);
+    await shot('21_darstellung_echtes_wetter');
   });
 }

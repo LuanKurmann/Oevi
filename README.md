@@ -31,6 +31,7 @@ Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss).
   <img src="docs/screenshots/16_echt_in_der_naehe_bellevue.png" width="200" alt="In der Nähe mit Radar (echte Daten)">
   <img src="docs/screenshots/17_echt_tafel_zuerich_hb.png" width="200" alt="Abfahrtstafel Zürich HB (echte Daten)">
   <img src="docs/screenshots/19_echt_tafel_vitznau.png" width="200" alt="Schiff und Zahnradbahn in Vitznau (echte Daten)">
+  <img src="docs/screenshots/20_heute_echtes_wetter_regen.png" width="200" alt="Heute mit echtem Wetter (Regen)">
   <img src="docs/screenshots/02_heute_nacht_dunkel.png" width="200" alt="Heute, Nacht, dunkel">
   <img src="docs/screenshots/07_darstellung.png" width="200" alt="Darstellung">
 </p>

@@ -47,7 +47,7 @@
     }
   },
   "privacyTitle": "Tes données restent chez toi",
-  "privacyBody": "Övi n’a pas besoin de compte et ne collecte aucune donnée d’utilisation. Favoris, historique de recherche, réglages et départs mis en cache restent uniquement sur cet appareil. Pour consulter l’horaire, les termes recherchés et les identifiants d’arrêts sont transmis à opentransportdata.swiss ; ton adresse IP est alors techniquement visible. Övi n’utilise ta position que si tu ouvres « À proximité » et l’autorises, et seulement tant que l’app est ouverte. Elle est arrondie à environ 100 m avant l’envoi et n’est jamais enregistrée.",
+  "privacyBody": "Övi n’a pas besoin de compte et ne collecte aucune donnée d’utilisation. Favoris, historique de recherche, réglages et départs mis en cache restent uniquement sur cet appareil. Pour consulter l’horaire, les termes recherchés et les identifiants d’arrêts sont transmis à opentransportdata.swiss ; ton adresse IP est alors techniquement visible. Övi n’utilise ta position que si tu ouvres « À proximité » et l’autorises, et seulement tant que l’app est ouverte. Elle est arrondie à environ 100 m avant l’envoi et n’est jamais enregistrée. Pour la météo du monde d’Övi, Övi interroge Open-Meteo au plus une fois par heure sur la météo à ton premier arrêt favori, arrondi à environ 1 km. Tu peux le désactiver sous Apparence.",
   "aboutDataSource": "Données horaires : opentransportdata.swiss",
   "aboutUnofficial": "Övi n'est pas une application officielle d'une entreprise de transport.",
   "aboutLicenses": "Licences open source",
@@ -61,7 +61,7 @@
     }
   },
   "appearanceWeatherTitle": "Le temps dans le monde d’Övi",
-  "appearanceWeatherHint": "Pour l’instant, le temps suit la saison. Ici, tu peux essayer chaque météo – jusqu’au prochain démarrage de l’app.",
+  "appearanceWeatherHint": "Sans favori ou si désactivé, la météo suit la saison. Pour essayer, tu peux choisir ici n’importe quelle météo – jusqu’au prochain démarrage de l’app.",
   "weatherAuto": "Automatique",
   "weatherClear": "Ensoleillé",
   "weatherCloudy": "Nuageux",
@@ -163,5 +163,11 @@
   "nearbyDistanceKm": "{km} km",
   "nearbyWalk": "{minutes} min à pied",
   "nearbyStopSemantics": "{name}, à {distance}, {walk}",
-  "nearbyRadarSemantics": "{count, plural, =0{Radar : aucun arrêt trouvé} =1{Radar : 1 arrêt à proximité} other{Radar : {count} arrêts à proximité}}"
+  "nearbyRadarSemantics": "{count, plural, =0{Radar : aucun arrêt trouvé} =1{Radar : 1 arrêt à proximité} other{Radar : {count} arrêts à proximité}}",
+  "weatherTemperature": "{temp}°",
+  "weatherBadgeSemantics": "Météo à {place} : {condition}, {temp} degrés",
+  "weatherBadgeSemanticsNoTemp": "Météo à {place} : {condition}",
+  "appearanceLiveWeather": "Météo réelle",
+  "appearanceLiveWeatherHint": "Toutes les heures pour ton premier arrêt favori, arrondi à environ 1 km.",
+  "aboutWeatherSource": "Données météo : Open-Meteo.com (CC BY 4.0), avec les modèles de MétéoSuisse"
 }

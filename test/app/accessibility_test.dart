@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:oevi/features/favorites/domain/favorite.dart';
 
 import 'package:oevi/features/nearby/application/nearby_controller.dart';
 import 'package:oevi/features/nearby/domain/location.dart';
@@ -8,6 +9,7 @@ import 'package:oevi/features/transit/application/transit_providers.dart';
 import 'package:oevi/features/transit/data/demo_transit_gateway.dart';
 
 import '../helpers/fake_location.dart';
+import '../helpers/fake_weather.dart';
 import '../helpers/pump_app.dart';
 import 'appearance_test.dart' show openAppearance;
 
@@ -30,6 +32,19 @@ void main() {
   testWidgets('Heute erfüllt die Richtlinien im Dunkelmodus', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpOeviApp(tester, prefs: {'settings.themeMode': 'dark'});
+    await expectGuidelines(tester);
+    handle.dispose();
+  });
+
+  testWidgets('Heute mit echtem Wetter erfüllt die Richtlinien', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await pumpOeviApp(
+      tester,
+      prefs: favoritePrefs([Favorite(stop: demoStop('Bern'))]),
+      weather: FakeWeatherSource(weather: cloudy4),
+    );
     await expectGuidelines(tester);
     handle.dispose();
   });

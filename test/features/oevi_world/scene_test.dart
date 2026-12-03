@@ -4,6 +4,7 @@ import 'package:oevi/core/providers.dart';
 import 'package:oevi/features/oevi_world/application/scene_provider.dart';
 import 'package:oevi/features/oevi_world/domain/scene.dart';
 import 'package:oevi/features/oevi_world/domain/weather.dart';
+import 'package:oevi/features/weather/application/weather_providers.dart';
 
 void main() {
   group('resolveScene – Tageszeit', () {
@@ -109,6 +110,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         clockProvider.overrideWithValue(() => DateTime(2026, 1, 10, 23)),
+        weatherPositionProvider.overrideWithValue(null),
       ],
     );
     addTearDown(container.dispose);
@@ -126,6 +128,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         clockProvider.overrideWithValue(() => DateTime(2026, 7, 10, 12)),
+        weatherPositionProvider.overrideWithValue(null),
       ],
     );
     addTearDown(container.dispose);

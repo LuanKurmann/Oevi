@@ -47,7 +47,7 @@
     }
   },
   "privacyTitle": "Your data stays with you",
-  "privacyBody": "Övi needs no account and collects no usage data. Favourites, search history, settings and cached departures stay on this device only. For timetable requests, search terms and stop identifiers are sent to opentransportdata.swiss; your IP address is technically visible in the process. Övi only uses your location when you open “Nearby” and allow it, and only while the app is open. It is rounded to about 100 m before sending and never stored.",
+  "privacyBody": "Övi needs no account and collects no usage data. Favourites, search history, settings and cached departures stay on this device only. For timetable requests, search terms and stop identifiers are sent to opentransportdata.swiss; your IP address is technically visible in the process. Övi only uses your location when you open “Nearby” and allow it, and only while the app is open. It is rounded to about 100 m before sending and never stored. For the weather in Övi’s world, Övi asks Open-Meteo at most once an hour for the weather at your first favourite stop, rounded to about 1 km. You can turn this off under Appearance.",
   "aboutDataSource": "Timetable data: opentransportdata.swiss",
   "aboutUnofficial": "Övi is not an official app of any transport company.",
   "aboutLicenses": "Open-source licences",
@@ -61,7 +61,7 @@
     }
   },
   "appearanceWeatherTitle": "Weather in Övi’s world",
-  "appearanceWeatherHint": "For now the weather follows the season. Try any weather here – until the app restarts.",
+  "appearanceWeatherHint": "Without favourites or when off, the weather follows the season. To try it out, pick any weather here – until the app restarts.",
   "weatherAuto": "Automatic",
   "weatherClear": "Sunny",
   "weatherCloudy": "Cloudy",
@@ -163,5 +163,11 @@
   "nearbyDistanceKm": "{km} km",
   "nearbyWalk": "{minutes} min walk",
   "nearbyStopSemantics": "{name}, {distance} away, {walk}",
-  "nearbyRadarSemantics": "{count, plural, =0{Radar: no stops found} =1{Radar: 1 stop nearby} other{Radar: {count} stops nearby}}"
+  "nearbyRadarSemantics": "{count, plural, =0{Radar: no stops found} =1{Radar: 1 stop nearby} other{Radar: {count} stops nearby}}",
+  "weatherTemperature": "{temp}°",
+  "weatherBadgeSemantics": "Weather at {place}: {condition}, {temp} degrees",
+  "weatherBadgeSemanticsNoTemp": "Weather at {place}: {condition}",
+  "appearanceLiveWeather": "Real weather",
+  "appearanceLiveWeatherHint": "Hourly for your first favourite stop, rounded to about 1 km.",
+  "aboutWeatherSource": "Weather data: Open-Meteo.com (CC BY 4.0), using MeteoSwiss models"
 }

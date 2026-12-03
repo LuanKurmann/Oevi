@@ -111,7 +111,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Övi n’a pas besoin de compte et ne collecte aucune donnée d’utilisation. Favoris, historique de recherche, réglages et départs mis en cache restent uniquement sur cet appareil. Pour consulter l’horaire, les termes recherchés et les identifiants d’arrêts sont transmis à opentransportdata.swiss ; ton adresse IP est alors techniquement visible. Övi n’utilise ta position que si tu ouvres « À proximité » et l’autorises, et seulement tant que l’app est ouverte. Elle est arrondie à environ 100 m avant l’envoi et n’est jamais enregistrée.';
+      'Övi n’a pas besoin de compte et ne collecte aucune donnée d’utilisation. Favoris, historique de recherche, réglages et départs mis en cache restent uniquement sur cet appareil. Pour consulter l’horaire, les termes recherchés et les identifiants d’arrêts sont transmis à opentransportdata.swiss ; ton adresse IP est alors techniquement visible. Övi n’utilise ta position que si tu ouvres « À proximité » et l’autorises, et seulement tant que l’app est ouverte. Elle est arrondie à environ 100 m avant l’envoi et n’est jamais enregistrée. Pour la météo du monde d’Övi, Övi interroge Open-Meteo au plus une fois par heure sur la météo à ton premier arrêt favori, arrondi à environ 1 km. Tu peux le désactiver sous Apparence.';
 
   @override
   String get aboutDataSource => 'Données horaires : opentransportdata.swiss';
@@ -133,7 +133,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get appearanceWeatherHint =>
-      'Pour l’instant, le temps suit la saison. Ici, tu peux essayer chaque météo – jusqu’au prochain démarrage de l’app.';
+      'Sans favori ou si désactivé, la météo suit la saison. Pour essayer, tu peux choisir ici n’importe quelle météo – jusqu’au prochain démarrage de l’app.';
 
   @override
   String get weatherAuto => 'Automatique';
@@ -520,4 +520,30 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String weatherTemperature(int temp) {
+    return '$temp°';
+  }
+
+  @override
+  String weatherBadgeSemantics(String condition, int temp, String place) {
+    return 'Météo à $place : $condition, $temp degrés';
+  }
+
+  @override
+  String weatherBadgeSemanticsNoTemp(String condition, String place) {
+    return 'Météo à $place : $condition';
+  }
+
+  @override
+  String get appearanceLiveWeather => 'Météo réelle';
+
+  @override
+  String get appearanceLiveWeatherHint =>
+      'Toutes les heures pour ton premier arrêt favori, arrondi à environ 1 km.';
+
+  @override
+  String get aboutWeatherSource =>
+      'Données météo : Open-Meteo.com (CC BY 4.0), avec les modèles de MétéoSuisse';
 }

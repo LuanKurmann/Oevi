@@ -2,9 +2,8 @@ import 'package:oevi/features/oevi_world/domain/scene.dart';
 
 /// Wetterlage der Övi-Welt.
 ///
-/// Vorerst aus der Jahreszeit abgeleitet (oder per Vorschau gewählt). Nach
-/// Phase 1 kommt sie aus echten Wetterdaten für die erste
-/// Lieblingshaltestelle.
+/// Kommt aus echten Wetterdaten für die erste Lieblingshaltestelle
+/// (`liveWeatherProvider`), sonst aus der Jahreszeit oder der Vorschau.
 enum WeatherCondition {
   clear,
   cloudy,

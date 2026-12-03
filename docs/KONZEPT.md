@@ -300,9 +300,9 @@ Die Szenen-Logik ist von der Darstellung getrennt: `SceneResolver` und `MascotMo
 
 #### 4.2.10 Wetter-Datenquelle
 
-- **Quelle:** Offene Daten von MeteoSchweiz (OGD), alternativ Open-Meteo (EU-Hosting, kein Key)
-- **Datenschutz:** abgefragt für die **Koordinaten der Favoriten-Haltestellen**, nicht für den GPS-Standort, auf ~1 km gerundet. Kein Wetter, wenn keine Favoriten bestehen (dann „neutrales“ Wetter)
-- **Häufigkeit:** max. alle 30 min, gecacht, auch für Widgets
+- **Quelle:** Open-Meteo (kein Key, CC BY 4.0, für die Schweiz mit MeteoSchweiz-Modellen); MeteoSchweiz OGD geprüft, aber für eine App zu schwer (ADR 0008)
+- **Datenschutz:** abgefragt für die **Koordinaten der ersten Favoriten-Haltestelle**, nicht für den GPS-Standort, auf ~1 km gerundet. Kein Wetter, wenn keine Favoriten bestehen (dann Wetter nach Jahreszeit)
+- **Häufigkeit:** max. stündlich, gecacht, ohne Netz bis 6 h alter Stand
 - **Abschaltbar:** „Wetter im Header“ in den Einstellungen deaktivierbar → keine Wetter-Abfragen
 - Wetter ist **nur Stimmung**, keine Wettervorhersage-Funktion
 

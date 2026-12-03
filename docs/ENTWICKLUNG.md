@@ -68,6 +68,14 @@ Services (ADR 0007). Berechtigungstexte: Android erklärt in der App
 `ios/Runner/<sprache>.lproj/InfoPlist.strings`. In Tests ersetzt
 `FakeLocationSource` (`test/helpers/fake_location.dart`) den Kanal.
 
+## Wetter
+
+Echtes Wetter kommt von Open-Meteo (ADR 0008) für die erste
+Lieblingshaltestelle, auf ≈ 1 km gerundet und höchstens stündlich.
+`pumpOeviApp` setzt in Tests immer eine `FakeWeatherSource`
+(`test/helpers/fake_weather.dart`) ein; eigenes Wetter über den Parameter
+`weather:`.
+
 ## Echte Fahrplandaten prüfen
 
 Mit Key lassen sich Anfragen von Hand gegen die API schicken, z. B. mit

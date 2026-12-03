@@ -43,6 +43,8 @@ class AboutScreen extends StatelessWidget {
           const SizedBox(height: OeviSpacing.xl),
           Text(l10n.aboutDataSource, style: text.bodyLarge),
           const SizedBox(height: OeviSpacing.sm),
+          Text(l10n.aboutWeatherSource, style: text.bodyLarge),
+          const SizedBox(height: OeviSpacing.sm),
           Text(l10n.aboutUnofficial, style: text.bodyLarge),
           const SizedBox(height: OeviSpacing.xl),
           OutlinedButton.icon(

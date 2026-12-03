@@ -25,6 +25,10 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setThemeMode(AppThemeMode mode) =>
       _update(state.copyWith(themeMode: mode));
 
+  /// Echtes Wetter ein- oder ausschalten.
+  Future<void> setLiveWeather({required bool enabled}) =>
+      _update(state.copyWith(liveWeather: enabled));
+
   /// [code] `null` = Systemsprache. Nicht unterstützte Sprachen werden
   /// ignoriert.
   Future<void> setLanguage(String? code) async {

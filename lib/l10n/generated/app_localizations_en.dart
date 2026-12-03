@@ -110,7 +110,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Övi needs no account and collects no usage data. Favourites, search history, settings and cached departures stay on this device only. For timetable requests, search terms and stop identifiers are sent to opentransportdata.swiss; your IP address is technically visible in the process. Övi only uses your location when you open “Nearby” and allow it, and only while the app is open. It is rounded to about 100 m before sending and never stored.';
+      'Övi needs no account and collects no usage data. Favourites, search history, settings and cached departures stay on this device only. For timetable requests, search terms and stop identifiers are sent to opentransportdata.swiss; your IP address is technically visible in the process. Övi only uses your location when you open “Nearby” and allow it, and only while the app is open. It is rounded to about 100 m before sending and never stored. For the weather in Övi’s world, Övi asks Open-Meteo at most once an hour for the weather at your first favourite stop, rounded to about 1 km. You can turn this off under Appearance.';
 
   @override
   String get aboutDataSource => 'Timetable data: opentransportdata.swiss';
@@ -132,7 +132,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearanceWeatherHint =>
-      'For now the weather follows the season. Try any weather here – until the app restarts.';
+      'Without favourites or when off, the weather follows the season. To try it out, pick any weather here – until the app restarts.';
 
   @override
   String get weatherAuto => 'Automatic';
@@ -517,4 +517,30 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String weatherTemperature(int temp) {
+    return '$temp°';
+  }
+
+  @override
+  String weatherBadgeSemantics(String condition, int temp, String place) {
+    return 'Weather at $place: $condition, $temp degrees';
+  }
+
+  @override
+  String weatherBadgeSemanticsNoTemp(String condition, String place) {
+    return 'Weather at $place: $condition';
+  }
+
+  @override
+  String get appearanceLiveWeather => 'Real weather';
+
+  @override
+  String get appearanceLiveWeatherHint =>
+      'Hourly for your first favourite stop, rounded to about 1 km.';
+
+  @override
+  String get aboutWeatherSource =>
+      'Weather data: Open-Meteo.com (CC BY 4.0), using MeteoSwiss models';
 }

@@ -14,6 +14,7 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
   static const accentKey = 'settings.accent';
   static const themeModeKey = 'settings.themeMode';
   static const languageKey = 'settings.language';
+  static const liveWeatherKey = 'settings.liveWeather';
 
   @override
   AppSettings load() {
@@ -25,6 +26,7 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
         orElse: () => AppThemeMode.system,
       ),
       languageCode: supportedLanguageCodes.contains(language) ? language : null,
+      liveWeather: _prefs.getBool(liveWeatherKey) ?? true,
     );
   }
 
@@ -32,6 +34,7 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
   Future<void> save(AppSettings settings) async {
     await _prefs.setString(accentKey, settings.accent.id);
     await _prefs.setString(themeModeKey, settings.themeMode.name);
+    await _prefs.setBool(liveWeatherKey, settings.liveWeather);
     final language = settings.languageCode;
     if (language == null) {
       await _prefs.remove(languageKey);
@@ -45,5 +48,6 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
     await _prefs.remove(accentKey);
     await _prefs.remove(themeModeKey);
     await _prefs.remove(languageKey);
+    await _prefs.remove(liveWeatherKey);
   }
 }

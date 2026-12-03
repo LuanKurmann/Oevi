@@ -291,7 +291,7 @@ abstract class AppLocalizations {
   /// Kurzfassung Datenschutz
   ///
   /// In de, this message translates to:
-  /// **'Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar. Den Standort nutzt Övi nur, wenn du «In der Nähe» öffnest und es erlaubst, und nur, solange die App offen ist. Er wird vor dem Senden auf rund 100 m gerundet und nie gespeichert.'**
+  /// **'Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar. Den Standort nutzt Övi nur, wenn du «In der Nähe» öffnest und es erlaubst, und nur, solange die App offen ist. Er wird vor dem Senden auf rund 100 m gerundet und nie gespeichert. Für das Wetter der Övi-Welt fragt Övi höchstens stündlich Open-Meteo nach dem Wetter bei deiner ersten Lieblingshaltestelle, auf rund 1 km gerundet. Das lässt sich unter Darstellung ausschalten.'**
   String get privacyBody;
 
   /// Hinweis auf die Datenquelle
@@ -327,7 +327,7 @@ abstract class AppLocalizations {
   /// Hinweis unter der Wetter-Vorschau
   ///
   /// In de, this message translates to:
-  /// **'Vorerst passt das Wetter zur Jahreszeit. Hier kannst du jedes Wetter ausprobieren – bis zum nächsten Start der App.'**
+  /// **'Ohne Favoriten oder ausgeschaltet folgt das Wetter der Jahreszeit. Zum Ausprobieren kannst du hier jedes Wetter wählen – bis zum nächsten Start der App.'**
   String get appearanceWeatherHint;
 
   /// Wetter-Vorschau: automatisch
@@ -941,6 +941,42 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'{count, plural, =0{Radar: keine Haltestelle gefunden} =1{Radar: 1 Haltestelle in der Nähe} other{Radar: {count} Haltestellen in der Nähe}}'**
   String nearbyRadarSemantics(int count);
+
+  /// Temperatur kurz
+  ///
+  /// In de, this message translates to:
+  /// **'{temp}°'**
+  String weatherTemperature(int temp);
+
+  /// Screenreader: Wetter-Plakette
+  ///
+  /// In de, this message translates to:
+  /// **'Wetter bei {place}: {condition}, {temp} Grad'**
+  String weatherBadgeSemantics(String condition, int temp, String place);
+
+  /// Screenreader: Wetter-Plakette ohne Temperatur
+  ///
+  /// In de, this message translates to:
+  /// **'Wetter bei {place}: {condition}'**
+  String weatherBadgeSemanticsNoTemp(String condition, String place);
+
+  /// Schalter: echtes Wetter
+  ///
+  /// In de, this message translates to:
+  /// **'Echtes Wetter'**
+  String get appearanceLiveWeather;
+
+  /// Schalter: Erklärung
+  ///
+  /// In de, this message translates to:
+  /// **'Stündlich für deine erste Lieblingshaltestelle, auf rund 1 km gerundet.'**
+  String get appearanceLiveWeatherHint;
+
+  /// Quellenangabe Wetter (CC BY 4.0)
+  ///
+  /// In de, this message translates to:
+  /// **'Wetterdaten: Open-Meteo.com (CC BY 4.0), mit Modellen von MeteoSchweiz'**
+  String get aboutWeatherSource;
 }
 
 class _AppLocalizationsDelegate

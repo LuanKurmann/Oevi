@@ -11,7 +11,11 @@ import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/transit/application/transit_providers.dart';
 import 'package:oevi/features/transit/data/demo_transit_gateway.dart';
 import 'package:oevi/features/transit/data/shared_prefs_stores.dart';
+import 'package:oevi/features/weather/application/weather_providers.dart';
+import 'package:oevi/features/weather/domain/weather_source.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'fake_weather.dart';
 
 /// Fester Zeitpunkt für Tests: Sommer, mitten am Tag.
 final fixedNow = DateTime(2026, 7, 14, 10, 30);
@@ -34,6 +38,7 @@ Future<ProviderContainer> pumpOeviApp(
   double textScale = 1,
   double? devicePixelRatio,
   List<Override> overrides = const [],
+  WeatherSource? weather,
 }) async {
   disableAnimations(tester);
   if (devicePixelRatio != null) tester.view.devicePixelRatio = devicePixelRatio;
@@ -51,6 +56,8 @@ Future<ProviderContainer> pumpOeviApp(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(sharedPrefs),
       clockProvider.overrideWithValue(() => now ?? fixedNow),
+      // Tests fragen nie das echte Wetter ab.
+      weatherSourceProvider.overrideWithValue(weather ?? FakeWeatherSource()),
       // Demo-Fahrplan ohne künstliche Wartezeit (ausser der Test setzt
       // einen eigenen Fahrplan).
       if (overrides.isEmpty)

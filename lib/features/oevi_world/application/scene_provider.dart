@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:oevi/core/providers.dart';
 import 'package:oevi/features/oevi_world/domain/scene.dart';
 import 'package:oevi/features/oevi_world/domain/weather.dart';
+import 'package:oevi/features/weather/application/weather_providers.dart';
 
 /// Wetter-Vorschau aus den Einstellungen: `null` = automatisch.
 ///
@@ -19,10 +20,13 @@ class WeatherPreview extends Notifier<WeatherCondition?> {
   void select(WeatherCondition? weather) => state = weather;
 }
 
-/// Aktuelle Szene der Övi-Welt (aus der lokalen Uhrzeit, Wetter aus der
-/// Jahreszeit oder der Vorschau).
+/// Aktuelle Szene der Övi-Welt: Tageszeit aus der lokalen Uhrzeit, Wetter
+/// aus der Vorschau, sonst echt (erste Lieblingshaltestelle), sonst aus der
+/// Jahreszeit.
 final sceneProvider = Provider<SceneState>((ref) {
   final scene = resolveScene(ref.watch(clockProvider)().toLocal());
-  final preview = ref.watch(weatherPreviewProvider);
-  return preview == null ? scene : scene.withWeather(preview);
+  final weather =
+      ref.watch(weatherPreviewProvider) ??
+      ref.watch(liveWeatherProvider).value?.condition;
+  return weather == null ? scene : scene.withWeather(weather);
 });
