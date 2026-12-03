@@ -44,7 +44,7 @@ ein Blick aufs Widget, und du weisst Bescheid.
 | API-Key | Zum Start obfuskiert in der App, später über einen Proxy (z. B. Cloudflare Worker) |
 | Benachrichtigungen | Lokal, auf Basis von Pendel-Routinen (Zeitfenster) |
 | Sprachen | DE, FR, IT, EN |
-| Design | Modern & verspielt, Material 3 als Basis, eigene Illustrationen, Rive/Lottie-Animationen |
+| Design | Modern, verspielt & lebendig: Swiss-Pastell-Illustrationen, Maskottchen „Övi“, animierte Szenen (Tageszeit, Wetter, Saison), animierte Piktogramme, Haptik statt Ton |
 | Telemetrie | Keine (kein Analytics, kein Crash-Reporting) |
 | Standort | Optional, nur nach Einwilligung, nur während der Nutzung, nie gespeichert |
 | Barrierefreiheit | WCAG 2.2 AA |
@@ -140,22 +140,171 @@ ein Blick aufs Widget, und du weisst Bescheid.
 - **Typografie:** eine gut lesbare Sans mit tabellarischen Ziffern für Zeiten (z. B. *Inter* oder *Manrope*, lokal gebündelt, keine Google-Fonts-Abrufe zur Laufzeit)
 - **Dark Mode:** von Anfang an vollwertig, nicht nur invertiert
 
-### 4.2 Verspieltheit (gezielt, nicht störend)
+### 4.2 Lebendigkeit: Die App „lebt“
 
-| Element | Umsetzung |
+Övi soll sich anfühlen wie eine kleine, lebendige Schweizer Welt: Es ist Morgen oder Nacht, es schneit oder die Sonne scheint, Trams rollen durchs Bild, und das Maskottchen reagiert auf das, was gerade im ÖV passiert. Lebendigkeit ist dabei **Information**, keine Dekoration: Jede Animation erzählt etwas (Tageszeit, Wetter, Pünktlichkeit, Erfolg, Ladezustand).
+
+#### 4.2.1 Illustrationsstil: „Swiss-Pastell“
+
+- **Flach & rund:** geometrische Grundformen, grosszügige Rundungen, keine harten Outlines, leichte Schatten nur als Farbflächen
+- **Palette:** warme Pastelltöne (Himmelblau, Seegrün, Apricot, Sand, Altrosa) mit einem kräftigen Petrol als Anker. Für den Dark Mode existiert eine abgestimmte **Nacht-Palette** (gedämpfte Blau-Violett-Töne, warmes Fensterlicht), keine simple Invertierung
+- **Schweizer Motive:** Bergsilhouetten, Seen mit Dampfschiff, Altstadt-Dächer, Viadukte, Seilbahnen, Kuhglocken, Jura, Tessiner Palmen. Regionale Varianten möglich (Deutschschweiz, Romandie, Tessin, Alpen)
+- **Keine** offiziellen Logos, Fahrzeugdesigns oder Farben von Transportunternehmen (Markenrecht), sondern stilisierte, eigene Fahrzeuge
+- **Technik:** Vektor-basiert (Rive für alles Animierte, SVG für Statisches), Farben als Tokens, damit Hell/Dunkel/Saison per Laufzeit umgefärbt werden können
+
+#### 4.2.2 Maskottchen „Övi“
+
+Ein kleines, rundliches Tram mit grossen Fenster-Augen, Stromabnehmer als „Antenne“ und roten Bäckchen. Umgesetzt als **Rive-State-Machine**, damit Övi live auf Zustände reagiert:
+
+| Zustand | Auslöser | Animation |
+|---|---|---|
+| `idle` | Standard | blinzelt, wippt leicht, Stromabnehmer funkt ab und zu |
+| `happy` | alle Routinen pünktlich | hüpft, Augen als Halbmonde, kleine Herzchen |
+| `worried` | Verspätung ≥ Schwelle | Schweisstropfen, schaut auf eine Uhr |
+| `sad` | Ausfall/Störung | Augen nach unten, kleine Regenwolke über dem Kopf |
+| `sleeping` | Nachtruhe (ca. 00:30–05:00) bzw. keine Abfahrten | Augen zu, „Zzz“, Nachtmütze |
+| `searching` | Suche/Laden | Fernglas, dreht sich hin und her |
+| `offline` | kein Netz | hält ein Schild „Funkloch“, Antenne hängt |
+| `celebrating` | Erfolgs-Momente | Konfetti, dreht eine Pirouette |
+| `seasonal` | Saison/Feiertag | trägt Mütze/Schal, Sonnenbrille, Schweizerfähnchen, Lichterkette |
+
+Övi erscheint im Onboarding, in Leerzuständen, im Header des Heute-Tabs (klein) und bei Erfolgen, aber **nie** im Weg wichtiger Informationen.
+
+#### 4.2.3 Lebendiger Header („Övi-Welt“)
+
+Der Kopfbereich des Heute-Tabs ist eine kleine, animierte Szene in mehreren Ebenen (Parallax beim Scrollen):
+
+```
+Ebene 4  Himmel        → Tageszeit-Verlauf, Sonne/Mond/Sterne, Wetter-Partikel
+Ebene 3  Berge          → Silhouette, im Winter verschneit, Alpenglühen am Abend
+Ebene 2  Stadt/See      → Häuser mit Fenstern, die nachts warm leuchten, Dampfschiff
+Ebene 1  Gleis          → Övi bzw. Fahrzeuge der Favoriten fahren vorbei
+```
+
+**Tageszeit** (aus der lokalen Uhr, ohne Daten):
+
+| Phase | Darstellung |
 |---|---|
-| **Animierte Verkehrsmittel-Piktogramme** | Rive-Animationen: Tram „rollt“ beim Laden, Bus blinkt beim Einfahren, Schiff schaukelt sanft |
-| **Illustrierte Leerzustände** | „Noch keine Favoriten“ (Övi-Maskottchen mit Fernglas), „Keine Störungen“ (Sonne über Gleisen), „Offline“ (Schnecke mit Funkmast) |
-| **Maskottchen** | Optional: kleine, freundliche Figur (z. B. ein stilisiertes Tram-Wesen „Övi“) für Onboarding und Leerzustände |
-| **Mikroanimationen** | Countdown-Ziffern „flippen“ wie eine Fallblattanzeige, Favorit-Herz mit kleinem Konfetti, sanftes Pulsieren bei „fährt jetzt ab“ |
-| **Feier-Momente** | Erste Routine angelegt → kurze Konfetti-Animation, Pünktlichkeits-Streak („5 Tage pünktlich ins Büro 🎉“, rein lokal) |
-| **Haptik** | Leichtes Feedback bei Favorisieren, Refresh und Swipe-Aktionen |
+| Morgendämmerung | rosa-oranger Himmel, Sonne geht auf, erste Lichter gehen aus |
+| Tag | blauer Himmel, Wolken ziehen langsam |
+| Abend | Alpenglühen, lange Schatten, Fenster gehen an |
+| Nacht | Sternenhimmel mit gelegentlicher Sternschnuppe, Mond, Övi schläft |
 
-**Regeln:**
-- Animationen ≤ 400 ms, nie blockierend
-- `MediaQuery.disableAnimations` bzw. System-Einstellung „Bewegung reduzieren“ → statische Varianten
-- Illustrationen als Vektor (SVG/Rive), damit sie klein bleiben und in Dark Mode umgefärbt werden können
-- Widgets bleiben ruhig und sachlich (Systemlimits, Lesbarkeit), dürfen aber Piktogramme und Farbe nutzen
+**Wetter** (animierte Partikel): Sonne mit Strahlen, Wolken, Regen (Tropfen + Pfützen-Ringe), Schnee (Flocken + weisse Dächer), Nebel (wandernde Schwaden, typisch Mittelland), Gewitter (Blitz, sehr dezent), Föhn (Wolkenwalze über den Bergen).
+
+**Jahreszeiten & Feiertage:**
+
+| Anlass | Dekoration |
+|---|---|
+| Frühling | Blüten an Bäumen, Schmetterlinge |
+| Sommer | sattes Grün, Badende im See, Övi mit Sonnenbrille |
+| Herbst | buntes Laub, das über das Gleis weht |
+| Winter | Schnee, Skifahrende am Berg, Övi mit Schal |
+| Advent/Weihnachten | Lichterketten an den Häusern, Övi mit Weihnachtsmütze |
+| Silvester/Neujahr | Feuerwerk um Mitternacht |
+| 1. August | Schweizerfahnen, Höhenfeuer auf den Bergen, Feuerwerk |
+| Fasnacht | Konfetti, Övi mit Larve |
+| Ostern | versteckte Eier in der Szene (kleines Easter Egg zum Antippen 🥚) |
+
+Saisonale Assets werden mit der App ausgeliefert (kein Nachladen von Servern), Datum aus der lokalen Uhr, regionale Feiertage optional nach Kanton der Favoriten.
+
+#### 4.2.4 Animierte Verkehrsmittel-Piktogramme
+
+Eigene, runde Piktogramme für **Zug, S-Bahn, Tram, Bus, Postauto-artiger Überlandbus (ohne Marke), Schiff, Standseilbahn, Luftseilbahn, Zahnradbahn, Metro, Ruftaxi**. Jedes Piktogramm ist eine kleine Rive-State-Machine:
+
+| Zustand | Animation |
+|---|---|
+| `idle` | statisch (Standard in Listen, schont Akku) |
+| `arriving` (< 2 min) | Fahrzeug fährt von links ein, Scheinwerfer blinken |
+| `departing` (jetzt) | Fahrzeug fährt rechts aus dem Bild, Staubwölkchen |
+| `delayed` | kleine Uhr pendelt, Piktogramm in Warnfarbe |
+| `cancelled` | Fahrzeug hält, durchgestrichen mit sanftem „Wackeln“ |
+| `loading` | Räder drehen sich, Schiff schaukelt, Gondel schwingt |
+
+Zusätzlich typische Details: Tram-Stromabnehmer funkt, Bus-Blinker, Schiff mit Rauchwölkchen, Seilbahn-Gondel schwingt am Seil.
+
+#### 4.2.5 Funktionsspezifische Animationen & Bilder
+
+| Feature / Moment | Animation bzw. Bild |
+|---|---|
+| **Splash / App-Start** | Övi fährt ins Bild, hält an, Türen öffnen sich → App erscheint (≤ 800 ms, überspringbar durch Bereitschaft) |
+| **Onboarding** | 3 illustrierte Szenen: Övi winkt am Bahnhof → Övi setzt eine Stecknadel auf eine Haltestelle → Övi läutet eine kleine Glocke (Benachrichtigungen) |
+| **Pull-to-Refresh** | Ein Tram fährt beim Ziehen über ein Gleis, beim Loslassen fährt es los. Am Ende ein kleiner „Ding-Ding“-Haptik-Impuls |
+| **Abfahrtstafel** | Fallblatt-Animation (Split-Flap) bei Zeit- und Gleisänderungen, Countdown-Ziffern rollen. Gleisänderung blinkt kurz gelb |
+| **„Fährt jetzt ab“** | Zeile pulsiert sanft, Piktogramm fährt aus dem Bild, Zeile gleitet nach oben weg |
+| **Annäherungs-Balken** | Mini-Strecke unter der nächsten Abfahrt: Fahrzeug-Punkt bewegt sich (zeitbasiert interpoliert) auf die Haltestelle zu |
+| **Haltestellensuche** | Övi mit Fernglas während der Suche, Treffer gleiten gestaffelt ein (Stagger) |
+| **„In der Nähe“** | Radar-Wellen um einen Pin, Haltestellen „ploppen“ auf |
+| **Favorit hinzufügen** | Herz/Stern füllt sich mit Farbe, kleines Konfetti, Karte fliegt in die Favoritenliste |
+| **Favoriten sortieren** | Karten heben sich beim Drag an (Schatten + Skalierung), andere weichen weich aus |
+| **Routine anlegen** | Kalender-Illustration, Wochentage „stempeln“ sich ab, am Ende fährt Övi in den Sonnenaufgang → Konfetti |
+| **Routine-Status** | Ampel-Kreis mit animiertem Füllstand bis zur Abfahrt. Grün atmet ruhig, Gelb pulsiert, Rot wackelt kurz |
+| **Störungen: alles ok** | Sonnige Szene, Övi fährt fröhlich über ein Viadukt |
+| **Störung aktiv** | Baustellen-Szene: Absperrgitter, Bagger, Övi wartet geduldig. Je nach Ursache eigene Illustrationen: Baustelle, Unwetter, technische Störung (Werkzeugkasten), Unfall (neutral, ohne Drastik), Grossanlass (Festzelt) |
+| **Störung behoben** | Absperrung wird weggeräumt, Övi fährt weiter, grüner Haken |
+| **Offline** | Schnecke mit Funkmast kriecht übers Gleis, Övi mit „Funkloch“-Schild |
+| **Fehler** | Övi hat sich „verfahren“ und hält eine Karte verkehrt herum, mit „Nochmals versuchen“-Button |
+| **Leere Abfahrtstafel** | Nachtszene, Övi schläft im Depot: „Heute fährt hier nichts mehr“ |
+| **Benachrichtigungs-Erlaubnis** | Övi mit Glocke, die sanft schwingt |
+| **Pünktlichkeits-Streak** | Abzeichen-Sammlung (rein lokal): „5 Tage pünktlich“, „Frühaufsteher“ (Abfahrt vor 6 Uhr), „Nachteule“, „Seebär“ (Schifffahrt), „Bergfex“ (Seilbahn). Freischalten mit Abzeichen-Animation |
+| **Tab-Leiste** | Icons animieren beim Antippen (Haus öffnet Tür, Lupe zoomt, Warndreieck wackelt, Zahnrad dreht) |
+| **Theme-Wechsel** | Sonne „geht unter“ und der Mond auf, Farben blenden weich über |
+| **Einstellungen „Alles löschen“** | Övi kehrt mit Besen das Gleis sauber, danach frischer Start |
+| **App-Icon** | Övi-Gesicht. Optional saisonale alternative Icons zur manuellen Auswahl |
+
+**Seitenübergänge:** Shared-Element-Transitions (Favoritenkarte → Abfahrtstafel), Container-Transform von Material 3, auf iOS native Swipe-Back-Geste.
+
+#### 4.2.6 Widgets: lebendig im Rahmen der Systemgrenzen
+
+Homescreen-Widgets dürfen auf beiden Plattformen kaum frei animieren. Övi holt das Maximum heraus:
+- **iOS:** `contentTransition(.numericText())` für rollende Ziffern, animierte Übergänge zwischen Timeline-Einträgen, interaktive Buttons (iOS 17) mit Übergangsanimation
+- **Android:** Chronometer-Countdown, sanfte Layout-Übergänge beim Aktualisieren
+- **Statische, aber lebendige Bilder:** Widget-Hintergrund passt sich Tageszeit, Wetter und Saison an (kleine Szene im Swiss-Pastell-Stil), Övi zeigt im kleinen Widget seinen Stimmungszustand (happy/worried/sad/sleeping) als Bild
+
+#### 4.2.7 Haptik statt Ton
+
+Övi spielt **keine Töne** ab (Benachrichtigungen nutzen den Systemton). Stattdessen gezieltes haptisches Feedback:
+
+| Aktion | Haptik |
+|---|---|
+| Favorit, Abzeichen, Routine gespeichert | `success` |
+| Pull-to-Refresh ausgelöst | `light impact` |
+| Drag & Drop anheben/ablegen | `selection` |
+| Verspätung/Ausfall in offener Tafel neu erkannt | `warning` |
+
+Haptik ist in den Einstellungen abschaltbar und respektiert die Systemeinstellungen.
+
+#### 4.2.8 Regeln für Bewegung
+
+- **Dauer:** Mikroanimationen 150–300 ms, Übergänge 300–500 ms, Feier-Momente ≤ 1.5 s. Nichts blockiert die Bedienung
+- **Easing:** einheitliche Kurven aus den Design-Tokens (`emphasized`, `standard`, `bounce` für verspielte Momente)
+- **Reduzierte Bewegung** (System oder App-Einstellung): Szenen werden statisch dargestellt (passendes Standbild zur Tageszeit/Saison), Übergänge werden zu Überblendungen, Konfetti entfällt. Die Information (Ampelfarbe, Icons, Texte) bleibt vollständig erhalten
+- **Akku & Leistung:** Animationen laufen nur, solange sie sichtbar sind (`VisibilityDetector`/`TickerMode`). Im Energiesparmodus wird die Header-Szene pausiert. Partikelanzahl begrenzt. Ziel: 60/120 fps ohne Jank auf einem Mittelklasse-Android (z. B. Galaxy A-Serie)
+- **Budget:** alle Animations- und Illustrations-Assets zusammen ≤ 6 MB im App-Bundle
+- **Keine Ablenkung:** In Listen sind Piktogramme standardmässig statisch, animiert wird nur die *nächste* relevante Abfahrt
+- **Keine Endlosschleifen in Sichtfeld-Mitte:** dauerhafte Bewegung nur im Header (WCAG 2.2.2: über 5 s laufende Bewegung ist pausierbar → Tippen auf den Header pausiert die Szene)
+
+#### 4.2.9 Technische Umsetzung der Animationen
+
+| Baustein | Technik |
+|---|---|
+| Maskottchen, Piktogramme, Szenen-Ebenen | **Rive** (State Machines, Inputs aus Riverpod-State: `mood`, `timeOfDay`, `weather`, `season`) |
+| Einfache Mikroanimationen | Flutter `implicit animations` und `flutter_animate` |
+| Fallblatt-/Rollziffern | eigene Komponente `FlipDigit` (CustomPainter + `AnimationController`) |
+| Partikel (Schnee, Regen, Konfetti) | eigener leichter Partikel-Painter mit fester Obergrenze |
+| Seitenübergänge | `animations`-Paket (Container Transform), Hero-Animationen |
+| Haptik | `HapticFeedback` (Flutter) |
+| Szenen-Logik | reine Dart-Funktion `SceneResolver(clock, weather?, region?) → SceneState` (testbar) |
+
+Die Szenen-Logik ist von der Darstellung getrennt: `SceneResolver` und `MascotMoodResolver` sind reine Funktionen in `domain/` und werden umfassend getestet (Grenzfälle wie Sonnenaufgang, Mitternacht, Feiertag + Schnee).
+
+#### 4.2.10 Wetter-Datenquelle
+
+- **Quelle:** Offene Daten von MeteoSchweiz (OGD), alternativ Open-Meteo (EU-Hosting, kein Key)
+- **Datenschutz:** abgefragt für die **Koordinaten der Favoriten-Haltestellen**, nicht für den GPS-Standort, auf ~1 km gerundet. Kein Wetter, wenn keine Favoriten bestehen (dann „neutrales“ Wetter)
+- **Häufigkeit:** max. alle 30 min, gecacht, auch für Widgets
+- **Abschaltbar:** „Wetter im Header“ in den Einstellungen deaktivierbar → keine Wetter-Abfragen
+- Wetter ist **nur Stimmung**, keine Wettervorhersage-Funktion
 
 ### 4.3 Informationsarchitektur
 
@@ -171,11 +320,14 @@ Onboarding (3 Screens, überspringbar): Willkommen → erste Favorit-Haltestelle
 
 ### 4.4 Design-Deliverables
 
-1. Moodboard + Farb-/Typo-Tokens
-2. Figma-Komponentenbibliothek (Karten, Abfahrtszeile, Badges, Leerzustände)
-3. Screens für alle MVP-Flows, hell/dunkel, inkl. grösste Schriftgrösse
-4. Widget-Mockups pro Grösse und Plattform
-5. Rive-Dateien für Piktogramme und Maskottchen
+1. Moodboard „Swiss-Pastell“ + Farb-/Typo-/Motion-Tokens (Dauer, Easing)
+2. Charakterblatt Maskottchen „Övi“ (Ansichten, Ausdrücke, saisonale Accessoires)
+3. Figma-Komponentenbibliothek (Karten, Abfahrtszeile, Badges, Leerzustände)
+4. Screens für alle MVP-Flows, hell/dunkel, inkl. grösste Schriftgrösse
+5. Widget-Mockups pro Grösse und Plattform, inkl. Tageszeit-/Saison-Hintergründe
+6. Rive-Dateien: Maskottchen-State-Machine, Verkehrsmittel-Piktogramme, Header-Szene (4 Ebenen), Tab-Icons
+7. Illustrationsset: Leerzustände, Fehler, Offline, Störungsursachen, Onboarding, Abzeichen
+8. Motion-Spezifikation (Video/Prototyp) für alle Animationen aus §4.2.5 inkl. Reduced-Motion-Varianten
 
 Design-Tokens werden in Dart (`ThemeExtension`) sowie für die nativen Widgets in Swift/Kotlin aus **einer** Quelle generiert (`design/tokens.json`).
 
@@ -329,6 +481,8 @@ Die Entscheidungslogik ist eine **reine Funktion** in `domain/`, vollständig oh
 |---|---|---|---|
 | Favoriten, Routinen, Einstellungen | nur lokal (Drift/SQLite) | Kernfunktion | keine |
 | Suchverlauf | nur lokal, max. 20 Einträge, löschbar | Komfort | keine |
+| Wetter | lokal gecacht (30 min) | Stimmung im Header | auf ~1 km gerundete Koordinaten der Favoriten-Haltestellen an MeteoSchweiz/Open-Meteo, abschaltbar |
+| Abzeichen/Streaks | nur lokal | Spass/Motivation | keine |
 | Standort | nur flüchtig im Speicher | „In der Nähe“ | gerundete Koordinaten (≈ 100 m) an die API für die Haltestellensuche |
 | Haltestellen-IDs, Suchbegriffe | – | API-Abfrage | an opentransportdata.swiss bzw. später den eigenen Proxy |
 | IP-Adresse | – | technisch nötig für HTTP | an opentransportdata.swiss bzw. später den Proxy (der sie nicht loggt) |
@@ -378,6 +532,8 @@ Die Entscheidungslogik ist eine **reine Funktion** in `domain/`, vollständig oh
 | **Native Widgets** | XCTest + Snapshot-Tests (Swift), JUnit + Glance-Tests/Robolectric (Kotlin) | Snapshot-Parsing, Timeline-Generierung, Rendering pro Grösse | Alle Widget-Typen und Grössen |
 | **Contract** | JSON-Schema-Tests in Dart/Swift/Kotlin | Widget-Snapshot-Format bleibt kompatibel | 100 % der Felder |
 | **API-Fixtures** | Aufgezeichnete echte OJP/SIRI-Antworten (anonymisiert) | Parser gegen Realität, inkl. Sonderfälle (Ausfall, Gleiswechsel, Mitternacht, Zeitumstellung) | Fixture-Bibliothek wächst mit jedem Bug |
+| **Animation** | `flutter_test` (fake async), Rive-Tests, Golden-Frames | `SceneResolver`/`MascotMoodResolver` (alle Tageszeiten, Wetter, Saisons, Feiertage), Zustandswechsel der State Machines, Reduced-Motion-Varianten, Animationen stoppen bei Unsichtbarkeit | 100 % der Resolver, jede Animation mit Golden für Start-/Endbild |
+| **Performance** | `integration_test` + `flutter drive --profile`, Timeline-Auswertung | Frame-Zeiten von Header-Szene, Abfahrtstafel und Pull-to-Refresh | keine Frames > 16 ms im Profilbuild auf Referenzgerät, Asset-Budget ≤ 6 MB in der CI geprüft |
 | **A11y** | `flutter_test` Accessibility Guidelines (`meetsGuideline`), manuelle Checks mit VoiceOver/TalkBack | Kontrast, Tap-Ziele ≥ 48 dp, Semantik-Labels | Alle Screens |
 
 ### 7.2 Spezielle Testfälle (Auszug)
@@ -441,7 +597,7 @@ on tag:
 |---|---|---|
 | **0 – Fundament** | Repo-Setup, CI, Lints, Design-Tokens, `ojp_client`-Paket mit Fixtures, Architektur-Gerüst, l10n-Gerüst | Grüne Pipeline, leere App mit Theme |
 | **1 – Abfahrten** | Haltestellensuche, Abfahrtstafel, Favoriten, Offline-Cache | Benutzbare App ohne Widgets |
-| **2 – Design-Politur** | Illustrationen, Rive-Piktogramme, Mikroanimationen, Onboarding, Dark Mode, Golden Tests | „Schöne“ App |
+| **2 – Lebendigkeit** | Maskottchen Övi, Header-Szene (Tageszeit, Saison, Feiertage, Wetter), animierte Piktogramme, funktionsspezifische Animationen, Onboarding, Dark Mode, Haptik, Abzeichen, Golden- & Performance-Tests | Lebendige, schöne App |
 | **3 – Widgets** | Snapshot-Format, iOS WidgetKit + Android Glance (Abfahrten, Sperrbildschirm) | Widgets auf beiden Plattformen |
 | **4 – Störungen & Routinen** | SIRI-SX, Routinen, Hintergrundprüfung, lokale Notifications, Pendel- und Störungs-Widget | MVP komplett |
 | **5 – Release** | Datenschutzerklärung, Impressum, Store-Einträge, Privacy Labels, Beta über TestFlight/Play Testing | v1.0 |
@@ -459,6 +615,8 @@ on tag:
 | Hintergrundausführung unzuverlässig (v. a. iOS) | Verpasste Hinweise | Transparenz in der App, Zeitfenster-Planung, langfristig Backend-Push |
 | Widget-Refresh-Budget | Veraltete Daten im Widget | Timeline/Chronometer, „Stand“-Zeitstempel, interaktiver Refresh-Button |
 | OJP-Komplexität (XML, Sonderfälle) | Parserfehler | Eigenes Paket, Fixture-basierte Tests, Fuzzing der Parser |
+| Animationen kosten Akku/Leistung oder lenken ab | Schlechte Bewertungen, A11y-Probleme | Sichtbarkeits-gesteuerte Animationen, Energiesparmodus, Performance-Tests, Reduced Motion, Header pausierbar |
+| Aufwand für Illustrationen/Animationen unterschätzt | Verzögerung | Stufenweise: zuerst Maskottchen + Piktogramme + Tageszeit, Saisons/Feiertage danach |
 | Verwechslung mit offiziellen Apps / Markenrecht | Store-Ablehnung, Abmahnung | Keine SBB-Logos/-Farben als Branding, eigener Name/Stil, klarer Hinweis „inoffiziell“ |
 | GPL-Lizenz und App Store | Mögliche Konflikte mit App-Store-Bedingungen | Vor dem Release prüfen (ggf. Zusatzerlaubnis nach GPL §7 für Store-Vertrieb, da du Rechteinhaber bist) |
 
@@ -467,8 +625,11 @@ on tag:
 ## 11. Offene Punkte
 
 - [ ] Finaler Name und Markenprüfung „Övi“ (Store-Verfügbarkeit, Marken-Datenbank IGE/Swissreg)
-- [ ] Maskottchen: ja/nein, Stil
+- [x] Maskottchen: „Övi“, ein kleines Tram (siehe §4.2.2)
+- [x] Illustrationsstil: Swiss-Pastell, flach & rund
 - [ ] Primärfarbe und Font final festlegen
+- [ ] Wer erstellt Illustrationen und Rive-Animationen (selbst, Freelancer, Budget)?
+- [ ] Wetterquelle final: MeteoSchweiz-OGD vs. Open-Meteo (Lizenz, Verfügbarkeit, Hosting prüfen)
 - [ ] Aktuelle Rate-Limits und Nutzungsbedingungen von opentransportdata.swiss prüfen und dokumentieren
 - [ ] Verantwortliche Stelle für Impressum und Datenschutzerklärung (Privatperson oder Firma)
 - [ ] Vorgehen GPL ↔ App Store klären
