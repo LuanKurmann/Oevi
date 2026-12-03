@@ -1,3 +1,6 @@
 tags:
   golden:
     description: Bildvergleiche. Aktualisieren mit `flutter test --tags golden --update-goldens`.
+  screenshot:
+    description: Screenshots für Doku/Store. Erzeugen mit `flutter test --tags screenshot --run-skipped --update-goldens`.
+    skip: "Nur auf Anfrage: --tags screenshot --run-skipped"

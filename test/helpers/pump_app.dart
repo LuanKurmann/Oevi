@@ -24,8 +24,10 @@ Future<ProviderContainer> pumpOeviApp(
   Locale locale = const Locale('de'),
   Size size = const Size(390, 844),
   double textScale = 1,
+  double? devicePixelRatio,
 }) async {
   disableAnimations(tester);
+  if (devicePixelRatio != null) tester.view.devicePixelRatio = devicePixelRatio;
   tester.view
     ..physicalSize = size * tester.view.devicePixelRatio
     ..platformDispatcher.localesTestValue = [locale]

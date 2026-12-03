@@ -68,6 +68,16 @@ jobs:
       - name: Coverage-Gate ojp_client
         run: dart run tool/coverage_gate.dart packages/ojp_client/coverage/lcov.info 95
 
+      - name: Screenshots erzeugen
+        run: flutter test --tags screenshot --run-skipped --update-goldens
+
+      - name: Screenshots hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: oevi-screenshots
+          path: docs/screenshots/*.png
+          retention-days: 30
+
       - name: Golden-Abweichungen hochladen
         if: failure()
         uses: actions/upload-artifact@v4
@@ -96,7 +106,7 @@ jobs:
           scan source --lockfile /src/pubspec.lock
 
   android:
-    name: Android-Build (debug)
+    name: Android-APK
     needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -111,7 +121,14 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
-      - run: flutter build apk --debug
+      - name: APK bauen
+        run: flutter build apk --release
+      - name: APK hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: oevi-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
 
   ios:
     name: iOS-Build (ohne Signatur)

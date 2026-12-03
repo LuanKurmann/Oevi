@@ -46,6 +46,8 @@ Die Schichtenregeln werden in `test/architecture_test.dart` geprüft.
 | Nur `ojp_client` | `cd packages/ojp_client && dart test` |
 | Golden-Bilder aktualisieren | `flutter test --tags golden --update-goldens` |
 | Coverage prüfen | `flutter test --coverage && dart run tool/coverage_gate.dart coverage/lcov.info 85 lib/core/=95 /domain/=95 /application/=95 /data/=95` |
+| Screenshots (1080 × 2400) nach `docs/screenshots/` | `flutter test --tags screenshot --run-skipped --update-goldens` |
+| APK bauen | `flutter build apk --release` → `build/app/outputs/flutter-apk/app-release.apk` |
 | Tokens neu erzeugen | `python3 design/tools/generate_tokens.py` (nach Änderung an `design/tokens.json`) |
 | SVGs + Vorschau neu erzeugen | `python3 design/tools/generate_svgs.py && python3 design/tools/build_preview.py` |
 | Neuer Text | in allen vier `lib/l10n/app_*.arb` eintragen, dann `flutter gen-l10n` |
@@ -68,7 +70,9 @@ Die Schichtenregeln werden in `test/architecture_test.dart` geprüft.
 2. Tests der App (Unit, Widget, Golden, Architektur, Barrierefreiheit) und von `ojp_client`
 3. Coverage-Gates: App ≥ 85 % gesamt, ≥ 95 % für `core`, `domain`, `application`, `data`; `ojp_client` ≥ 95 %
 4. Secret-Scan (gitleaks) und Schwachstellen-Scan (osv-scanner)
-5. Android-Debug-Build und iOS-Build ohne Signatur
+5. Release-APK (mit Debug-Schlüssel signiert) und iOS-Build ohne Signatur
+
+APK und Screenshots jedes Laufs liegen 30 Tage als Download unter *Actions → Lauf → Artifacts* (`oevi-apk`, `oevi-screenshots`).
 
 Golden-Bilder werden unter Linux erzeugt. Auf macOS oder Windows können sie leicht abweichen.
 

@@ -13,6 +13,15 @@
 Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss).
 Övi ist keine offizielle App eines Transportunternehmens.
 
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/01_heute.png" width="200" alt="Heute">
+  <img src="docs/screenshots/02_heute_nacht_dunkel.png" width="200" alt="Heute, Nacht, dunkel">
+  <img src="docs/screenshots/07_darstellung.png" width="200" alt="Darstellung">
+  <img src="docs/screenshots/05_stoerungen.png" width="200" alt="Störungen">
+</p>
+
 ## Entwicklung
 
 Siehe [docs/ENTWICKLUNG.md](docs/ENTWICKLUNG.md).
