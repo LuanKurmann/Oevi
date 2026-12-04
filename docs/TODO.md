@@ -34,6 +34,17 @@ reichen für das Minutenlimit. Vor einer öffentlichen Verteilung: Mini-Proxy
 (Roadmap v1.x) mit eigenem Key, Caching je Haltestelle (z. B. 20 s) und
 Drosselung; die App spricht dann nur den Proxy an (`OJP_ENDPOINT`).
 
+## Widgets (nach ADR 0010)
+
+- iOS: Erweiterungs-Target in Xcode anlegen und auf einem Gerät prüfen
+  (`ios/OeviWidgets/README.md`).
+- Beide Plattformen auf echten Geräten testen (Grössen, Dunkelmodus,
+  Countdown, Deep Link, Neuzeichnen nach Abfahrten).
+- Störungs-Widget, Pendel-Widget und Sperrbildschirm-Varianten.
+- Optional Hintergrundaktualisierung (WorkManager/BackgroundTasks) – erst mit
+  dem Mini-Proxy, sonst sprengt sie das API-Kontingent.
+- Wetterszene als Widget-Hintergrund (Konzept §4.2.6).
+
 ## Weitere
 
 - Störungen: Benachrichtigungen bei neuen Meldungen (mit den Routinen).

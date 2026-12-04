@@ -1,0 +1,136 @@
+package ch.oevi.oevi.widget
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.view.View
+import android.widget.FrameLayout
+import android.widget.TextView
+import ch.oevi.oevi.R
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+import java.time.Instant
+import java.util.TimeZone
+
+/**
+ * Zeichnet das echte Widget-Layout (RemoteViews) ohne Gerät. Mit
+ * `WIDGET_SHOTS_DIR=…` landen die Bilder als PNG dort (docs/screenshots).
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "de-w400dp-h800dp-xxhdpi")
+class WidgetRenderTest {
+    private val context: Context = RuntimeEnvironment.getApplication()
+    private val json = javaClass.getResource("/widget_snapshot.json")!!.readText()
+    private val now = Instant.parse("2026-12-04T06:40:00Z").toEpochMilli()
+
+    @Before
+    fun zeitzone() {
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Zurich"))
+    }
+
+    private fun render(
+        name: String,
+        snapshot: WidgetSnapshot?,
+        stop: String?,
+        rows: Int,
+        widthDp: Int,
+        heightDp: Int,
+        at: Long = now,
+    ): View {
+        val views = WidgetRenderer.render(context, snapshot, stop, rows, at, 1)
+        val density = context.resources.displayMetrics.density
+        val w = (widthDp * density).toInt()
+        val h = (heightDp * density).toInt()
+        val parent = FrameLayout(context)
+        val view = views.apply(context, parent)
+        parent.addView(view, FrameLayout.LayoutParams(w, h))
+        parent.measure(
+            View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY),
+        )
+        parent.layout(0, 0, w, h)
+        System.getenv("WIDGET_SHOTS_DIR")?.let { dir ->
+            val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            parent.draw(Canvas(bitmap))
+            File(dir).mkdirs()
+            File(dir, "$name.png").outputStream().use {
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+        }
+        return view
+    }
+
+    private fun text(view: View, id: Int) = view.findViewById<TextView>(id).text.toString()
+
+    @Test
+    fun mittel() {
+        val v = render("widget_mittel", WidgetSnapshot.parse(json), "bern", 4, 300, 190)
+        assertEquals("🏠 Zuhause", text(v, R.id.title))
+        assertEquals(View.VISIBLE, v.findViewById<View>(R.id.disruption).visibility)
+        assertEquals(View.VISIBLE, v.findViewById<View>(R.id.row1).visibility)
+        assertEquals(View.GONE, v.findViewById<View>(R.id.row2).visibility)
+        assertEquals("fällt aus", text(v, R.id.row1_time))
+        assertEquals(View.VISIBLE, v.findViewById<View>(R.id.row0_countdown).visibility)
+    }
+
+    @Test
+    fun klein() {
+        val v = render("widget_klein", WidgetSnapshot.parse(json), "hb", 2, 160, 150)
+        assertEquals("Zürich HB", text(v, R.id.title))
+        assertEquals("S3", text(v, R.id.row0_line))
+        // Klein: kein Gleis, keine Störungszeile.
+        assertEquals(View.GONE, v.findViewById<View>(R.id.row0_quay).visibility)
+    }
+
+    @Test
+    fun ohneAbfahrtenUndOhneFavoriten() {
+        val empty = render("widget_leer", WidgetSnapshot.parse(json), "leer", 4, 300, 190)
+        assertEquals(View.VISIBLE, empty.findViewById<View>(R.id.empty).visibility)
+        val none = render("widget_ohne_favoriten", null, null, 4, 300, 190)
+        assertEquals("Övi", text(none, R.id.title))
+        assertEquals(View.VISIBLE, none.findViewById<View>(R.id.empty).visibility)
+    }
+
+    @Test
+    fun grossMitVielenAbfahrten() {
+        val many = WidgetSnapshot.parse(json)!!.let { s ->
+            val bern = s.favorites[0]
+            val extra = (1..5).map { i ->
+                bern.departures[0].copy(
+                    line = listOf("6", "8", "9", "10", "12")[i - 1],
+                    destination = listOf("Fischermätteli", "Brünnen Bhf", "Wankdorf Bahnhof", "Ostermundigen Rüti", "Zentrum Paul Klee")[i - 1],
+                    color = if (i % 2 == 0) 0xFFC9622A.toInt() else 0xFF0E7C86.toInt(),
+                    time = bern.departures[0].time + i * 4 * 60_000L,
+                    planned = bern.departures[0].time + i * 4 * 60_000L,
+                    delay = if (i == 3) 4 else 0,
+                    disruption = false,
+                    quay = listOf("A", "B", "C", "D", "E")[i - 1],
+                )
+            }
+            s.copy(favorites = listOf(bern.copy(departures = bern.departures + extra, disruptionSevere = false)))
+        }
+        val v = render("widget_gross", many, "bern", 6, 320, 300)
+        assertEquals(View.VISIBLE, v.findViewById<View>(R.id.row5).visibility)
+    }
+
+    @Test
+    @Config(qualifiers = "de-w400dp-h800dp-night-xxhdpi")
+    fun mittelDunkel() {
+        render("widget_mittel_dunkel", WidgetSnapshot.parse(json), "bern", 4, 300, 190)
+    }
+
+    @Test
+    @Config(qualifiers = "fr-w400dp-h800dp-xxhdpi")
+    fun franzoesisch() {
+        val v = render("widget_mittel_fr", WidgetSnapshot.parse(json), "bern", 4, 300, 190)
+        assertEquals("supprimé", text(v, R.id.row1_time))
+    }
+}

@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "generatedAt": "2026-12-04T06:40:00.000Z",
+  "favorites": [
+    {
+      "id": "bern",
+      "title": "Zuhause",
+      "stopName": "Bern, Zytglogge",
+      "emoji": "🏠",
+      "updatedAt": "2026-12-04T06:39:00.000Z",
+      "stale": false,
+      "disruption": {
+        "title": "Umzug in der Altstadt",
+        "severe": true
+      },
+      "departures": [
+        {
+          "line": "7",
+          "mode": "tram",
+          "color": "#0E7C86",
+          "destination": "Bümpliz",
+          "planned": "2026-12-04T06:43:00.000Z",
+          "time": "2026-12-04T06:45:00.000Z",
+          "delay": 2,
+          "quay": "A",
+          "disruption": true
+        },
+        {
+          "line": "12",
+          "mode": "bus",
+          "color": "#C9622A",
+          "destination": "Zentrum Paul Klee",
+          "planned": "2026-12-04T06:46:00.000Z",
+          "time": "2026-12-04T06:46:00.000Z",
+          "cancelled": true,
+          "quay": "C"
+        }
+      ]
+    },
+    {
+      "id": "hb",
+      "title": "Zürich HB",
+      "stopName": "Zürich HB",
+      "updatedAt": "2026-12-04T06:40:00.000Z",
+      "stale": false,
+      "departures": [
+        {
+          "line": "S3",
+          "mode": "sbahn",
+          "color": "#3D7CC9",
+          "destination": "Wetzikon",
+          "planned": "2026-12-04T06:45:00.000Z",
+          "time": "2026-12-04T06:45:00.000Z",
+          "quay": "44",
+          "quayChanged": true
+        }
+      ]
+    },
+    {
+      "id": "leer",
+      "title": "Ohne Tafel",
+      "stopName": "Ohne Tafel",
+      "stale": true,
+      "departures": []
+    }
+  ]
+}

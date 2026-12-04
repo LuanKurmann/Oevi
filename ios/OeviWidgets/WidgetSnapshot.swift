@@ -1,0 +1,92 @@
+import Foundation
+
+/// Snapshot der App (Format v1, `docs/widget_snapshot.schema.json`).
+/// Gleiche Logik wie `WidgetSnapshot.kt` auf Android.
+struct WidgetSnapshot: Decodable {
+  static let version = 1
+
+  let v: Int
+  let generatedAt: Date
+  let favorites: [WidgetFavorite]
+
+  /// Favorit mit `id`, sonst der erste (Widget ohne Auswahl).
+  func favorite(_ id: String?) -> WidgetFavorite? {
+    favorites.first { $0.id == id } ?? favorites.first
+  }
+
+  /// Liest den Snapshot; unbekannte Version oder kaputt → `nil`.
+  static func parse(_ json: String?) -> WidgetSnapshot? {
+    guard let data = json?.data(using: .utf8) else { return nil }
+    let decoder = JSONDecoder()
+    decoder.dateDecodingStrategy = .custom { d in
+      let text = try d.singleValueContainer().decode(String.self)
+      let iso = ISO8601DateFormatter()
+      iso.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+      if let date = iso.date(from: text) { return date }
+      iso.formatOptions = [.withInternetDateTime]
+      if let date = iso.date(from: text) { return date }
+      throw DecodingError.dataCorrupted(.init(codingPath: d.codingPath, debugDescription: text))
+    }
+    guard let snapshot = try? decoder.decode(WidgetSnapshot.self, from: data),
+          snapshot.v == version else { return nil }
+    return snapshot
+  }
+
+  /// Snapshot aus der App Group (vom `WidgetChannel` der App geschrieben).
+  static func load() -> WidgetSnapshot? {
+    parse(UserDefaults(suiteName: "group.ch.oevi.oevi")?.string(forKey: "snapshot"))
+  }
+}
+
+struct WidgetDisruption: Decodable {
+  let title: String
+  let severe: Bool
+}
+
+struct WidgetFavorite: Decodable, Identifiable {
+  let id: String
+  let title: String
+  let stopName: String
+  let emoji: String?
+  let updatedAt: Date?
+  let stale: Bool
+  let disruption: WidgetDisruption?
+  let departures: [WidgetDeparture]
+
+  /// Noch nicht abgefahrene Kurse (30 s Toleranz wie in der App).
+  func upcoming(_ now: Date) -> [WidgetDeparture] {
+    departures.filter { $0.time >= now.addingTimeInterval(-30) }
+  }
+
+  /// Daten älter als 30 Minuten oder als veraltet markiert.
+  func isOutdated(_ now: Date) -> Bool {
+    guard let updatedAt, !stale else { return true }
+    return now.timeIntervalSince(updatedAt) > 30 * 60
+  }
+}
+
+struct WidgetDeparture: Decodable, Hashable {
+  let line: String
+  let mode: String
+  let color: String
+  let destination: String
+  let planned: Date
+  let time: Date
+  let delay: Int?
+  let cancelled: Bool?
+  let quay: String?
+  let quayChanged: Bool?
+  let disruption: Bool?
+}
+
+/// Övis Stimmung im Widget (wie in der App).
+enum Mood: String {
+  case happy, worried, sad, sleeping
+
+  static func of(_ favorite: WidgetFavorite?, now: Date) -> Mood {
+    guard let favorite, let next = favorite.upcoming(now).first else { return .sleeping }
+    if next.cancelled == true || favorite.disruption?.severe == true { return .sad }
+    if (next.delay ?? 0) >= 3 || favorite.disruption != nil { return .worried }
+    return .happy
+  }
+}

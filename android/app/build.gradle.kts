@@ -30,6 +30,10 @@ android {
         versionName = flutter.versionName
     }
 
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
@@ -47,4 +51,13 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // Nur für die JUnit-Tests der Widget-Logik (org.json ist auf dem
+    // Gerät eingebaut, auf der JVM aber nur ein Stub).
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
+    // Zeichnet die echten Widget-Layouts ohne Gerät (Bilder für die Doku).
+    testImplementation("org.robolectric:robolectric:4.14.1")
 }

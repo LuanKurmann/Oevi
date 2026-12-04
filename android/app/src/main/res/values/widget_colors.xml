@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Farben des Homescreen-Widgets (Swiss-Pastell, aus design/tokens.json). -->
+<resources>
+    <color name="widget_bg">#FBF8F3</color>
+    <color name="widget_ink">#1F2A33</color>
+    <color name="widget_muted">#5B6573</color>
+    <color name="widget_chip">#EFE9DF</color>
+    <color name="widget_accent">#0E7C86</color>
+    <color name="widget_warn">#9A5C00</color>
+    <color name="widget_warn_container">#FFF1D6</color>
+    <color name="widget_danger">#BE3241</color>
+</resources>

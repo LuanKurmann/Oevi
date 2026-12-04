@@ -57,6 +57,9 @@ Die Schichtenregeln werden in `test/architecture_test.dart` geprüft.
 | Tokens neu erzeugen | `python3 design/tools/generate_tokens.py` (nach Änderung an `design/tokens.json`) |
 | SVGs + Vorschau neu erzeugen | `python3 design/tools/generate_svgs.py && python3 design/tools/build_preview.py` |
 | Neuer Text | in allen vier `lib/l10n/app_*.arb` eintragen, dann `flutter gen-l10n` |
+| Kotlin-Tests der Widgets (JUnit + Robolectric) | `cd android && ./gradlew :app:testDebugUnitTest` |
+| Widget-Bilder rendern | `WIDGET_SHOTS_DIR=/pfad ./gradlew :app:testDebugUnitTest` (in `android/`), Bilder danach nach `docs/screenshots/` kopieren |
+| Beispiel-Snapshot für Kotlin-Tests erneuern | `UPDATE_WIDGET_SNAPSHOT=1 flutter test test/features/home_widgets` |
 
 ## Standort („In der Nähe“)
 
@@ -97,6 +100,19 @@ von opentransportdata.swiss, Gratis-Stufe):
   (`Accept-Encoding: gzip`), die App profitiert also schon. Den Parameter
   `IncludeOperatingDays` ignoriert der Server (an jeder Position geprüft).
 
+## Widgets
+
+Die App schickt einen Snapshot der geladenen Abfahrten an die Widgets
+(ADR 0010, Schema `docs/widget_snapshot.schema.json`); die Widgets fragen nie
+selbst die API. Android: `android/app/src/main/kotlin/ch/oevi/oevi/widget/`.
+iOS: `ios/OeviWidgets/` – das Erweiterungs-Target muss einmal in Xcode
+angelegt werden, siehe `ios/OeviWidgets/README.md`.
+
+Zum Ausprobieren: Favorit speichern, App kurz öffnen und schliessen, dann
+„Övi – Abfahrten“ auf dem Startbildschirm hinzufügen. Antippen öffnet die
+Tafel über `oevi://open/heute/haltestelle/<id>`
+(`adb shell am start -d "oevi://open/heute/haltestelle/ch%3A1%3Asloid%3A3000"`).
+
 ## Echte Fahrplandaten prüfen
 
 Mit Key lassen sich Anfragen von Hand gegen die API schicken, z. B. mit
@@ -121,7 +137,7 @@ loggen oder committen.
 `.github/workflows/ci.yml` führt aus:
 
 1. Formatierung, Token-Check, Übersetzungs-Check, `flutter analyze --fatal-infos`
-2. Tests der App (Unit, Widget, Golden, Architektur, Barrierefreiheit) und von `ojp_client`
+2. Tests der App (Unit, Widget, Golden, Architektur, Barrierefreiheit), von `ojp_client` und die Kotlin-Tests der Startbildschirm-Widgets
 3. Coverage-Gates: App ≥ 85 % gesamt, ≥ 95 % für `core`, `domain`, `application`, `data`; `ojp_client` ≥ 95 %
 4. Secret-Scan (gitleaks) und Schwachstellen-Scan (osv-scanner)
 5. Release-APK (mit Debug-Schlüssel signiert) und iOS-Build ohne Signatur

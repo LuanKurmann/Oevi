@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texte des Homescreen-Widgets. -->
+<resources>
+    <string name="widget_name">Övi – Abfahrten</string>
+    <string name="widget_description">Die nächsten Abfahrten einer Lieblingshaltestelle</string>
+    <string name="widget_updated">Stand %1$s</string>
+    <string name="widget_stale">Stand %1$s · veraltet</string>
+    <string name="widget_cancelled">fällt aus</string>
+    <string name="widget_countdown">in %s</string>
+    <string name="widget_no_favorites">Speichere in Övi eine Lieblingshaltestelle, dann erscheint sie hier.</string>
+    <string name="widget_no_departures">Gerade keine Abfahrten bekannt. Öffne Övi für neue Zeiten.</string>
+    <string name="widget_disruption">Störung</string>
+    <string name="widget_configure_title">Welche Haltestelle soll das Widget zeigen?</string>
+</resources>

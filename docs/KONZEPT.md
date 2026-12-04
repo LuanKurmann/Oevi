@@ -37,7 +37,7 @@ ein Blick aufs Widget, und du weisst Bescheid.
 |---|---|
 | Plattformen | iOS + Android |
 | Mindestversionen | iOS 17, Android 10 (API 29) |
-| Framework | Flutter (Dart), Homescreen-Widgets nativ (SwiftUI/WidgetKit, Kotlin/Jetpack Glance) |
+| Framework | Flutter (Dart), Homescreen-Widgets nativ (SwiftUI/WidgetKit, Kotlin/`RemoteViews`, siehe ADR 0010) |
 | Architektur | Feature-First Clean Architecture mit Riverpod |
 | Datenquelle | [opentransportdata.swiss](https://opentransportdata.swiss) (OJP 2.0 für Haltestellen/Abfahrten, SIRI-SX für Störungen) |
 | Backend | Zum Start keines. Architektur vorbereitet für einen späteren Mini-Proxy bzw. ein Backend |
@@ -110,7 +110,7 @@ ein Blick aufs Widget, und du weisst Bescheid.
 | **Sperrbildschirm** | iOS: rectangular/circular/inline · Android: kleines Widget | Nächste Abfahrt + Countdown |
 
 - **iOS 17:** interaktive Widgets (Refresh-Button, Favorit wechseln via `AppIntent`)
-- **Android:** Jetpack Glance, Konfigurations-Activity für Haltestelle/Filter
+- **Android:** `RemoteViews` (statt Jetpack Glance, ADR 0010), Konfigurations-Activity für die Haltestelle
 - Countdowns laufen ohne Netz weiter (Timeline-Einträge bzw. Chronometer)
 - Klare Anzeige „Stand: 07:12“, damit veraltete Daten erkennbar sind
 
@@ -382,7 +382,7 @@ Design-Tokens werden in Dart (`ThemeExtension`) sowie für die nativen Widgets i
 └───────────────┬───────────────────────────────┬─────────────────────┘
                 │ Platform Channel / home_widget │ WorkManager / BGTask
         ┌───────▼────────┐               ┌───────▼──────────┐
-        │ iOS WidgetKit  │               │ Android Glance   │
+        │ iOS WidgetKit  │               │ Android Widgets  │
         │ (SwiftUI)      │               │ (Kotlin)         │
         └────────────────┘               └──────────────────┘
 
@@ -408,7 +408,7 @@ lib/
 │   └── settings/
 └── main.dart
 ios/OeviWidgets/            # WidgetKit-Extension (SwiftUI)
-android/app/src/main/.../widget/  # Glance-Widgets (Kotlin)
+android/app/src/main/.../widget/  # Widgets mit RemoteViews (Kotlin)
 packages/
 └── ojp_client/             # Reines Dart-Paket: OJP/SIRI-SX XML ↔ Modelle (separat testbar)
 ```
@@ -423,7 +423,7 @@ packages/
 | HTTP | `dio` (Interceptors für Retry, Timeout, später Proxy) |
 | XML (OJP/SIRI) | `xml` |
 | Lokale DB | `drift` (SQLite, typisiert, migrierbar) |
-| Widgets-Bridge | `home_widget` |
+| Widgets-Bridge | eigener Kanal `ch.oevi/widgets` (ADR 0010) |
 | Hintergrund | `workmanager` (Android) bzw. `BGTaskScheduler` über Platform Channel (iOS) |
 | Notifications | `flutter_local_notifications` |
 | Standort | eigener Plattformkanal ohne Google Play Services (nur „while in use“, siehe ADR 0007) |

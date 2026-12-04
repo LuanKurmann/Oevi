@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texte des Homescreen-Widgets. -->
+<resources>
+    <string name="widget_name">Övi – Partenze</string>
+    <string name="widget_description">Le prossime partenze di una fermata preferita</string>
+    <string name="widget_updated">Aggiornato alle %1$s</string>
+    <string name="widget_stale">Aggiornato alle %1$s · vecchio</string>
+    <string name="widget_cancelled">soppresso</string>
+    <string name="widget_countdown">tra %s</string>
+    <string name="widget_no_favorites">Salva una fermata preferita in Övi e apparirà qui.</string>
+    <string name="widget_no_departures">Al momento nessuna partenza nota. Apri Övi per aggiornare.</string>
+    <string name="widget_disruption">Perturbazione</string>
+    <string name="widget_configure_title">Quale fermata deve mostrare il widget?</string>
+</resources>

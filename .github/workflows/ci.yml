@@ -138,6 +138,9 @@ jobs:
           else
             flutter build apk --release
           fi
+      - name: Widget-Tests (Kotlin, JUnit + Robolectric)
+        working-directory: android
+        run: ./gradlew :app:testDebugUnitTest --console=plain
       - name: APK hochladen
         uses: actions/upload-artifact@v4
         with:

@@ -25,6 +25,12 @@ Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss).
 </p>
 
 <p>
+  <img src="docs/screenshots/29_widget_mittel.png" width="300" alt="Startbildschirm-Widget mit Abfahrten, Störung und Countdown">
+  <img src="docs/screenshots/30_widget_mittel_dunkel.png" width="300" alt="Startbildschirm-Widget im Dunkelmodus">
+  <img src="docs/screenshots/32_widget_klein.png" width="160" alt="Kleines Widget">
+</p>
+
+<p>
   <img src="docs/screenshots/11_heute_favoriten.png" width="200" alt="Heute mit Favoriten">
   <img src="docs/screenshots/12_suche.png" width="200" alt="Haltestellensuche">
   <img src="docs/screenshots/13_abfahrtstafel.png" width="200" alt="Abfahrtstafel">

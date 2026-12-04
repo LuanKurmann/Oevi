@@ -4,12 +4,14 @@ import 'package:oevi/app/home_shell.dart';
 import 'package:oevi/app/routes.dart';
 import 'package:oevi/features/departures/presentation/departure_board_screen.dart';
 import 'package:oevi/features/disruptions/presentation/disruptions_screen.dart';
+import 'package:oevi/features/favorites/application/favorites_controller.dart';
 import 'package:oevi/features/more/presentation/about_screen.dart';
 import 'package:oevi/features/more/presentation/more_screen.dart';
 import 'package:oevi/features/more/presentation/privacy_screen.dart';
 import 'package:oevi/features/nearby/presentation/nearby_screen.dart';
 import 'package:oevi/features/search/presentation/search_screen.dart';
 import 'package:oevi/features/settings/presentation/appearance_screen.dart';
+import 'package:oevi/features/stops/application/stop_providers.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/today/presentation/today_screen.dart';
 
@@ -84,19 +86,22 @@ final routerProvider = Provider<GoRouter>((ref) {
 });
 
 /// Abfahrtstafel: Die Haltestelle kommt als `extra` mit (inkl.
-/// Verkehrsmitteln), sonst aus Pfad und Query (z. B. nach Neustart).
+/// Verkehrsmitteln), sonst aus Pfad und Query (z. B. nach Neustart) oder –
+/// beim Deep Link aus dem Homescreen-Widget – aus Favoriten bzw. Verlauf.
 GoRoute _stopRoute() => GoRoute(
   path: Routes.stopSegment,
-  builder: (_, state) {
+  builder: (context, state) {
     final extra = state.extra;
-    final stop = extra is Stop
-        ? extra
-        : Stop(
-            id: state.pathParameters['id']!,
-            name:
-                state.uri.queryParameters['name'] ??
-                state.pathParameters['id']!,
-          );
-    return DepartureBoardScreen(stop: stop);
+    if (extra is Stop) return DepartureBoardScreen(stop: extra);
+    final id = state.pathParameters['id']!;
+    final container = ProviderScope.containerOf(context, listen: false);
+    final known = [
+      for (final f in container.read(favoritesProvider)) f.stop,
+      ...container.read(recentStopsProvider),
+    ].where((s) => s.id == id).firstOrNull;
+    final name = state.uri.queryParameters['name'];
+    return DepartureBoardScreen(
+      stop: known ?? Stop(id: id, name: name ?? id),
+    );
   },
 );

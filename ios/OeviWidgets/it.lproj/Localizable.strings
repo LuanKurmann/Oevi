@@ -1,0 +1,10 @@
+/* Aus android/app/src/main/res/values-it/widget_strings.xml übernommen. */
+"widget_name" = "Övi – Partenze";
+"widget_description" = "Le prossime partenze di una fermata preferita";
+"widget_updated %@" = "Aggiornato alle %@";
+"widget_stale %@" = "Aggiornato alle %@ · vecchio";
+"widget_cancelled" = "soppresso";
+"widget_no_favorites" = "Salva una fermata preferita in Övi e apparirà qui.";
+"widget_no_departures" = "Al momento nessuna partenza nota. Apri Övi per aggiornare.";
+"widget_configure_title" = "Quale fermata deve mostrare il widget?";
+"widget_favorite" = "Fermata preferita";

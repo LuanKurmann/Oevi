@@ -1,0 +1,10 @@
+/* Aus android/app/src/main/res/values/widget_strings.xml übernommen. */
+"widget_name" = "Övi – Abfahrten";
+"widget_description" = "Die nächsten Abfahrten einer Lieblingshaltestelle";
+"widget_updated %@" = "Stand %@";
+"widget_stale %@" = "Stand %@ · veraltet";
+"widget_cancelled" = "fällt aus";
+"widget_no_favorites" = "Speichere in Övi eine Lieblingshaltestelle, dann erscheint sie hier.";
+"widget_no_departures" = "Gerade keine Abfahrten bekannt. Öffne Övi für neue Zeiten.";
+"widget_configure_title" = "Welche Haltestelle soll das Widget zeigen?";
+"widget_favorite" = "Lieblingshaltestelle";

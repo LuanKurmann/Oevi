@@ -5,6 +5,8 @@ import UIKit
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   /// Standort für „In der Nähe“ (eigener Kanal, ohne Plugin).
   private var location: LocationChannel?
+  /// Snapshot für die Startbildschirm-Widgets.
+  private var widgets: WidgetChannel?
 
   override func application(
     _ application: UIApplication,
@@ -17,6 +19,9 @@ import UIKit
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "OeviLocationChannel") {
       location = LocationChannel(messenger: registrar.messenger())
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "OeviWidgetChannel") {
+      widgets = WidgetChannel(messenger: registrar.messenger())
     }
   }
 }

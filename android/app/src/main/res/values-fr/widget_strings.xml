@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texte des Homescreen-Widgets. -->
+<resources>
+    <string name="widget_name">Övi – Départs</string>
+    <string name="widget_description">Les prochains départs d’un arrêt favori</string>
+    <string name="widget_updated">État à %1$s</string>
+    <string name="widget_stale">État à %1$s · ancien</string>
+    <string name="widget_cancelled">supprimé</string>
+    <string name="widget_countdown">dans %s</string>
+    <string name="widget_no_favorites">Enregistre un arrêt favori dans Övi, il apparaîtra ici.</string>
+    <string name="widget_no_departures">Aucun départ connu pour l’instant. Ouvre Övi pour actualiser.</string>
+    <string name="widget_disruption">Perturbation</string>
+    <string name="widget_configure_title">Quel arrêt le widget doit-il afficher ?</string>
+</resources>

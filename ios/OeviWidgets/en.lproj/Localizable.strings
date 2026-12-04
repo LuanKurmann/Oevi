@@ -1,0 +1,10 @@
+/* Aus android/app/src/main/res/values-en/widget_strings.xml übernommen. */
+"widget_name" = "Övi – Departures";
+"widget_description" = "Next departures from a favourite stop";
+"widget_updated %@" = "As of %@";
+"widget_stale %@" = "As of %@ · outdated";
+"widget_cancelled" = "cancelled";
+"widget_no_favorites" = "Save a favourite stop in Övi and it will show up here.";
+"widget_no_departures" = "No departures known right now. Open Övi for new times.";
+"widget_configure_title" = "Which stop should the widget show?";
+"widget_favorite" = "Favourite stop";

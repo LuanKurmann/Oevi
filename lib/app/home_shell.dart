@@ -6,20 +6,51 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oevi/core/result.dart';
 import 'package:oevi/features/disruptions/application/disruption_providers.dart';
+import 'package:oevi/features/favorites/application/favorites_controller.dart';
+import 'package:oevi/features/home_widgets/application/widget_sync.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
 
 /// Grundgerüst mit Tab-Leiste.
-class HomeShell extends ConsumerWidget {
+class HomeShell extends ConsumerStatefulWidget {
   const new({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends ConsumerState<HomeShell> {
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    // Verlässt man die App, bekommen die Homescreen-Widgets den neusten
+    // Stand.
+    _lifecycle = AppLifecycleListener(
+      onHide: () => unawaited(ref.read(widgetSyncProvider.notifier).flush()),
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  StatefulNavigationShell get navigationShell => widget.navigationShell;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     // Zahl der laufenden Störungen an Lieblingshaltestellen.
     final active = ref.watch(activeDisruptionCountProvider);
     // Övi merkt sich laufende Störungen und erkennt, wann sie behoben sind.
+    // Andere Favoriten → Widgets sofort neu.
+    ref.listen(favoritesProvider, (_, _) {
+      unawaited(ref.read(widgetSyncProvider.notifier).flush(force: true));
+    });
     ref.listen(favoriteDisruptionsProvider, (_, next) {
       if (next case AsyncData(value: Ok(:final value))) {
         unawaited(
