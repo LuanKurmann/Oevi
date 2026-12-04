@@ -197,5 +197,9 @@
   "disruptionsNoFavoritesMessage": "Enregistre des arrêts en favoris, et Övi te signalera ici les perturbations sur tes trajets.",
   "disruptionsSourceHint": "Övi affiche les avis concernant les prochains départs de tes arrêts favoris.",
   "disruptionsLoading": "Övi cherche des perturbations …",
-  "disruptionsBadge": "{count, plural, =1{1 perturbation} other{{count} perturbations}}"
+  "disruptionsBadge": "{count, plural, =1{1 perturbation} other{{count} perturbations}}",
+  "disruptionResolved": "Résolu",
+  "disruptionResolvedMessage": "Övi roule de nouveau normalement.",
+  "disruptionAffected": "Concernait {names}",
+  "disruptionDismiss": "Masquer"
 }

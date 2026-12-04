@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" width="280" height="220" role="img" aria-labelledby="t">
+<title id="t">Störung behoben</title>
+<defs><clipPath id="c"><rect width="280" height="220" rx="28"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="280" height="220" fill="#EAF6FB"/>
+<path d="M0 168 L46 128 L84 152 L132 112 L186 158 L240 126 L280 146 V220 H0Z" fill="#9DB4D3" opacity=".45"/>
+<rect y="178" width="280" height="42" fill="#A8D8A0" opacity=".55"/>
+<g id="track"><rect x="8" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="30" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="52" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="74" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="96" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="118" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="140" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="162" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="184" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="206" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="228" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="250" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><rect x="272" y="186" width="12" height="5" rx="1.5" fill="#B79B7A"/><path d="M0 184 H280" stroke="#6B7A8F" stroke-width="4"/></g>
+<g id="oevi"><g transform="translate(14 129.0) scale(0.5)"><defs><clipPath id="dzStö-body"><path d="M38 34 H184 Q220 34 225 70 V84 Q225 96 213 96 H30 Q20 96 20 86 V48 Q20 34 38 34Z"/></clipPath></defs>
+<ellipse id="shadow" cx="120" cy="110" rx="100" ry="4" fill="#1F2A37" opacity=".12"/>
+<g id="pantograph" fill="none" stroke="#1F2A37" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M104 34 L120 18 L106 6"/><path d="M94 6 H124"/>
+</g>
+<rect id="roof" x="88" y="28" width="40" height="8" rx="4" fill="#0A5A61"/>
+<g id="wheels"><g><circle cx="52" cy="101" r="9" fill="#1F2A37"/><circle cx="52" cy="101" r="3" fill="#8E97B8"/></g><g><circle cx="80" cy="101" r="9" fill="#1F2A37"/><circle cx="80" cy="101" r="3" fill="#8E97B8"/></g><g><circle cx="160" cy="101" r="9" fill="#1F2A37"/><circle cx="160" cy="101" r="3" fill="#8E97B8"/></g><g><circle cx="188" cy="101" r="9" fill="#1F2A37"/><circle cx="188" cy="101" r="3" fill="#8E97B8"/></g></g>
+<g id="body">
+  <path d="M38 34 H184 Q220 34 225 70 V84 Q225 96 213 96 H30 Q20 96 20 86 V48 Q20 34 38 34Z" fill="#0E7C86"/>
+  <g clip-path="url(#dzStö-body)">
+    <rect x="18" y="76" width="210" height="7" fill="#FFA374"/>
+    <rect x="18" y="88" width="210" height="10" fill="#0A5A61" opacity=".35"/>
+  </g>
+  <path d="M40 40 H170" stroke="#3FA3AB" stroke-width="3.5" stroke-linecap="round"/>
+  <g id="windows"><rect x="34" y="46" width="30" height="22" rx="7" fill="#EAF7F8"/><rect x="72" y="46" width="30" height="22" rx="7" fill="#EAF7F8"/><rect x="110" y="46" width="30" height="22" rx="7" fill="#EAF7F8"/></g>
+</g>
+<g id="face">
+  <path id="windshield" d="M152 51 Q152 46 157 46 H190 Q212 47 219 72 H157 Q152 72 152 67Z" fill="#EAF7F8"/>
+  <path d="M158 51 Q160 49 166 49" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g id="eyes"><path d="M192 58 Q197 50 202 58" fill="none" stroke="#1F2A37" stroke-width="3" stroke-linecap="round"/></g>
+  <ellipse id="cheeks" cx="193" cy="66" rx="4.5" ry="3" fill="#F4B6C2"/>
+  <path id="mouth" d="M203 63 Q208 71 212 63 Z" fill="#1F2A37" stroke="#1F2A37" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+<g id="headlights"><circle cx="221" cy="86" r="4" fill="#FFE29A"/></g>
+<g id="extras" fill="#F27A93"><path d="M214 22 c0 -4 6 -5 7 -1 c1 -4 7 -3 7 1 c0 5 -7 8 -7 8 s-7 -3 -7 -8z"/></g></g></g>
+<g id="prop"><g id="barrier-open"><g transform="translate(214 184)">
+  <path d="M0 0 V-44" stroke="#1F2A37" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(0 -44) rotate(-80)"><rect x="0" y="-7" width="76" height="14" rx="3" fill="#BE3241"/><g transform="translate(0 -7)"><path d="M6 0 l8 0 l-6 14 l-8 0Z" fill="#fff"/><path d="M20 0 l8 0 l-6 14 l-8 0Z" fill="#fff"/><path d="M34 0 l8 0 l-6 14 l-8 0Z" fill="#fff"/><path d="M48 0 l8 0 l-6 14 l-8 0Z" fill="#fff"/><path d="M62 0 l8 0 l-6 14 l-8 0Z" fill="#fff"/></g></g>
+</g></g>
+<g id="sparkles" fill="#FFD27A"><circle cx="160" cy="70" r="4"/><circle cx="250" cy="96" r="3"/><circle cx="182" cy="112" r="2.5"/></g></g>
+</g>
+</svg>

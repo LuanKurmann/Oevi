@@ -34,6 +34,7 @@ Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss).
   <img src="docs/screenshots/20_heute_echtes_wetter_regen.png" width="200" alt="Heute mit echtem Wetter (Regen)">
   <img src="docs/screenshots/22_stoerungen.png" width="200" alt="Störungen der Lieblingshaltestellen">
   <img src="docs/screenshots/25_echt_lugano_stoerungen_it.png" width="200" alt="Abfahrtstafel Lugano mit echten Störungsmeldungen (italienisch)">
+  <img src="docs/screenshots/28_stoerung_behoben.png" width="200" alt="Störung behoben">
   <img src="docs/screenshots/02_heute_nacht_dunkel.png" width="200" alt="Heute, Nacht, dunkel">
   <img src="docs/screenshots/07_darstellung.png" width="200" alt="Darstellung">
 </p>

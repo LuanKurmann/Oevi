@@ -882,5 +882,26 @@
         "type": "int"
       }
     }
+  },
+  "disruptionResolved": "Behoben",
+  "@disruptionResolved": {
+    "description": "Status: behoben"
+  },
+  "disruptionResolvedMessage": "Övi fährt wieder ganz normal.",
+  "@disruptionResolvedMessage": {
+    "description": "Behoben: Untertitel"
+  },
+  "disruptionAffected": "Betraf {names}",
+  "@disruptionAffected": {
+    "description": "Betraf Favoriten",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "disruptionDismiss": "Ausblenden",
+  "@disruptionDismiss": {
+    "description": "Knopf: ausblenden"
   }
 }

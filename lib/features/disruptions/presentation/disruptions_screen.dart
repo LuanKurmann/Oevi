@@ -16,6 +16,7 @@ import 'package:oevi/features/disruptions/application/disruption_providers.dart'
 import 'package:oevi/features/disruptions/domain/affected_disruption.dart';
 import 'package:oevi/features/disruptions/presentation/disruption_card.dart';
 import 'package:oevi/features/disruptions/presentation/disruption_sheet.dart';
+import 'package:oevi/features/disruptions/presentation/resolved_card.dart';
 import 'package:oevi/features/favorites/application/favorites_controller.dart';
 import 'package:oevi/features/transit/application/transit_providers.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
@@ -29,6 +30,32 @@ class DisruptionsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final hasFavorites = ref.watch(favoritesProvider).isNotEmpty;
     final result = ref.watch(favoriteDisruptionsProvider);
+    final resolved = ref.watch(resolvedDisruptionsProvider);
+    final favoriteTitles = {
+      for (final f in ref.watch(favoritesProvider)) f.id: f.title,
+    };
+    final resolvedCards = [
+      for (final r in resolved)
+        Padding(
+          padding: const EdgeInsets.only(bottom: OeviSpacing.md),
+          child: ResolvedCard(
+            key: ValueKey('resolved-${r.disruption.id}'),
+            disruption: r.disruption,
+            footer: r.favoriteIds.isEmpty
+                ? null
+                : l10n.disruptionAffected(
+                    r.favoriteIds
+                        .map((id) => favoriteTitles[id] ?? id)
+                        .join(', '),
+                  ),
+            onDismiss: () => unawaited(
+              ref
+                  .read(resolvedDisruptionsProvider.notifier)
+                  .dismiss(r.disruption.id),
+            ),
+          ),
+        ),
+    ];
     final demo = ref.watch(isDemoModeProvider);
 
     Future<void> refresh() async {
@@ -53,7 +80,8 @@ class DisruptionsScreen extends ConsumerWidget {
                 onAction: () => context.go(Routes.search),
               ),
             ),
-            (_, AsyncData(value: Ok(value: final list))) when list.isEmpty =>
+            (_, AsyncData(value: Ok(value: (items: final list, complete: _))))
+                when list.isEmpty && resolvedCards.isEmpty =>
               _centered(
                 EmptyState(
                   illustration: OeviAssets.noDisruptions,
@@ -61,10 +89,11 @@ class DisruptionsScreen extends ConsumerWidget {
                   message: l10n.noDisruptionsMessage,
                 ),
               ),
-            (_, AsyncData(value: Ok(value: final list))) => _List(
-              items: list,
-              now: now,
-            ),
+            (
+              _,
+              AsyncData(value: Ok(value: (items: final list, complete: _))),
+            ) =>
+              _List(items: list, now: now, header: resolvedCards),
             (_, AsyncData(value: Err(:final failure))) => _centered(
               FailureView(
                 failure: failure,
@@ -102,10 +131,13 @@ class DisruptionsScreen extends ConsumerWidget {
 }
 
 class _List extends StatelessWidget {
-  const new({required this.items, required this.now});
+  const new({required this.items, required this.now, this.header = const []});
 
   final List<AffectedDisruption> items;
   final DateTime now;
+
+  /// Behobene Störungen oben.
+  final List<Widget> header;
 
   @override
   Widget build(BuildContext context) {
@@ -114,6 +146,13 @@ class _List extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(OeviSpacing.lg),
       children: [
+        ...header,
+        if (items.isEmpty)
+          EmptyState(
+            illustration: OeviAssets.noDisruptions,
+            title: l10n.noDisruptionsTitle,
+            message: l10n.noDisruptionsMessage,
+          ),
         for (final (i, item) in items.indexed)
           Padding(
             padding: const EdgeInsets.only(bottom: OeviSpacing.md),

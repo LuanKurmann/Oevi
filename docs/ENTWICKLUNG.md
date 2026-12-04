@@ -76,6 +76,27 @@ Lieblingshaltestelle, auf ≈ 1 km gerundet und höchstens stündlich.
 (`test/helpers/fake_weather.dart`) ein; eigenes Wetter über den Parameter
 `weather:`.
 
+## Limits der Fahrplan-API
+
+Gemessen am 4. Dezember 2026 (Antwort-Header von
+`api.opentransportdata.swiss/ojp20`, deckt sich mit der OJP-Beschreibung
+von opentransportdata.swiss, Gratis-Stufe):
+
+| Header | Wert | Bedeutung |
+|---|---|---|
+| `X-Ratelimit-Limit` | 50 | Abfragen pro Minute und Key |
+| `X-Quota-Limit` | 20 000 | Abfragen pro Tag und Key |
+
+- **Der Key steckt im APK**, alle Installationen teilen sich diese Limits.
+  Für eine öffentliche Verteilung braucht es vorher den Mini-Proxy mit
+  Caching (Roadmap v1.x), siehe [TODO.md](TODO.md).
+- Überschreitungen liefern HTTP 429; Övi zeigt dann „Kurz verschnaufen“
+  und den letzten Stand.
+- **Datenmenge:** Eine Tafel mit 20 Abfahrten ist unkomprimiert ~63 KB, mit
+  gzip ~6 KB. Der HTTP-Client (`dart:io`) fordert gzip von sich aus an
+  (`Accept-Encoding: gzip`), die App profitiert also schon. Den Parameter
+  `IncludeOperatingDays` ignoriert der Server (an jeder Position geprüft).
+
 ## Echte Fahrplandaten prüfen
 
 Mit Key lassen sich Anfragen von Hand gegen die API schicken, z. B. mit

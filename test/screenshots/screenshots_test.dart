@@ -2,6 +2,7 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,6 +21,7 @@ import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/transit/application/transit_providers.dart';
 import 'package:oevi/features/transit/data/demo_transit_gateway.dart';
 import 'package:oevi/features/transit/data/ojp_transit_gateway.dart';
+import 'package:oevi/features/transit/data/shared_prefs_stores.dart';
 import 'package:ojp_client/ojp_client.dart';
 
 import '../app/appearance_test.dart' show openAppearance;
@@ -484,5 +486,37 @@ void main() {
     ) async {
       await board(tester, biel, 'fr', name: '27_echt_biel_bauarbeiten_fr');
     });
+  });
+
+  testWidgets('28 Störung behoben', (tester) async {
+    final bern = demoStop('Bern');
+    await pumpOeviApp(
+      tester,
+      size: size,
+      devicePixelRatio: dpr,
+      now: DateTime(2026, 12, 4, 7, 42),
+      prefs: {
+        ...favoritePrefs([
+          Favorite(stop: bern, label: 'Zuhause', emoji: '🏠'),
+          Favorite(stop: demoStop('Zürich HB'), label: 'Büro', emoji: '💼'),
+        ]),
+        SharedPrefsDisruptionMemoryStore.key: jsonEncode({
+          'seen': [
+            {
+              'disruption': {
+                'id': 'demo:weiche',
+                'title': 'Weichenstörung in Bern: S-Bahnen fallen aus.',
+                'cause': 'technical',
+              },
+              'at': DateTime(2026, 12, 4, 7).toUtc().toIso8601String(),
+              'favorites': [bern.id],
+            },
+          ],
+          'resolved': const <Object>[],
+        }),
+      },
+    );
+    await openTab(tester, 'Störungen');
+    await shot('28_stoerung_behoben');
   });
 }

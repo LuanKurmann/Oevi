@@ -52,13 +52,14 @@ final class Favorite {
   bool get hasCustomLabel => title != stop.name;
 
   Favorite copyWith({
+    Stop? stop,
     String? label,
     String? emoji,
     DepartureFilter? filter,
     bool clearLabel = false,
     bool clearEmoji = false,
   }) => Favorite(
-    stop: stop,
+    stop: stop ?? this.stop,
     label: clearLabel ? null : label ?? this.label,
     emoji: clearEmoji ? null : emoji ?? this.emoji,
     filter: filter ?? this.filter,

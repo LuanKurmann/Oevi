@@ -359,7 +359,9 @@ void main() {
           const [Favorite(stop: bern), Favorite(stop: thun)],
         );
         final partial = await c.read(favoriteDisruptionsProvider.future);
-        expect(partial.valueOrNull!.single.disruption.id, 'a');
+        expect(partial.valueOrNull!.items.single.disruption.id, 'a');
+        // Eine Tafel fehlte → nicht vollständig.
+        expect(partial.valueOrNull!.complete, isFalse);
         expect(c.read(activeDisruptionCountProvider), 1);
 
         c = await container(
@@ -373,10 +375,10 @@ void main() {
         expect(c.read(activeDisruptionCountProvider), 0);
 
         c = await container({}, const []);
-        expect(
-          (await c.read(favoriteDisruptionsProvider.future)).valueOrNull,
-          isEmpty,
-        );
+        final empty = (await c.read(favoriteDisruptionsProvider.future))
+            .valueOrNull!;
+        expect(empty.items, isEmpty);
+        expect(empty.complete, isTrue);
       },
     );
   });

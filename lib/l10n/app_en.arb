@@ -197,5 +197,9 @@
   "disruptionsNoFavoritesMessage": "Save stops as favourites and Övi will report disruptions on your journeys here.",
   "disruptionsSourceHint": "Övi shows notices about the next departures at your favourite stops.",
   "disruptionsLoading": "Övi is checking for disruptions …",
-  "disruptionsBadge": "{count, plural, =1{1 disruption} other{{count} disruptions}}"
+  "disruptionsBadge": "{count, plural, =1{1 disruption} other{{count} disruptions}}",
+  "disruptionResolved": "Resolved",
+  "disruptionResolvedMessage": "Övi is running normally again.",
+  "disruptionAffected": "Affected {names}",
+  "disruptionDismiss": "Dismiss"
 }

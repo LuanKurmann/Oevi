@@ -652,4 +652,18 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get disruptionResolved => 'Résolu';
+
+  @override
+  String get disruptionResolvedMessage => 'Övi roule de nouveau normalement.';
+
+  @override
+  String disruptionAffected(String names) {
+    return 'Concernait $names';
+  }
+
+  @override
+  String get disruptionDismiss => 'Masquer';
 }

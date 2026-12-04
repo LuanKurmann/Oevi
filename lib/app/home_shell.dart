@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:oevi/core/result.dart';
 import 'package:oevi/features/disruptions/application/disruption_providers.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
 
@@ -18,6 +19,14 @@ class HomeShell extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     // Zahl der laufenden Störungen an Lieblingshaltestellen.
     final active = ref.watch(activeDisruptionCountProvider);
+    // Övi merkt sich laufende Störungen und erkennt, wann sie behoben sind.
+    ref.listen(favoriteDisruptionsProvider, (_, next) {
+      if (next case AsyncData(value: Ok(:final value))) {
+        unawaited(
+          ref.read(resolvedDisruptionsProvider.notifier).observe(value),
+        );
+      }
+    });
     Widget withBadge(Widget icon) => active == 0
         ? icon
         : Semantics(

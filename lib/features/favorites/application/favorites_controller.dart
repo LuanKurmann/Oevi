@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:oevi/core/providers.dart';
 import 'package:oevi/features/departures/domain/departure_filter.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
+import 'package:oevi/features/stops/domain/mode_refinement.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/transit/data/shared_prefs_stores.dart';
 
@@ -52,6 +54,16 @@ class FavoritesController extends Notifier<List<Favorite>> {
     for (final f in state)
       if (f.id == favorite.id) favorite else f,
   ]);
+
+  /// Ergänzt die Verkehrsmittel der Haltestelle [stopId] mit denen aus
+  /// ihren Abfahrten (siehe `refineModes`). Speichert nur bei Änderung.
+  Future<void> learnModes(String stopId, Iterable<TransitMode> seen) async {
+    final favorite = state.where((f) => f.id == stopId).firstOrNull;
+    if (favorite == null) return;
+    final modes = refineModes(favorite.stop.modes, seen);
+    if (listEquals(modes, favorite.stop.modes)) return;
+    await update(favorite.copyWith(stop: withModes(favorite.stop, modes)));
+  }
 
   /// Verschiebt den Favoriten an [from] auf Position [to].
   Future<void> reorder(int from, int to) => _set(moveFavorite(state, from, to));

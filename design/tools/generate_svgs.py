@@ -622,6 +622,20 @@ def disruption_other() -> str:
     return _disruption_frame(P["skyLight"], prop, "Störung")
 
 
+def disruption_resolved() -> str:
+    """Störung behoben: Schranke hochgeklappt, Övi fährt fröhlich los.
+
+    Den grünen Haken zeichnet die App animiert darüber.
+    """
+    stripes = "".join(f'<path d="M{6 + i * 14} 0 l8 0 l-6 14 l-8 0Z" fill="#fff"/>' for i in range(5))
+    prop = f'''<g id="barrier-open"><g transform="translate(214 184)">
+  <path d="M0 0 V-44" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(0 -44) rotate(-80)"><rect x="0" y="-7" width="76" height="14" rx="3" fill="{TOKENS["status"]["light"]["cancelled"]}"/><g transform="translate(0 -7)">{stripes}</g></g>
+</g></g>
+<g id="sparkles" fill="{P["sun"]}"><circle cx="160" cy="70" r="4"/><circle cx="250" cy="96" r="3"/><circle cx="182" cy="112" r="2.5"/></g>'''
+    return _disruption_frame(P["skyLight"], prop, "Störung behoben", mood="happy")
+
+
 # --------------------------------------------------------------------------
 # App-Icon (viewBox 0 0 1024 1024)
 # --------------------------------------------------------------------------
@@ -670,6 +684,7 @@ def main() -> None:
         ("accident", disruption_accident),
         ("event", disruption_event),
         ("other", disruption_other),
+        ("resolved", disruption_resolved),
     ]:
         write(f"disruptions/{name}.svg", make())
     write("app_icon/app_icon.svg", app_icon())

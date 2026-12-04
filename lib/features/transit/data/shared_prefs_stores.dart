@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:oevi/features/departures/domain/departure_board.dart';
 import 'package:oevi/features/departures/domain/departure_repository.dart';
+import 'package:oevi/features/disruptions/domain/resolved_disruptions.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/stops/domain/stop_repository.dart';
@@ -101,4 +102,40 @@ class SharedPrefsDepartureCache implements DepartureCache {
       jsonEncode(board.toJson()),
     );
   }
+}
+
+/// Gesehene und behobene Störungen in den SharedPreferences.
+class SharedPrefsDisruptionMemoryStore implements DisruptionMemoryStore {
+  new(this._prefs);
+
+  static const key = 'disruptions.memory.v1';
+
+  final SharedPreferences _prefs;
+
+  @override
+  DisruptionMemory load() {
+    final raw = _prefs.getString(key);
+    if (raw == null) return (seen: const [], resolved: const []);
+    try {
+      final json = jsonDecode(raw) as Map<String, Object?>;
+      List<ResolvedDisruption> list(Object? v) => [
+        if (v is List)
+          for (final e in v)
+            if (e is Map<String, Object?>) ResolvedDisruption.fromJson(e),
+      ];
+      return (seen: list(json['seen']), resolved: list(json['resolved']));
+    } on Object {
+      // Kaputter Eintrag: von vorne beginnen statt abstürzen.
+      return (seen: const [], resolved: const []);
+    }
+  }
+
+  @override
+  Future<void> save(DisruptionMemory memory) => _prefs.setString(
+    key,
+    jsonEncode({
+      'seen': [for (final s in memory.seen) s.toJson()],
+      'resolved': [for (final r in memory.resolved) r.toJson()],
+    }),
+  );
 }

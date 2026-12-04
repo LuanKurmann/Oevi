@@ -50,3 +50,8 @@ List<AffectedDisruption> collectDisruptions(
       ),
   ]..sort((a, b) => compareDisruptions(a.disruption, b.disruption, utc));
 }
+
+/// Störungen der Favoriten. `complete` ist nur wahr, wenn alle Tafeln frisch
+/// geladen wurden (kein Fehler, kein Offline-Stand, alle Favoriten) – nur
+/// dann darf Övi eine fehlende Meldung als „behoben“ deuten.
+typedef FavoriteDisruptions = ({List<AffectedDisruption> items, bool complete});

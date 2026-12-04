@@ -48,6 +48,17 @@ festgehalten.
    dem Vierwaldstättersee, Bauarbeiten am Wochenende in Zürich) in vier
    Sprachen.
 
+## Nachtrag: „Störung behoben“
+
+Övi merkt sich laufende Störungen der Favoriten (`disruptions.memory.v1`,
+nur lokal). Fehlt eine beim nächsten **vollständigen** Stand (alle
+Favoriten-Tafeln frisch geladen, kein Fehler, kein Offline-Stand), gilt sie
+als behoben: Karte „Behoben“ mit hochgeklappter Schranke, Övi rollt herein,
+ein grüner Haken ploppt auf. Sie bleibt 12 Stunden oder bis zum Ausblenden.
+Geplante Störungen, die nie begonnen haben, und Störungen entfernter
+Favoriten zählen nicht. Die Beobachtung läuft über die Tab-Leiste, also
+auch, ohne dass der Tab offen ist.
+
 ## Befunde aus den Echtdaten (3. Dezember 2026)
 
 - In Biel verwiesen **alle** Abfahrten auf eine abgelaufene Meldung ohne

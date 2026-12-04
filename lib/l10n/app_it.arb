@@ -197,5 +197,9 @@
   "disruptionsNoFavoritesMessage": "Salva le fermate tra i preferiti e Övi ti segnalerà qui le perturbazioni sui tuoi tragitti.",
   "disruptionsSourceHint": "Övi mostra gli avvisi relativi alle prossime partenze delle tue fermate preferite.",
   "disruptionsLoading": "Övi cerca perturbazioni …",
-  "disruptionsBadge": "{count, plural, =1{1 perturbazione} other{{count} perturbazioni}}"
+  "disruptionsBadge": "{count, plural, =1{1 perturbazione} other{{count} perturbazioni}}",
+  "disruptionResolved": "Risolto",
+  "disruptionResolvedMessage": "Övi viaggia di nuovo normalmente.",
+  "disruptionAffected": "Riguardava {names}",
+  "disruptionDismiss": "Nascondi"
 }

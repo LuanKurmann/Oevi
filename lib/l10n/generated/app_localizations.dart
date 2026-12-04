@@ -1145,6 +1145,30 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'{count, plural, =1{1 Störung} other{{count} Störungen}}'**
   String disruptionsBadge(int count);
+
+  /// Status: behoben
+  ///
+  /// In de, this message translates to:
+  /// **'Behoben'**
+  String get disruptionResolved;
+
+  /// Behoben: Untertitel
+  ///
+  /// In de, this message translates to:
+  /// **'Övi fährt wieder ganz normal.'**
+  String get disruptionResolvedMessage;
+
+  /// Betraf Favoriten
+  ///
+  /// In de, this message translates to:
+  /// **'Betraf {names}'**
+  String disruptionAffected(String names);
+
+  /// Knopf: ausblenden
+  ///
+  /// In de, this message translates to:
+  /// **'Ausblenden'**
+  String get disruptionDismiss;
 }
 
 class _AppLocalizationsDelegate

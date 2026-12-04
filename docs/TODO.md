@@ -25,12 +25,18 @@ bei den Abfahrtsabfragen an den eigenen Haltestellen mitkommen
   Aktualisierungsrhythmus, Datenschutz (nur Regionen/Linien senden, nie
   Standort).
 
+## Key-Schutz und Kontingent (vor dem Release)
+
+Gratis-Key: 50 Abfragen pro Minute, 20 000 pro Tag – für **alle**
+Installationen zusammen, weil der Key im APK steckt (und auslesbar ist).
+Schon wenige Dutzend gleichzeitig offene Tafeln (Aktualisierung alle 30 s)
+reichen für das Minutenlimit. Vor einer öffentlichen Verteilung: Mini-Proxy
+(Roadmap v1.x) mit eigenem Key, Caching je Haltestelle (z. B. 20 s) und
+Drosselung; die App spricht dann nur den Proxy an (`OJP_ENDPOINT`).
+
 ## Weitere
 
-- Störungen: Animation „Störung behoben“ (gesehene Meldungen lokal merken,
-  Absperrung wird weggeräumt, grüner Haken).
 - Störungen: Benachrichtigungen bei neuen Meldungen (mit den Routinen).
 
-- Wetter: echte Open-Meteo-Erfolgsantwort als Fixture aufzeichnen (ADR 0008).
 - Wetter für mehrere Orte (z. B. Zuhause und Büro).
 - Standort und Wetter auf echten Geräten testen (Android und iOS).

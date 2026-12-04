@@ -43,7 +43,10 @@ opentransportdata.swiss getestet (3. Dezember 2026).
   `telecabin` + `FunicularSubmode=funicular`. Unterscheidbar nur über die
   Kurzbezeichnung der Abfahrt (`CC`, `FUN`, `GB`, `LB`, `PB`, `SL`).
   Die Haltestellensuche liefert keine Kurzbezeichnung → dort vorsichtig
-  „Luftseilbahn“.
+  „Luftseilbahn“. Nachtrag: Sobald eine Tafel frisch geladen ist,
+  übernehmen Favoriten und Suchverlauf die genaueren Verkehrsmittel aus den
+  Abfahrten (`refineModes`), z. B. Zahnradbahn statt Luftseilbahn oder
+  zusätzlich S-Bahn.
 - Schiffe und Bergbahnen haben als `PublishedServiceName` interne Nummern
   (`3600`, `2510`). Övi zeigt dann die Produktkategorie (`BAT`, `FUN`, …).
 - Gleisangaben werden oft nur präzisiert (`41/42` → `42`, `7` → `7AB`).
@@ -55,7 +58,10 @@ opentransportdata.swiss getestet (3. Dezember 2026).
   ohne Gross-/Kleinschreibung.
 - Antwortzeiten 0,4–1,1 s; eine Tafel mit 20 Abfahrten ist ~65 KB gross
   (viel davon Betriebstage-Muster und Attribute). `IncludeOperatingDays`
-  wurde vom Server ignoriert.
+  ignoriert der Server an jeder Position. Mit gzip, das der HTTP-Client
+  von sich aus anfordert, sind es nur ~6 KB.
+- Limits (Antwort-Header): 50 Abfragen pro Minute, 20 000 pro Tag je Key,
+  siehe docs/ENTWICKLUNG.md.
 - Zeiten kommen in UTC (`…Z`), Antwort-Zeitstempel mit `+01:00`.
 
 ## Folgen

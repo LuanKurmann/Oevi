@@ -133,8 +133,8 @@ void main() {
       expect(
         parseOpenMeteo(_fixture('open_meteo_current.json')),
         const Result<CurrentWeather>.ok((
-          condition: WeatherCondition.cloudy,
-          temperature: 4.2,
+          condition: WeatherCondition.fog,
+          temperature: -0.2,
         )),
       );
     });
@@ -174,7 +174,7 @@ void main() {
           }),
         );
         final result = await source.current(const GeoPoint(47.3781, 8.5402));
-        expect(result.valueOrNull?.condition, WeatherCondition.cloudy);
+        expect(result.valueOrNull?.condition, WeatherCondition.fog);
         expect(sent.url.host, 'api.open-meteo.com');
         expect(sent.url.queryParameters, {
           'latitude': '47.38',

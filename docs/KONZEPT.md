@@ -660,6 +660,6 @@ on tag:
 - [ ] Wer erstellt Illustrationen und Rive-Animationen (selbst, Freelancer, Budget)?
 - [x] Wetterquelle: Open-Meteo (ADR 0008)
 - [ ] Störungen schweizweit über SIRI-SX (Variante B), siehe [TODO.md](TODO.md)
-- [ ] Aktuelle Rate-Limits und Nutzungsbedingungen von opentransportdata.swiss prüfen und dokumentieren
+- [x] Rate-Limits von opentransportdata.swiss geprüft: 50/min, 20 000/Tag je Key (siehe docs/ENTWICKLUNG.md). Nutzungsbedingungen vor dem Release nochmals lesen.
 - [ ] Verantwortliche Stelle für Impressum und Datenschutzerklärung (Privatperson oder Firma)
 - [ ] Vorgehen GPL ↔ App Store klären
