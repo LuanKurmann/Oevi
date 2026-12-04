@@ -9,6 +9,10 @@
   "properties": {
     "v": { "type": "integer", "const": 1 },
     "generatedAt": { "type": "string" },
+    "lang": {
+      "description": "Sprache der App (Einstellung in Övi). Fehlt sie, gilt die Systemsprache.",
+      "enum": ["de", "fr", "it", "en"]
+    },
     "favorites": {
       "type": "array",
       "maxItems": 8,

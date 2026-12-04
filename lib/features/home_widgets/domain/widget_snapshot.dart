@@ -22,9 +22,11 @@ Map<String, Object?> buildWidgetSnapshot({
   required List<Favorite> favorites,
   required DepartureBoard? Function(String stopId) boardFor,
   required DateTime now,
+  String? language,
 }) => {
   'v': widgetSnapshotVersion,
   'generatedAt': _iso(now),
+  'lang': ?language,
   'favorites': [
     for (final f in favorites.take(widgetMaxFavorites))
       _favorite(f, boardFor(f.id), now),

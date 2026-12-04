@@ -19,6 +19,7 @@ class WidgetSnapshotTest {
 
     @Test
     fun liestAlleFelder() {
+        assertEquals("de", snapshot.language)
         assertEquals(now, snapshot.generatedAt)
         assertEquals(listOf("Zuhause", "Zürich HB", "Ohne Tafel"), snapshot.favorites.map { it.title })
         val bern = snapshot.favorites[0]

@@ -31,7 +31,7 @@ struct DeparturesView: View {
       }
       if favorite == nil {
         Spacer()
-        Text(entry.hasFavorites ? "widget_no_departures" : "widget_no_favorites")
+        Text(widgetText(entry.hasFavorites ? "widget_no_departures" : "widget_no_favorites", entry.language))
           .font(.footnote)
           .foregroundStyle(.secondary)
           .multilineTextAlignment(.center)
@@ -39,12 +39,15 @@ struct DeparturesView: View {
         Spacer()
       } else if departures.isEmpty {
         Spacer()
-        Text("widget_no_departures").font(.footnote).foregroundStyle(.secondary)
+        Text(widgetText("widget_no_departures", entry.language)).font(.footnote).foregroundStyle(.secondary)
           .frame(maxWidth: .infinity)
         Spacer()
       } else {
         ForEach(Array(departures.enumerated()), id: \.element) { index, departure in
-          DepartureRow(departure: departure, countdown: index == 0, compact: family == .systemSmall)
+          DepartureRow(
+            departure: departure, countdown: index == 0,
+            compact: family == .systemSmall, language: entry.language
+          )
         }
         Spacer(minLength: 0)
       }
@@ -76,8 +79,8 @@ struct DeparturesView: View {
   private func subtitle(_ favorite: WidgetFavorite) -> Text {
     let time = favorite.updatedAt?.formatted(date: .omitted, time: .shortened) ?? "–"
     let stand = favorite.isOutdated(entry.date)
-      ? Text("widget_stale \(time)").foregroundColor(Color("WidgetWarning"))
-      : Text("widget_updated \(time)")
+      ? Text(widgetText("widget_stale %@", entry.language, time)).foregroundColor(Color("WidgetWarning"))
+      : Text(widgetText("widget_updated %@", entry.language, time))
     if family == .systemSmall || favorite.stopName == favorite.title { return stand }
     return Text("\(favorite.stopName) · ") + stand
   }
@@ -92,6 +95,7 @@ private struct DepartureRow: View {
   let departure: WidgetDeparture
   let countdown: Bool
   let compact: Bool
+  let language: String?
 
   var body: some View {
     HStack(spacing: 8) {
@@ -124,7 +128,7 @@ private struct DepartureRow: View {
 
   @ViewBuilder private var time: some View {
     if departure.cancelled == true {
-      Text("widget_cancelled").font(.subheadline.weight(.bold)).foregroundStyle(Color("WidgetDanger"))
+      Text(widgetText("widget_cancelled", language)).font(.subheadline.weight(.bold)).foregroundStyle(Color("WidgetDanger"))
     } else {
       HStack(spacing: 3) {
         if let delay = departure.delay, delay > 0 {

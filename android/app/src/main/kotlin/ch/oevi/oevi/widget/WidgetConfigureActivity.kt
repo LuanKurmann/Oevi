@@ -28,7 +28,8 @@ class WidgetConfigureActivity : Activity() {
         }
 
         val store = WidgetStore(this)
-        val favorites = store.snapshot()?.favorites.orEmpty()
+        val snapshot = store.snapshot()
+        val favorites = snapshot?.favorites.orEmpty()
         // Ohne Favoriten: Widget trotzdem anlegen, es zeigt einen Hinweis.
         if (favorites.isEmpty()) {
             done()
@@ -37,7 +38,8 @@ class WidgetConfigureActivity : Activity() {
 
         val padding = dp(20)
         val title = TextView(this).apply {
-            text = getString(R.string.widget_configure_title)
+            text = WidgetRenderer.localized(this@WidgetConfigureActivity, snapshot?.language)
+                .getString(R.string.widget_configure_title)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
             setPadding(padding, padding, padding, padding / 2)
         }

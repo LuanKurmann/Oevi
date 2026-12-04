@@ -6,6 +6,7 @@ import 'package:oevi/core/providers.dart';
 import 'package:oevi/features/favorites/application/favorites_controller.dart';
 import 'package:oevi/features/home_widgets/data/platform_widget_bridge.dart';
 import 'package:oevi/features/home_widgets/domain/widget_snapshot.dart';
+import 'package:oevi/features/settings/application/settings_controller.dart';
 import 'package:oevi/features/transit/application/transit_providers.dart';
 
 /// Brücke zu den Homescreen-Widgets (in Tests austauschbar).
@@ -56,6 +57,8 @@ class WidgetSync extends Notifier<DateTime?> {
       favorites: ref.read(favoritesProvider),
       boardFor: repository.peek,
       now: now,
+      // Widget in der Sprache der App, auch wenn das System anders spricht.
+      language: ref.read(contentLanguageProvider),
     );
     _dirty = false;
     state = now;

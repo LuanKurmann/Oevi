@@ -8,6 +8,7 @@ import 'package:oevi/core/result.dart';
 import 'package:oevi/features/disruptions/application/disruption_providers.dart';
 import 'package:oevi/features/favorites/application/favorites_controller.dart';
 import 'package:oevi/features/home_widgets/application/widget_sync.dart';
+import 'package:oevi/features/settings/application/settings_controller.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
 
 /// Grundgerüst mit Tab-Leiste.
@@ -48,9 +49,14 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     final active = ref.watch(activeDisruptionCountProvider);
     // Övi merkt sich laufende Störungen und erkennt, wann sie behoben sind.
     // Andere Favoriten → Widgets sofort neu.
-    ref.listen(favoritesProvider, (_, _) {
-      unawaited(ref.read(widgetSyncProvider.notifier).flush(force: true));
-    });
+    ref
+      ..listen(favoritesProvider, (_, _) {
+        unawaited(ref.read(widgetSyncProvider.notifier).flush(force: true));
+      })
+      // Andere App-Sprache → Widgets sofort in der neuen Sprache.
+      ..listen(contentLanguageProvider, (_, _) {
+        unawaited(ref.read(widgetSyncProvider.notifier).flush(force: true));
+      });
     ref.listen(favoriteDisruptionsProvider, (_, next) {
       if (next case AsyncData(value: Ok(:final value))) {
         unawaited(

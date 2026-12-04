@@ -8,6 +8,8 @@ struct WidgetSnapshot: Decodable {
   let v: Int
   let generatedAt: Date
   let favorites: [WidgetFavorite]
+  /// Sprache der App („de“, „fr“, „it“, „en“); `nil` = Systemsprache.
+  let lang: String?
 
   /// Favorit mit `id`, sonst der erste (Widget ohne Auswahl).
   func favorite(_ id: String?) -> WidgetFavorite? {
@@ -89,4 +91,17 @@ enum Mood: String {
     if (next.delay ?? 0) >= 3 || favorite.disruption != nil { return .worried }
     return .happy
   }
+}
+
+/// Text in der Sprache der App statt der Systemsprache (wie auf Android).
+/// Unbekannte oder fehlende Sprache → Systemsprache.
+func widgetText(_ key: String, _ language: String?, _ args: CVarArg...) -> String {
+  var bundle = Bundle.main
+  if let language, ["de", "fr", "it", "en"].contains(language),
+     let path = Bundle.main.path(forResource: language, ofType: "lproj"),
+     let localized = Bundle(path: path) {
+    bundle = localized
+  }
+  let format = bundle.localizedString(forKey: key, value: nil, table: nil)
+  return args.isEmpty ? format : String(format: format, locale: Locale(identifier: language ?? "de"), arguments: args)
 }

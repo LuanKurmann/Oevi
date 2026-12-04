@@ -128,9 +128,21 @@ class WidgetRenderTest {
     }
 
     @Test
-    @Config(qualifiers = "fr-w400dp-h800dp-xxhdpi")
     fun franzoesisch() {
-        val v = render("widget_mittel_fr", WidgetSnapshot.parse(json), "bern", 4, 300, 190)
+        // Systemsprache deutsch, in Övi Französisch gewählt.
+        val fr = WidgetSnapshot.parse(json)!!.copy(language = "fr")
+        val v = render("widget_mittel_fr", fr, "bern", 4, 300, 190)
         assertEquals("supprimé", text(v, R.id.row1_time))
+    }
+
+    @Test
+    @Config(qualifiers = "en-w400dp-h800dp-xxhdpi")
+    fun appSpracheStattSystemsprache() {
+        // System englisch, App deutsch (Snapshot "lang": "de").
+        val v = render("widget_sprache_app", WidgetSnapshot.parse(json), "bern", 4, 300, 190)
+        assertEquals("fällt aus", text(v, R.id.row1_time))
+        val english = WidgetSnapshot.parse(json)!!.copy(language = null)
+        val w = render("widget_sprache_system", english, "bern", 4, 300, 190)
+        assertEquals("cancelled", text(w, R.id.row1_time))
     }
 }

@@ -13,6 +13,7 @@ import 'package:oevi/features/favorites/domain/favorite.dart';
 import 'package:oevi/features/home_widgets/application/widget_sync.dart';
 import 'package:oevi/features/home_widgets/data/platform_widget_bridge.dart';
 import 'package:oevi/features/home_widgets/domain/widget_snapshot.dart';
+import 'package:oevi/features/settings/application/settings_controller.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -100,7 +101,7 @@ DepartureBoard? _boards(String id) => switch (id) {
 };
 
 /// Einfacher Prüfer für das Schema (type, required, properties,
-/// additionalProperties, items, maxItems, const).
+/// additionalProperties, items, maxItems, const, enum).
 List<String> validate(Object? value, Map<String, Object?> schema, String path) {
   final errors = <String>[];
   final type = schema['type'];
@@ -113,6 +114,10 @@ List<String> validate(Object? value, Map<String, Object?> schema, String path) {
     _ => true,
   };
   if (!ok) return ['$path: erwartet $type, ist ${value.runtimeType}'];
+  final allowed = schema['enum'] as List?;
+  if (allowed != null && !allowed.contains(value)) {
+    errors.add('$path: nicht erlaubt: $value');
+  }
   if (schema.containsKey('const') && schema['const'] != value) {
     errors.add('$path: erwartet ${schema['const']}');
   }
@@ -154,11 +159,13 @@ void main() {
     favorites: const [_bern, _hb, _empty],
     boardFor: _boards,
     now: _now,
+    language: 'de',
   );
 
   test('Snapshot: Inhalt, Filter, abgefahrene weg, Störung', () {
     final s = example();
     expect(s['v'], 1);
+    expect(s['lang'], 'de');
     final favs = (s['favorites']! as List).cast<Map<String, Object?>>();
     expect(favs.map((f) => f['title']), ['Zuhause', 'Zürich HB', 'Ohne Tafel']);
     final bern = favs[0];
@@ -189,6 +196,15 @@ void main() {
     // Der Prüfer erkennt Fehler.
     expect(validate({'v': 2, 'x': 1}, schema, r'$'), hasLength(4));
     expect(validate('x', schema, r'$'), hasLength(1));
+    expect(validate({...example(), 'lang': 'rm'}, schema, r'$'), hasLength(1));
+    // Ohne Sprache gilt die Systemsprache.
+    final noLang = buildWidgetSnapshot(
+      favorites: const [_bern],
+      boardFor: _boards,
+      now: _now,
+    );
+    expect(noLang.containsKey('lang'), isFalse);
+    expect(validate(noLang, schema, r'$'), isEmpty);
   });
 
   test('Beispiel-Datei für die nativen Tests ist aktuell', () {
@@ -268,6 +284,7 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
           clockProvider.overrideWithValue(() => now),
           widgetBridgeProvider.overrideWithValue(bridge),
+          contentLanguageProvider.overrideWithValue('fr'),
         ],
       );
       addTearDown(c.dispose);
@@ -294,6 +311,8 @@ void main() {
       final snapshot =
           jsonDecode(bridge.published.single) as Map<String, Object?>;
       expect(snapshot['v'], 1);
+      // Sprache der App, nicht die des Systems.
+      expect(snapshot['lang'], 'fr');
     });
 
     test('flush vor der ersten Übergabe übergibt sofort', () async {

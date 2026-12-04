@@ -3,6 +3,7 @@ package ch.oevi.oevi.widget
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Paint
 import android.net.Uri
 import android.os.SystemClock
@@ -12,6 +13,7 @@ import android.widget.RemoteViews
 import ch.oevi.oevi.MainActivity
 import ch.oevi.oevi.R
 import java.util.Date
+import java.util.Locale
 
 /** Zeichnet das Widget „Abfahrten“ aus dem Snapshot. */
 object WidgetRenderer {
@@ -29,6 +31,19 @@ object WidgetRenderer {
         val quay: Int, val time: Int, val delay: Int,
     )
 
+    /**
+     * Texte in der Sprache der App (Einstellung in Övi), nicht zwingend in der
+     * Systemsprache. Unbekannte oder fehlende Sprache → Systemsprache.
+     */
+    fun localized(context: Context, language: String?): Context {
+        if (language == null || language !in SUPPORTED_LANGUAGES) return context
+        val config = Configuration(context.resources.configuration)
+        config.setLocale(Locale(language))
+        return context.createConfigurationContext(config)
+    }
+
+    private val SUPPORTED_LANGUAGES = setOf("de", "fr", "it", "en")
+
     fun render(
         context: Context,
         snapshot: WidgetSnapshot?,
@@ -38,6 +53,7 @@ object WidgetRenderer {
         requestCode: Int,
     ): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_departures)
+        val texts = localized(context, snapshot?.language)
         val favorite = snapshot?.favorite(stopId)
         val clock = DateFormat.getTimeFormat(context)
 
@@ -51,7 +67,7 @@ object WidgetRenderer {
         if (favorite == null) {
             views.setTextViewText(R.id.title, "Övi")
             views.setTextViewText(R.id.subtitle, "")
-            showEmpty(views, context.getString(R.string.widget_no_favorites))
+            showEmpty(views, texts.getString(R.string.widget_no_favorites))
             return views
         }
 
@@ -62,8 +78,8 @@ object WidgetRenderer {
         val stamp = favorite.updatedAt?.let { clock.format(Date(it)) }
         val state = when {
             stamp == null -> null
-            favorite.isOutdated(now) -> context.getString(R.string.widget_stale, stamp)
-            else -> context.getString(R.string.widget_updated, stamp)
+            favorite.isOutdated(now) -> texts.getString(R.string.widget_stale, stamp)
+            else -> texts.getString(R.string.widget_updated, stamp)
         }
         views.setTextViewText(
             R.id.subtitle,
@@ -83,7 +99,7 @@ object WidgetRenderer {
 
         val departures = favorite.upcoming(now).take(rows)
         if (departures.isEmpty()) {
-            showEmpty(views, context.getString(R.string.widget_no_departures))
+            showEmpty(views, texts.getString(R.string.widget_no_departures))
             return views
         }
         views.setViewVisibility(R.id.empty, View.GONE)
@@ -104,7 +120,7 @@ object WidgetRenderer {
             views.setViewVisibility(r.quay, if (quayVisible) View.VISIBLE else View.GONE)
             if (quayVisible) views.setTextViewText(r.quay, d.quay)
             if (d.cancelled) {
-                views.setTextViewText(r.time, context.getString(R.string.widget_cancelled))
+                views.setTextViewText(r.time, texts.getString(R.string.widget_cancelled))
                 views.setTextColor(r.time, danger)
                 views.setViewVisibility(r.delay, View.GONE)
             } else {
@@ -118,7 +134,7 @@ object WidgetRenderer {
                 listOfNotNull(
                     d.line,
                     d.destination,
-                    if (d.cancelled) context.getString(R.string.widget_cancelled) else clock.format(Date(d.time)),
+                    if (d.cancelled) texts.getString(R.string.widget_cancelled) else clock.format(Date(d.time)),
                     if (d.delay > 0 && !d.cancelled) "+${d.delay}′" else null,
                     d.quay,
                 ).joinToString(", "),
@@ -133,7 +149,7 @@ object WidgetRenderer {
             views.setChronometer(
                 R.id.row0_countdown,
                 SystemClock.elapsedRealtime() + untilNext,
-                context.getString(R.string.widget_countdown),
+                texts.getString(R.string.widget_countdown),
                 true,
             )
             views.setChronometerCountDown(R.id.row0_countdown, true)

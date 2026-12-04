@@ -33,9 +33,13 @@ wir native Darstellung ohne Gerät?
    angelegt werden (`ios/OeviWidgets/README.md`).
 4. **Deep Link** `oevi://open/heute/haltestelle/<id>` öffnet die Tafel.
    Der Router löst die Kennung über Favoriten und Verlauf auf.
-5. **Veraltet:** Daten älter als 30 Minuten oder aus dem Offline-Cache werden
+5. **Sprache der App:** Der Snapshot trägt `lang` (gewählte App-Sprache,
+   sonst Systemsprache der App). Die Widgets nehmen ihre Texte in dieser
+   Sprache, auch wenn das Handy eine andere Systemsprache hat; beim Wechsel
+   der Sprache in Övi zeichnen sie sofort neu.
+6. **Veraltet:** Daten älter als 30 Minuten oder aus dem Offline-Cache werden
    als „veraltet“ gekennzeichnet statt verschwiegen.
-6. **Tests:** Snapshot-Inhalt und Schema in Dart; die Dart-Tests schreiben
+7. **Tests:** Snapshot-Inhalt und Schema in Dart; die Dart-Tests schreiben
    das Beispiel `android/app/src/test/resources/widget_snapshot.json`, das die
    Kotlin-Tests lesen (gleiches Format auf beiden Seiten). Robolectric rendert
    die echten Layouts in Bilder (`docs/screenshots/29_widget_*.png` ff.).

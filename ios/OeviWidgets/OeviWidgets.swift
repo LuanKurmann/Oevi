@@ -39,6 +39,7 @@ struct DeparturesEntry: TimelineEntry {
   let date: Date
   let favorite: WidgetFavorite?
   let hasFavorites: Bool
+  var language: String? = nil
 }
 
 struct DeparturesProvider: AppIntentTimelineProvider {
@@ -65,7 +66,8 @@ struct DeparturesProvider: AppIntentTimelineProvider {
     return DeparturesEntry(
       date: date,
       favorite: snapshot?.favorite(configuration.favorite?.id),
-      hasFavorites: !(snapshot?.favorites.isEmpty ?? true)
+      hasFavorites: !(snapshot?.favorites.isEmpty ?? true),
+      language: snapshot?.lang
     )
   }
 }

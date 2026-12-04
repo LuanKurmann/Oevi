@@ -12,6 +12,8 @@ import java.time.Instant
 data class WidgetSnapshot(
     val generatedAt: Long,
     val favorites: List<WidgetFavorite>,
+    /** Sprache der App („de“, „fr“, „it“, „en“); `null` = Systemsprache. */
+    val language: String? = null,
 ) {
     /** Favorit mit [id], sonst der erste (Widget ohne Konfiguration). */
     fun favorite(id: String?): WidgetFavorite? =
@@ -29,6 +31,7 @@ data class WidgetSnapshot(
                 WidgetSnapshot(
                     generatedAt = time(root.getString("generatedAt")),
                     favorites = root.getJSONArray("favorites").objects().map(::favorite),
+                    language = root.optString("lang").ifEmpty { null },
                 )
             } catch (e: Exception) {
                 null
