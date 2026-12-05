@@ -57,7 +57,26 @@ flutter {
     source = "../.."
 }
 
+// Robolectric lädt seine Android-Laufzeit sonst während der Tests selbst
+// aus Maven Central (ohne Wiederholung; in der CI scheiterte das). So
+// lädt Gradle sie wie jede Abhängigkeit, und Robolectric läuft offline.
+val robolectricRuntime: Configuration by configurations.creating
+val robolectricJars = layout.buildDirectory.dir("robolectric-jars")
+val copyRobolectricRuntime by tasks.registering(Copy::class) {
+    from(robolectricRuntime)
+    into(robolectricJars)
+}
+tasks.withType<Test>().configureEach {
+    dependsOn(copyRobolectricRuntime)
+    systemProperty("robolectric.offline", "true")
+    systemProperty("robolectric.dependency.dir", robolectricJars.get().asFile.absolutePath)
+}
+
 dependencies {
+    // Laufzeiten für Robolectric 4.14.1: Android 14 (SDK 34, wie in
+    // WidgetRenderTest) und Android 15 (braucht Robolectric zusätzlich).
+    robolectricRuntime("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
+    robolectricRuntime("org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     // Nur für die JUnit-Tests der Widget-Logik (org.json ist auf dem
     // Gerät eingebaut, auf der JVM aber nur ein Stub).
