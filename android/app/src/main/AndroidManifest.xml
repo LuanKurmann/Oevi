@@ -6,6 +6,9 @@
          rund 100 m gerundet und nie gespeichert. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Pendel-Routinen: lokale Benachrichtigungen (Android 13+ fragt nach),
+         erst beim Speichern einer Routine angefragt. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Standort ist optional: Övi läuft auch auf Geräten ohne Ortung. -->
     <uses-feature android:name="android.hardware.location" android:required="false" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />

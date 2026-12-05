@@ -36,4 +36,7 @@ Ohne App Group passiert einfach nichts.
 - Daten älter als 30 Minuten werden als „veraltet“ markiert.
 - Antippen öffnet `oevi://open/heute/haltestelle/<id>` (URL-Schema ist in
   `Runner/Info.plist` eingetragen).
-- Die Haltestelle wählt man über „Widget bearbeiten“ (App Intent).
+- Die Haltestelle wählt man über „Widget bearbeiten“ (App Intent). Ohne
+  Wahl zeigt das Widget die gerade laufende Pendel-Routine, sonst den ersten
+  Favoriten; an Beginn und Ende der Zeitfenster gibt es eigene Einträge in
+  der Zeitleiste.

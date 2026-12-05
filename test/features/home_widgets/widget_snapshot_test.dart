@@ -13,6 +13,7 @@ import 'package:oevi/features/favorites/domain/favorite.dart';
 import 'package:oevi/features/home_widgets/application/widget_sync.dart';
 import 'package:oevi/features/home_widgets/data/platform_widget_bridge.dart';
 import 'package:oevi/features/home_widgets/domain/widget_snapshot.dart';
+import 'package:oevi/features/routines/domain/routine.dart';
 import 'package:oevi/features/settings/application/settings_controller.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -66,6 +67,17 @@ const _hb = Favorite(
 );
 const _empty = Favorite(
   stop: Stop(id: 'leer', name: 'Ohne Tafel'),
+);
+
+/// Mo–Fr 07:30–08:15 (Ortszeit) ab Zürich HB, nur S-Bahn.
+const _arbeit = Routine(
+  id: 'arbeit',
+  stop: Stop(id: 'hb', name: 'Zürich HB'),
+  name: 'Zur Arbeit',
+  emoji: '💼',
+  startMinute: 7 * 60 + 30,
+  endMinute: 8 * 60 + 15,
+  filter: DepartureFilter(modes: {TransitMode.sbahn}),
 );
 
 DepartureBoard? _boards(String id) => switch (id) {
@@ -159,6 +171,7 @@ void main() {
     favorites: const [_bern, _hb, _empty],
     boardFor: _boards,
     now: _now,
+    routines: const [_arbeit],
     language: 'de',
   );
 
@@ -167,7 +180,29 @@ void main() {
     expect(s['v'], 1);
     expect(s['lang'], 'de');
     final favs = (s['favorites']! as List).cast<Map<String, Object?>>();
-    expect(favs.map((f) => f['title']), ['Zuhause', 'Zürich HB', 'Ohne Tafel']);
+    expect(favs.map((f) => f['title']), [
+      'Zuhause',
+      'Zürich HB',
+      'Ohne Tafel',
+      'Zur Arbeit',
+    ]);
+    // Routine: eigene Kennung, Zeitfenster und ihr Filter.
+    final arbeit = favs[3];
+    expect(arbeit['id'], 'routine:arbeit');
+    expect(arbeit['stopId'], 'hb');
+    expect(arbeit['emoji'], '💼');
+    expect(arbeit['window'], {
+      'days': [1, 2, 3, 4, 5],
+      'start': 450,
+      'end': 495,
+    });
+    expect(
+      (arbeit['departures']! as List).cast<Map<String, Object?>>().map(
+        (d) => d['line'],
+      ),
+      ['S3'],
+    );
+    expect(favs[0].containsKey('window'), isFalse);
     final bern = favs[0];
     expect(bern['emoji'], '🏠');
     expect(bern['stale'], isFalse);
@@ -197,6 +232,17 @@ void main() {
     expect(validate({'v': 2, 'x': 1}, schema, r'$'), hasLength(4));
     expect(validate('x', schema, r'$'), hasLength(1));
     expect(validate({...example(), 'lang': 'rm'}, schema, r'$'), hasLength(1));
+    final paused = buildWidgetSnapshot(
+      favorites: const [],
+      boardFor: _boards,
+      now: _now,
+      routines: [_arbeit.copyWith(pausedOn: '2026-12-04')],
+    );
+    expect(validate(paused, schema, r'$'), isEmpty);
+    expect(
+      ((paused['favorites']! as List).single as Map)['window'],
+      containsPair('pausedOn', '2026-12-04'),
+    );
     // Ohne Sprache gilt die Systemsprache.
     final noLang = buildWidgetSnapshot(
       favorites: const [_bern],

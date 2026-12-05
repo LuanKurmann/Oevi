@@ -1,5 +1,7 @@
 import Flutter
 import UIKit
+import UserNotifications
+import workmanager_apple
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -12,6 +14,20 @@ import UIKit
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    // Pendel-Routinen: Benachrichtigungen auch im Vordergrund zeigen.
+    UNUserNotificationCenter.current().delegate = self as? UNUserNotificationCenterDelegate
+    // Hintergrundprüfung (BGAppRefreshTask, siehe Info.plist). Die Dart-
+    // Instanz im Hintergrund braucht die Plugins (Speicher, Mitteilungen).
+    WorkmanagerPlugin.setPluginRegistrantCallback { registry in
+      GeneratedPluginRegistrant.register(with: registry)
+    }
+    WorkmanagerPlugin.registerPeriodicTask(
+      withIdentifier: "ch.oevi.routineCheck",
+      earliestBeginInSeconds: 900
+    )
+    // UIScene-App: Handler müssen hier registriert sein, bevor iOS die
+    // App für eine Aufgabe startet.
+    WorkmanagerPlugin.registerLaunchHandlers()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 

@@ -13,6 +13,7 @@ workspace:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_local_notifications: ^23.0.4
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^3.5.0
@@ -25,6 +26,7 @@ dependencies:
   ojp_client:
     path: packages/ojp_client
   shared_preferences: ^2.5.6
+  workmanager: ^0.10.10
 
 dev_dependencies:
   flutter_test:

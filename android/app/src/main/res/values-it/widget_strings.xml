@@ -11,4 +11,6 @@
     <string name="widget_no_departures">Al momento nessuna partenza nota. Apri Övi per aggiornare.</string>
     <string name="widget_disruption">Perturbazione</string>
     <string name="widget_configure_title">Quale fermata deve mostrare il widget?</string>
+    <string name="widget_auto">Automatico: tragitto in corso, altrimenti primo preferito</string>
+    <string name="widget_routine">%1$s (tragitto)</string>
 </resources>

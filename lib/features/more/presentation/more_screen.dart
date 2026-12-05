@@ -13,6 +13,12 @@ class MoreScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final entries = [
       (
+        Icons.event_repeat_rounded,
+        l10n.moreRoutines,
+        l10n.moreRoutinesSubtitle,
+        Routes.routines,
+      ),
+      (
         Icons.palette_rounded,
         l10n.moreAppearance,
         l10n.moreAppearanceSubtitle,

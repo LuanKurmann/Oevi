@@ -8,3 +8,4 @@
 "widget_no_departures" = "Aucun départ connu pour l’instant. Ouvre Övi pour actualiser.";
 "widget_configure_title" = "Quel arrêt le widget doit-il afficher ?";
 "widget_favorite" = "Arrêt favori";
+"widget_routine %@" = "%@ (trajet)";

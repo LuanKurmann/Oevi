@@ -145,4 +145,12 @@ class WidgetRenderTest {
         val w = render("widget_sprache_system", english, "bern", 4, 300, 190)
         assertEquals("cancelled", text(w, R.id.row1_time))
     }
+
+    @Test
+    fun automatischDieLaufendeRoutine() {
+        // Widget ohne feste Wahl, 07:40: Routine „Zur Arbeit“ (nur S-Bahn).
+        val v = render("widget_routine", WidgetSnapshot.parse(json), null, 4, 300, 190)
+        assertEquals("💼 Zur Arbeit", text(v, R.id.title))
+        assertEquals("S3", text(v, R.id.row0_line))
+    }
 }

@@ -14,19 +14,33 @@
       "enum": ["de", "fr", "it", "en"]
     },
     "favorites": {
+      "description": "Favoriten (Kennung = Haltestelle), danach Routinen (Kennung routine:…, mit window).",
       "type": "array",
-      "maxItems": 8,
+      "maxItems": 12,
       "items": {
         "type": "object",
         "required": ["id", "title", "stopName", "stale", "departures"],
         "additionalProperties": false,
         "properties": {
           "id": { "type": "string" },
+          "stopId": { "description": "Nur Routinen: Haltestelle für den Link zur Tafel.", "type": "string" },
           "title": { "type": "string" },
           "stopName": { "type": "string" },
           "emoji": { "type": "string" },
           "updatedAt": { "type": "string" },
           "stale": { "type": "boolean" },
+          "window": {
+            "description": "Nur Routinen: Wochentage (1 = Montag), Zeitfenster in Minuten nach Mitternacht (Ortszeit), für einen Tag pausiert (yyyy-mm-dd).",
+            "type": "object",
+            "required": ["days", "start", "end"],
+            "additionalProperties": false,
+            "properties": {
+              "days": { "type": "array", "maxItems": 7, "items": { "type": "integer" } },
+              "start": { "type": "integer" },
+              "end": { "type": "integer" },
+              "pausedOn": { "type": "string" }
+            }
+          },
           "disruption": {
             "type": "object",
             "required": ["title", "severe"],

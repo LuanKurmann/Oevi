@@ -8,3 +8,4 @@
 "widget_no_departures" = "No departures known right now. Open Övi for new times.";
 "widget_configure_title" = "Which stop should the widget show?";
 "widget_favorite" = "Favourite stop";
+"widget_routine %@" = "%@ (routine)";

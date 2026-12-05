@@ -4,10 +4,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:oevi/app/routes.dart';
 import 'package:oevi/core/result.dart';
 import 'package:oevi/features/disruptions/application/disruption_providers.dart';
 import 'package:oevi/features/favorites/application/favorites_controller.dart';
 import 'package:oevi/features/home_widgets/application/widget_sync.dart';
+import 'package:oevi/features/routines/application/routine_providers.dart';
+import 'package:oevi/features/routines/application/routines_controller.dart';
+import 'package:oevi/features/routines/domain/routine_ports.dart';
 import 'package:oevi/features/settings/application/settings_controller.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
 
@@ -23,10 +27,24 @@ class HomeShell extends ConsumerStatefulWidget {
 
 class _HomeShellState extends ConsumerState<HomeShell> {
   late final AppLifecycleListener _lifecycle;
+  StreamSubscription<String>? _taps;
 
   @override
   void initState() {
     super.initState();
+    // Pendel-Routinen: nächste Hintergrundprüfung planen und angetippte
+    // Benachrichtigungen zur Tafel führen.
+    unawaited(ref.read(routineRescheduleProvider)());
+    final notifications = ref.read(routineNotificationsProvider);
+    if (notifications is NotificationTaps) {
+      final taps = notifications as NotificationTaps;
+      _taps = taps.taps.listen(_openStop);
+      unawaited(
+        taps.launchStopId().then((id) {
+          if (id != null) _openStop(id);
+        }),
+      );
+    }
     // Verlässt man die App, bekommen die Homescreen-Widgets den neusten
     // Stand.
     _lifecycle = AppLifecycleListener(
@@ -34,8 +52,17 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     );
   }
 
+  void _openStop(String stopId) {
+    if (!mounted) return;
+    GoRouter.of(context).go(
+      Uri(path: '${Routes.today}/haltestelle/${Uri.encodeComponent(stopId)}')
+          .toString(),
+    );
+  }
+
   @override
   void dispose() {
+    unawaited(_taps?.cancel());
     _lifecycle.dispose();
     super.dispose();
   }
@@ -55,6 +82,11 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       })
       // Andere App-Sprache → Widgets sofort in der neuen Sprache.
       ..listen(contentLanguageProvider, (_, _) {
+        unawaited(ref.read(widgetSyncProvider.notifier).flush(force: true));
+      })
+      // Routinen geändert → Hintergrundprüfung neu planen.
+      ..listen(routinesProvider, (_, _) {
+        unawaited(ref.read(routineRescheduleProvider)());
         unawaited(ref.read(widgetSyncProvider.notifier).flush(force: true));
       });
     ref.listen(favoriteDisruptionsProvider, (_, next) {

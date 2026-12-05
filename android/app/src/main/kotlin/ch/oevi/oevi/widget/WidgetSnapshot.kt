@@ -3,6 +3,8 @@ package ch.oevi.oevi.widget
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 
 /**
  * Snapshot der App für die Homescreen-Widgets (Format v1, siehe
@@ -15,9 +17,29 @@ data class WidgetSnapshot(
     /** Sprache der App („de“, „fr“, „it“, „en“); `null` = Systemsprache. */
     val language: String? = null,
 ) {
-    /** Favorit mit [id], sonst der erste (Widget ohne Konfiguration). */
-    fun favorite(id: String?): WidgetFavorite? =
-        favorites.firstOrNull { it.id == id } ?: favorites.firstOrNull()
+    /**
+     * Eintrag mit [id]. Ohne passende Wahl (Widget auf „Automatisch“): die
+     * gerade laufende Routine, sonst der erste Favorit.
+     */
+    fun favorite(
+        id: String?,
+        now: Long = System.currentTimeMillis(),
+        zone: ZoneId = ZoneId.systemDefault(),
+    ): WidgetFavorite? =
+        favorites.firstOrNull { it.id == id }
+            ?: activeRoutine(now, zone)
+            ?: favorites.firstOrNull { it.window == null }
+            ?: favorites.firstOrNull()
+
+    /** Routine, auf die Övi gerade schaut; laufende vor baldigen. */
+    fun activeRoutine(now: Long, zone: ZoneId = ZoneId.systemDefault()): WidgetFavorite? =
+        favorites
+            .filter { it.window?.isWatched(now, zone) == true }
+            .sortedWith(
+                compareBy<WidgetFavorite> { if (it.window!!.isRunning(now, zone)) 0 else 1 }
+                    .thenBy { it.window!!.start },
+            )
+            .firstOrNull()
 
     companion object {
         const val VERSION = 1
@@ -50,8 +72,17 @@ data class WidgetSnapshot(
                 disruptionTitle = disruption?.optString("title")?.ifEmpty { null },
                 disruptionSevere = disruption?.optBoolean("severe") ?: false,
                 departures = o.getJSONArray("departures").objects().map(::departure),
+                stopId = o.optString("stopId").ifEmpty { null },
+                window = o.optJSONObject("window")?.let(::window),
             )
         }
+
+        private fun window(o: JSONObject) = WidgetWindow(
+            days = o.getJSONArray("days").let { a -> (0 until a.length()).map { a.getInt(it) }.toSet() },
+            start = o.getInt("start"),
+            end = o.getInt("end"),
+            pausedOn = o.optString("pausedOn").ifEmpty { null },
+        )
 
         private fun departure(o: JSONObject) = WidgetDeparture(
             line = o.getString("line"),
@@ -88,7 +119,14 @@ data class WidgetFavorite(
     val disruptionTitle: String?,
     val disruptionSevere: Boolean,
     val departures: List<WidgetDeparture>,
+    /** Nur Routinen: Haltestelle für den Link zur Tafel. */
+    val stopId: String? = null,
+    /** Nur Routinen: Wochentage und Zeitfenster. */
+    val window: WidgetWindow? = null,
 ) {
+    /** Haltestelle für den Link zur Tafel. */
+    val linkStopId: String get() = stopId ?: id
+
     /** Noch nicht abgefahrene Kurse (30 s Toleranz wie in der App). */
     fun upcoming(now: Long): List<WidgetDeparture> =
         departures.filter { it.time >= now - 30_000 }
@@ -96,6 +134,56 @@ data class WidgetFavorite(
     /** Daten älter als [maxAgeMillis] oder als veraltet markiert. */
     fun isOutdated(now: Long, maxAgeMillis: Long = 30 * 60_000L): Boolean =
         stale || updatedAt == null || now - updatedAt > maxAgeMillis
+}
+
+/**
+ * Zeitfenster einer Routine (Ortszeit, wie in der App): Övi schaut ab
+ * 30 Minuten vor Beginn bis zum Ende.
+ */
+data class WidgetWindow(
+    /** Wochentage, 1 = Montag. */
+    val days: Set<Int>,
+    /** Minuten nach Mitternacht. */
+    val start: Int,
+    val end: Int,
+    /** Für diesen Tag pausiert (yyyy-mm-dd). */
+    val pausedOn: String? = null,
+) {
+    private fun local(now: Long, zone: ZoneId) = Instant.ofEpochMilli(now).atZone(zone)
+
+    private fun runsOn(date: LocalDate) =
+        days.contains(date.dayOfWeek.value) && pausedOn != date.toString()
+
+    private fun minuteOf(now: Long, zone: ZoneId) =
+        local(now, zone).let { it.hour * 60 + it.minute }
+
+    /** Kurz vor (30 min) oder im Zeitfenster. */
+    fun isWatched(now: Long, zone: ZoneId): Boolean {
+        val date = local(now, zone).toLocalDate()
+        val minute = minuteOf(now, zone)
+        return runsOn(date) && minute >= start - LEAD_MINUTES && minute < end
+    }
+
+    /** Im Zeitfenster selbst. */
+    fun isRunning(now: Long, zone: ZoneId): Boolean =
+        isWatched(now, zone) && minuteOf(now, zone) >= start
+
+    /** Nächster Zeitpunkt, an dem das Widget wechseln muss (Beginn oder Ende). */
+    fun nextChange(now: Long, zone: ZoneId): Long? {
+        val today = local(now, zone).toLocalDate()
+        return (0..7L).asSequence()
+            .map { today.plusDays(it) }
+            .filter { runsOn(it) }
+            .flatMap { day ->
+                val midnight = day.atStartOfDay(zone).toInstant().toEpochMilli()
+                sequenceOf(start - LEAD_MINUTES, end).map { midnight + it * 60_000L }
+            }
+            .firstOrNull { it > now }
+    }
+
+    companion object {
+        const val LEAD_MINUTES = 30
+    }
 }
 
 data class WidgetDeparture(
@@ -132,6 +220,16 @@ fun rowsForHeight(minHeightDp: Int): Int = when {
     else -> 6
 }
 
-/** Zeitpunkt, zu dem das Widget neu zeichnen sollte (nächste Abfahrt). */
-fun nextRedraw(favorites: List<WidgetFavorite>, now: Long): Long? =
-    favorites.flatMap { it.upcoming(now) }.minOfOrNull { it.time + 30_000 }
+/**
+ * Zeitpunkt, zu dem das Widget neu zeichnen sollte: nach der nächsten
+ * Abfahrt oder wenn eine Routine beginnt bzw. endet.
+ */
+fun nextRedraw(
+    favorites: List<WidgetFavorite>,
+    now: Long,
+    zone: ZoneId = ZoneId.systemDefault(),
+): Long? =
+    (
+        favorites.flatMap { it.upcoming(now) }.map { it.time + 30_000 } +
+            favorites.mapNotNull { it.window?.nextChange(now, zone) }
+        ).minOrNull()

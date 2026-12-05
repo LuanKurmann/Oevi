@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:oevi/app/app.dart';
 import 'package:oevi/core/providers.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
+import 'package:oevi/features/routines/application/routine_providers.dart';
+import 'package:oevi/features/routines/domain/routine_ports.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/transit/application/transit_providers.dart';
 import 'package:oevi/features/transit/data/demo_transit_gateway.dart';
@@ -15,6 +17,7 @@ import 'package:oevi/features/weather/application/weather_providers.dart';
 import 'package:oevi/features/weather/domain/weather_source.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_routines.dart';
 import 'fake_weather.dart';
 
 /// Fester Zeitpunkt für Tests: Sommer, mitten am Tag.
@@ -39,6 +42,8 @@ Future<ProviderContainer> pumpOeviApp(
   double? devicePixelRatio,
   List<Override> overrides = const [],
   WeatherSource? weather,
+  RoutineNotifications? notifications,
+  RoutineScheduler? scheduler,
 }) async {
   disableAnimations(tester);
   if (devicePixelRatio != null) tester.view.devicePixelRatio = devicePixelRatio;
@@ -58,6 +63,13 @@ Future<ProviderContainer> pumpOeviApp(
       clockProvider.overrideWithValue(() => now ?? fixedNow),
       // Tests fragen nie das echte Wetter ab.
       weatherSourceProvider.overrideWithValue(weather ?? FakeWeatherSource()),
+      // Keine echten Benachrichtigungen und keine Hintergrundplanung.
+      routineNotificationsProvider.overrideWithValue(
+        notifications ?? FakeRoutineNotifications(),
+      ),
+      routineSchedulerProvider.overrideWithValue(
+        scheduler ?? FakeRoutineScheduler(),
+      ),
       // Demo-Fahrplan ohne künstliche Wartezeit (ausser der Test setzt
       // einen eigenen Fahrplan).
       if (overrides.isEmpty)

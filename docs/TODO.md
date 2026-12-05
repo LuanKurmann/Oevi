@@ -45,9 +45,20 @@ Drosselung; die App spricht dann nur den Proxy an (`OJP_ENDPOINT`).
   dem Mini-Proxy, sonst sprengt sie das API-Kontingent.
 - Wetterszene als Widget-Hintergrund (Konzept §4.2.6).
 
+## Pendel-Routinen (nach ADR 0011)
+
+- Auf echten Geräten prüfen: Erlaubnis, Hintergrundprüfung (Android
+  WorkManager, iOS BGAppRefreshTask), Antippen der Mitteilung.
+- Ruhezeiten (z. B. keine Mitteilungen nachts) und Mitteilung bei neuen
+  Störungen ohne passende Abfahrt.
+- `workmanager_android` auf eine Version mit „Built-in Kotlin“ heben,
+  sobald verfügbar (Flutter warnt beim Bauen).
+- Pendel-Widget mit Ampel (Konzept §3.1 E) und Routine-Animation (§4.2).
+- Widget aus dem Hintergrund aktualisieren (eigener Kanal ist dort nicht
+  registriert).
+
 ## Weitere
 
-- Störungen: Benachrichtigungen bei neuen Meldungen (mit den Routinen).
 
 - Wetter für mehrere Orte (z. B. Zuhause und Büro).
 - Standort und Wetter auf echten Geräten testen (Android und iOS).

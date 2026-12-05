@@ -11,9 +11,25 @@ struct WidgetSnapshot: Decodable {
   /// Sprache der App („de“, „fr“, „it“, „en“); `nil` = Systemsprache.
   let lang: String?
 
-  /// Favorit mit `id`, sonst der erste (Widget ohne Auswahl).
-  func favorite(_ id: String?) -> WidgetFavorite? {
-    favorites.first { $0.id == id } ?? favorites.first
+  /// Eintrag mit `id`. Ohne Wahl („Automatisch“): die laufende Routine,
+  /// sonst der erste Favorit (wie auf Android).
+  func favorite(_ id: String?, now: Date = .now) -> WidgetFavorite? {
+    favorites.first { $0.id == id }
+      ?? activeRoutine(now)
+      ?? favorites.first { $0.window == nil }
+      ?? favorites.first
+  }
+
+  /// Routine, auf die Övi gerade schaut; laufende vor baldigen.
+  func activeRoutine(_ now: Date) -> WidgetFavorite? {
+    favorites
+      .filter { $0.window?.isWatched(now) == true }
+      .sorted {
+        let a = $0.window!.isRunning(now) ? 0 : 1
+        let b = $1.window!.isRunning(now) ? 0 : 1
+        return a != b ? a < b : $0.window!.start < $1.window!.start
+      }
+      .first
   }
 
   /// Liest den Snapshot; unbekannte Version oder kaputt → `nil`.
@@ -45,8 +61,59 @@ struct WidgetDisruption: Decodable {
   let severe: Bool
 }
 
+/// Zeitfenster einer Routine (Ortszeit): Övi schaut ab 30 Minuten vor
+/// Beginn bis zum Ende.
+struct WidgetWindow: Decodable {
+  /// Wochentage, 1 = Montag.
+  let days: [Int]
+  /// Minuten nach Mitternacht.
+  let start: Int
+  let end: Int
+  /// Für diesen Tag pausiert (yyyy-mm-dd).
+  let pausedOn: String?
+
+  static let lead = 30
+
+  private func runsOn(_ date: Date) -> Bool {
+    let calendar = Calendar.current
+    // Calendar: 1 = Sonntag → 1 = Montag.
+    let weekday = (calendar.component(.weekday, from: date) + 5) % 7 + 1
+    let c = calendar.dateComponents([.year, .month, .day], from: date)
+    let key = String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
+    return days.contains(weekday) && pausedOn != key
+  }
+
+  private func minute(_ date: Date) -> Int {
+    let c = Calendar.current.dateComponents([.hour, .minute], from: date)
+    return c.hour! * 60 + c.minute!
+  }
+
+  func isWatched(_ now: Date) -> Bool {
+    runsOn(now) && minute(now) >= start - Self.lead && minute(now) < end
+  }
+
+  func isRunning(_ now: Date) -> Bool { isWatched(now) && minute(now) >= start }
+
+  /// Nächster Wechsel (Beginn – 30 min oder Ende) nach `now`.
+  func nextChange(after now: Date) -> Date? {
+    let calendar = Calendar.current
+    let today = calendar.startOfDay(for: now)
+    for offset in 0...7 {
+      guard let day = calendar.date(byAdding: .day, value: offset, to: today), runsOn(day)
+      else { continue }
+      for m in [start - Self.lead, end] {
+        if let t = calendar.date(byAdding: .minute, value: m, to: day), t > now { return t }
+      }
+    }
+    return nil
+  }
+}
+
 struct WidgetFavorite: Decodable, Identifiable {
   let id: String
+  /// Nur Routinen: Haltestelle für den Link zur Tafel.
+  let stopId: String?
+  let window: WidgetWindow?
   let title: String
   let stopName: String
   let emoji: String?
@@ -54,6 +121,9 @@ struct WidgetFavorite: Decodable, Identifiable {
   let stale: Bool
   let disruption: WidgetDisruption?
   let departures: [WidgetDeparture]
+
+  /// Haltestelle für den Link zur Tafel.
+  var linkStopId: String { stopId ?? id }
 
   /// Noch nicht abgefahrene Kurse (30 s Toleranz wie in der App).
   func upcoming(_ now: Date) -> [WidgetDeparture] {

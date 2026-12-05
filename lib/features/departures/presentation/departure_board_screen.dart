@@ -21,7 +21,9 @@ import 'package:oevi/features/disruptions/domain/disruption.dart';
 import 'package:oevi/features/disruptions/presentation/disruption_card.dart';
 import 'package:oevi/features/disruptions/presentation/disruption_sheet.dart';
 import 'package:oevi/features/favorites/application/favorites_controller.dart';
+import 'package:oevi/features/favorites/domain/favorite.dart';
 import 'package:oevi/features/favorites/presentation/favorite_toggle.dart';
+import 'package:oevi/features/routines/presentation/routine_editor.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/transit/application/transit_providers.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
@@ -65,6 +67,21 @@ class _DepartureBoardScreenState extends ConsumerState<DepartureBoardScreen> {
     }
   }
 
+  /// Neue Routine mit dieser Haltestelle und dem aktuellen Filter.
+  Future<void> _saveRoutine() {
+    final favorite =
+        ref
+            .read(favoritesProvider)
+            .where((f) => f.id == widget.stop.id)
+            .firstOrNull ??
+        Favorite(stop: widget.stop);
+    return showRoutineEditor(
+      context,
+      newRoutineDraft(ref, favorite, filter: _filter),
+      isNew: true,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -79,6 +96,11 @@ class _DepartureBoardScreenState extends ConsumerState<DepartureBoardScreen> {
             tooltip: l10n.refresh,
             onPressed: () => unawaited(_refresh()),
             icon: const Icon(Icons.refresh_rounded),
+          ),
+          IconButton(
+            tooltip: l10n.boardSaveRoutine,
+            onPressed: () => unawaited(_saveRoutine()),
+            icon: const Icon(Icons.event_repeat_rounded),
           ),
           FavoriteToggle(stop: widget.stop, filter: _filter),
           const SizedBox(width: OeviSpacing.xs),

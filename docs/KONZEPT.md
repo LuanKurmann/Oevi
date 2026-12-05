@@ -96,6 +96,8 @@ ein Blick aufs Widget, und du weisst Bescheid.
 - Lokale Benachrichtigung, ohne Server. Deduplizierung, damit dieselbe Meldung nicht mehrfach kommt.
 - Ruhezeiten respektieren, Benachrichtigungen pro Routine pausierbar („heute Homeoffice“)
 
+- Umgesetzt (ADR 0011): Speichern direkt aus der Tafel samt Richtung, Statuskarte auf „Heute“, „Heute nicht“, Prüfung alle ~5 min im Fenster
+
 > **Ehrliche Einschränkung:** iOS (`BGAppRefreshTask`) und Android (WorkManager, min. 15 min) garantieren keine exakten Ausführungszeitpunkte.
 > Övi plant Prüfungen gezielt in die Zeitfenster, kann aber nicht jede Änderung minutengenau melden.
 > Das wird in der App transparent erklärt. Eine zuverlässige Push-Lösung ist erst mit einem Backend möglich (siehe §9 Roadmap).

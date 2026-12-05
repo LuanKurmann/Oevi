@@ -10,12 +10,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oevi/app/router.dart';
 import 'package:oevi/app/routes.dart';
+import 'package:oevi/features/departures/domain/departure_filter.dart';
 import 'package:oevi/features/disruptions/presentation/disruption_card.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
 import 'package:oevi/features/nearby/application/nearby_controller.dart';
 import 'package:oevi/features/nearby/domain/location.dart';
 import 'package:oevi/features/nearby/presentation/nearby_entry.dart';
 import 'package:oevi/features/oevi_world/domain/weather.dart';
+import 'package:oevi/features/routines/domain/routine.dart';
 import 'package:oevi/features/stops/domain/geo_point.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/transit/application/transit_providers.dart';
@@ -190,6 +192,84 @@ void main() {
     await tester.tap(find.widgetWithText(ListTile, 'Zürich HB'));
     await settle(tester);
     await shot('13_abfahrtstafel');
+  });
+
+  group('Pendel-Routinen', () {
+    // Donnerstag, 3.12.2026, 07:22: „Zur Arbeit“ läuft (07:15–07:45).
+    final now = DateTime(2026, 12, 3, 7, 22);
+    final zytglogge = demoStop('Bern, Zytglogge');
+    final routines = {
+      SharedPrefsRoutinesRepository.key: jsonEncode([
+        Routine(
+          id: 'arbeit',
+          stop: zytglogge,
+          name: 'Zur Arbeit',
+          emoji: '💼',
+          startMinute: 7 * 60 + 15,
+          endMinute: 7 * 60 + 45,
+          filter: const DepartureFilter(directions: {'6|R', '12|H'}),
+        ).toJson(),
+        Routine(
+          id: 'heim',
+          stop: demoStop('Zürich HB'),
+          name: 'Nach Hause',
+          emoji: '🏠',
+          startMinute: 17 * 60 + 30,
+          endMinute: 18 * 60 + 15,
+          filter: const DepartureFilter(modes: {TransitMode.sbahn}),
+          delayThreshold: 5,
+        ).toJson(),
+      ]),
+    };
+
+    testWidgets('38 Heute mit laufender Routine', (tester) async {
+      await pumpOeviApp(
+        tester,
+        size: size,
+        devicePixelRatio: dpr,
+        now: now,
+        prefs: {
+          ...routines,
+          ...favoritePrefs([
+            Favorite(stop: zytglogge, label: 'Zuhause', emoji: '🏠'),
+          ]),
+        },
+      );
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -260));
+      await settle(tester);
+      await shot('38_heute_routine');
+    });
+
+    testWidgets('39 Routinen', (tester) async {
+      // Echte Schatten statt des schwarzen Test-Rands am Knopf.
+      debugDisableShadows = false;
+      final c = await pumpOeviApp(
+        tester,
+        size: size,
+        devicePixelRatio: dpr,
+        now: now,
+        prefs: routines,
+      );
+      c.read(routerProvider).go(Routes.routines);
+      await settle(tester);
+      await shot('39_routinen');
+      debugDisableShadows = true;
+    });
+
+    testWidgets('40 Routine bearbeiten', (tester) async {
+      final c = await pumpOeviApp(
+        tester,
+        size: size,
+        devicePixelRatio: dpr,
+        now: now,
+        prefs: routines,
+      );
+      c.read(routerProvider).go(Routes.routines);
+      await settle(tester);
+      await tester.tap(find.text('Zur Arbeit'));
+      await settle(tester);
+      await shot('40_routine_bearbeiten');
+    });
   });
 
   Future<void> openNearby(WidgetTester tester) async {

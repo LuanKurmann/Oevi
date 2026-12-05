@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kleines, einfarbiges Symbol für Benachrichtigungen: Övis Tram. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Stromabnehmer -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M9,1h6v1.5h-2.2l-0.8,1.5h-1.5l1,-1.5H9z" />
+    <!-- Wagenkasten mit Fenster -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7,4.5h10a3,3 0,0 1,3 3v9a3,3 0,0 1,-3 3H7a3,3 0,0 1,-3 -3v-9a3,3 0,0 1,3 -3zM7,7.5v4.5h10V7.5zM8,15a1.2,1.2 0,1 0,0.01 0zM16,15a1.2,1.2 0,1 0,0.01 0z" />
+    <!-- Räder -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7,20.5h3v2H7zM14,20.5h3v2h-3z" />
+</vector>

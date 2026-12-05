@@ -291,7 +291,7 @@ abstract class AppLocalizations {
   /// Kurzfassung Datenschutz
   ///
   /// In de, this message translates to:
-  /// **'Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar. Den Standort nutzt Övi nur, wenn du «In der Nähe» öffnest und es erlaubst, und nur, solange die App offen ist. Er wird vor dem Senden auf rund 100 m gerundet und nie gespeichert. Für das Wetter der Övi-Welt fragt Övi höchstens stündlich Open-Meteo nach dem Wetter bei deiner ersten Lieblingshaltestelle, auf rund 1 km gerundet. Das lässt sich unter Darstellung ausschalten.'**
+  /// **'Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar. Den Standort nutzt Övi nur, wenn du «In der Nähe» öffnest und es erlaubst, und nur, solange die App offen ist. Er wird vor dem Senden auf rund 100 m gerundet und nie gespeichert. Für das Wetter der Övi-Welt fragt Övi höchstens stündlich Open-Meteo nach dem Wetter bei deiner ersten Lieblingshaltestelle, auf rund 1 km gerundet. Das lässt sich unter Darstellung ausschalten. Pendel-Routinen (Haltestelle, Richtungen, Tage, Zeitfenster) bleiben ebenfalls nur auf diesem Gerät. Damit Övi dich warnen kann, fragt die App im Hintergrund nur ab 30 Minuten vor bis zum Ende eines Zeitfensters die Abfahrten dieser Haltestelle ab, höchstens etwa alle 5 Minuten. Benachrichtigungen entstehen auf dem Gerät, es gibt keinen Push-Dienst.'**
   String get privacyBody;
 
   /// Hinweis auf die Datenquelle
@@ -1229,6 +1229,276 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Linie {line} Richtung {destination}'**
   String directionSemantics(String line, String destination);
+
+  /// Mehr: Eintrag Routinen
+  ///
+  /// In de, this message translates to:
+  /// **'Pendel-Routinen'**
+  String get moreRoutines;
+
+  /// Mehr: Untertitel Routinen
+  ///
+  /// In de, this message translates to:
+  /// **'Övi schaut für dich, ob alles pünktlich ist'**
+  String get moreRoutinesSubtitle;
+
+  /// Leerzustand Routinen
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Routine'**
+  String get routinesEmptyTitle;
+
+  /// Leerzustand Routinen: Erklärung
+  ///
+  /// In de, this message translates to:
+  /// **'Öffne die Abfahrtstafel deiner Haltestelle, wähle die Richtung und tippe auf „Als Routine speichern“.'**
+  String get routinesEmptyMessage;
+
+  /// Knopf/Titel: neue Routine
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Routine'**
+  String get routineNew;
+
+  /// Titel: Routine bearbeiten
+  ///
+  /// In de, this message translates to:
+  /// **'Routine bearbeiten'**
+  String get routineEditTitle;
+
+  /// Auswahl der Haltestelle
+  ///
+  /// In de, this message translates to:
+  /// **'Für welche Haltestelle?'**
+  String get routinePickStop;
+
+  /// Knopf: Haltestelle suchen
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Haltestelle suchen'**
+  String get routineSearchStop;
+
+  /// Tafel: Routine anlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Als Routine speichern'**
+  String get boardSaveRoutine;
+
+  /// Feld: Name der Routine
+  ///
+  /// In de, this message translates to:
+  /// **'Name (optional)'**
+  String get routineNameLabel;
+
+  /// Abschnitt: Wochentage
+  ///
+  /// In de, this message translates to:
+  /// **'Wochentage'**
+  String get routineDays;
+
+  /// Abschnitt: Zeitfenster
+  ///
+  /// In de, this message translates to:
+  /// **'Zeitfenster'**
+  String get routineTime;
+
+  /// Beginn
+  ///
+  /// In de, this message translates to:
+  /// **'Ab {time}'**
+  String routineFrom(String time);
+
+  /// Ende
+  ///
+  /// In de, this message translates to:
+  /// **'Bis {time}'**
+  String routineUntil(String time);
+
+  /// Fehler: Zeitfenster
+  ///
+  /// In de, this message translates to:
+  /// **'Das Ende muss nach dem Beginn liegen.'**
+  String get routineTimeInvalid;
+
+  /// Fehler: keine Tage
+  ///
+  /// In de, this message translates to:
+  /// **'Wähle mindestens einen Tag.'**
+  String get routineDaysEmpty;
+
+  /// Abschnitt: Filter
+  ///
+  /// In de, this message translates to:
+  /// **'Linien und Richtungen'**
+  String get routineDirections;
+
+  /// Kein Filter
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Abfahrten'**
+  String get routineAllDepartures;
+
+  /// Knopf: Filter ändern
+  ///
+  /// In de, this message translates to:
+  /// **'Ändern'**
+  String get routineChange;
+
+  /// Schalter: Benachrichtigungen
+  ///
+  /// In de, this message translates to:
+  /// **'Benachrichtigungen'**
+  String get routineNotify;
+
+  /// Untertitel Benachrichtigungen
+  ///
+  /// In de, this message translates to:
+  /// **'Bei Ausfall, Gleiswechsel, Störung und Verspätung'**
+  String get routineNotifySubtitle;
+
+  /// Schwelle für Verspätungen
+  ///
+  /// In de, this message translates to:
+  /// **'Verspätung melden ab {minutes} Min.'**
+  String routineDelayThreshold(int minutes);
+
+  /// Hinweis: gespeichert
+  ///
+  /// In de, this message translates to:
+  /// **'Routine gespeichert'**
+  String get routineSaved;
+
+  /// Knopf: löschen
+  ///
+  /// In de, this message translates to:
+  /// **'Routine löschen'**
+  String get routineDelete;
+
+  /// Hinweis: gelöscht
+  ///
+  /// In de, this message translates to:
+  /// **'Routine gelöscht'**
+  String get routineDeleted;
+
+  /// Kurz: Werktage
+  ///
+  /// In de, this message translates to:
+  /// **'Mo–Fr'**
+  String get routineWorkdays;
+
+  /// Kurz: alle Tage
+  ///
+  /// In de, this message translates to:
+  /// **'Täglich'**
+  String get routineEveryDay;
+
+  /// Zusammenfassung
+  ///
+  /// In de, this message translates to:
+  /// **'{days} · {from}–{until}'**
+  String routineSummary(String days, String from, String until);
+
+  /// Knopf: heute pausieren
+  ///
+  /// In de, this message translates to:
+  /// **'Heute nicht'**
+  String get routinePauseToday;
+
+  /// Status: pausiert
+  ///
+  /// In de, this message translates to:
+  /// **'Heute pausiert'**
+  String get routinePausedToday;
+
+  /// Knopf: Pause aufheben
+  ///
+  /// In de, this message translates to:
+  /// **'Doch fahren'**
+  String get routineResume;
+
+  /// Status: bald
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich geht’s los · ab {time}'**
+  String routineSoon(String time);
+
+  /// Status: läuft
+  ///
+  /// In de, this message translates to:
+  /// **'Unterwegs bis {time}'**
+  String routineActive(String time);
+
+  /// Ampel grün
+  ///
+  /// In de, this message translates to:
+  /// **'Alles pünktlich'**
+  String get routineLightGreen;
+
+  /// Ampel gelb
+  ///
+  /// In de, this message translates to:
+  /// **'Verspätung oder Änderung'**
+  String get routineLightYellow;
+
+  /// Ampel rot
+  ///
+  /// In de, this message translates to:
+  /// **'Ausfall oder Störung'**
+  String get routineLightRed;
+
+  /// Ampel unbekannt
+  ///
+  /// In de, this message translates to:
+  /// **'Keine passende Abfahrt'**
+  String get routineLightUnknown;
+
+  /// Heute: Überschrift Routinen
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Routinen'**
+  String get routinesTodayTitle;
+
+  /// Screenreader: Menü
+  ///
+  /// In de, this message translates to:
+  /// **'Optionen für {name}'**
+  String routineOptions(String name);
+
+  /// Benachrichtigung: Fahrt
+  ///
+  /// In de, this message translates to:
+  /// **'{line} nach {destination}, {time}'**
+  String routineAlertTrip(String line, String destination, String time);
+
+  /// Benachrichtigung: Ausfall
+  ///
+  /// In de, this message translates to:
+  /// **'{trip} fällt aus.'**
+  String routineAlertCancelled(String trip);
+
+  /// Benachrichtigung: Verspätung
+  ///
+  /// In de, this message translates to:
+  /// **'{trip}: {minutes} Min. später'**
+  String routineAlertDelay(String trip, int minutes);
+
+  /// Benachrichtigung: Gleiswechsel
+  ///
+  /// In de, this message translates to:
+  /// **'{trip} fährt neu ab Gleis/Kante {quay}.'**
+  String routineAlertQuay(String trip, String quay);
+
+  /// Android: Beschreibung des Benachrichtigungskanals
+  ///
+  /// In de, this message translates to:
+  /// **'Ausfälle, Verspätungen und Störungen deiner Routinen'**
+  String get notificationChannelDescription;
+
+  /// Hinweis: Benachrichtigungen verweigert
+  ///
+  /// In de, this message translates to:
+  /// **'Benachrichtigungen sind ausgeschaltet. Du kannst sie in den Systemeinstellungen erlauben – den Status siehst du trotzdem unter „Heute“.'**
+  String get routineNotifyDenied;
 }
 
 class _AppLocalizationsDelegate

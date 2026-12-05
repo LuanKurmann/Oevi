@@ -111,7 +111,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Övi n’a pas besoin de compte et ne collecte aucune donnée d’utilisation. Favoris, historique de recherche, réglages et départs mis en cache restent uniquement sur cet appareil. Pour consulter l’horaire, les termes recherchés et les identifiants d’arrêts sont transmis à opentransportdata.swiss ; ton adresse IP est alors techniquement visible. Övi n’utilise ta position que si tu ouvres « À proximité » et l’autorises, et seulement tant que l’app est ouverte. Elle est arrondie à environ 100 m avant l’envoi et n’est jamais enregistrée. Pour la météo du monde d’Övi, Övi interroge Open-Meteo au plus une fois par heure sur la météo à ton premier arrêt favori, arrondi à environ 1 km. Tu peux le désactiver sous Apparence.';
+      'Övi n’a pas besoin de compte et ne collecte aucune donnée d’utilisation. Favoris, historique de recherche, réglages et départs mis en cache restent uniquement sur cet appareil. Pour consulter l’horaire, les termes recherchés et les identifiants d’arrêts sont transmis à opentransportdata.swiss ; ton adresse IP est alors techniquement visible. Övi n’utilise ta position que si tu ouvres « À proximité » et l’autorises, et seulement tant que l’app est ouverte. Elle est arrondie à environ 100 m avant l’envoi et n’est jamais enregistrée. Pour la météo du monde d’Övi, Övi interroge Open-Meteo au plus une fois par heure sur la météo à ton premier arrêt favori, arrondi à environ 1 km. Tu peux le désactiver sous Apparence. Les trajets réguliers (arrêt, directions, jours, plage horaire) restent eux aussi uniquement sur cet appareil. Pour pouvoir t’avertir, l’app consulte en arrière-plan les départs de cet arrêt seulement de 30 minutes avant jusqu’à la fin d’une plage horaire, au plus environ toutes les 5 minutes. Les notifications sont créées sur l’appareil, sans service push.';
 
   @override
   String get aboutDataSource => 'Données horaires : opentransportdata.swiss';
@@ -711,4 +711,166 @@ class AppLocalizationsFr extends AppLocalizations {
   String directionSemantics(String line, String destination) {
     return 'Ligne $line direction $destination';
   }
+
+  @override
+  String get moreRoutines => 'Trajets réguliers';
+
+  @override
+  String get moreRoutinesSubtitle =>
+      'Övi vérifie pour toi que tout est à l’heure';
+
+  @override
+  String get routinesEmptyTitle => 'Aucun trajet régulier';
+
+  @override
+  String get routinesEmptyMessage =>
+      'Ouvre le tableau des départs de ton arrêt, choisis la direction et touche « Enregistrer comme trajet ».';
+
+  @override
+  String get routineNew => 'Nouveau trajet';
+
+  @override
+  String get routineEditTitle => 'Modifier le trajet';
+
+  @override
+  String get routinePickStop => 'Pour quel arrêt ?';
+
+  @override
+  String get routineSearchStop => 'Chercher un autre arrêt';
+
+  @override
+  String get boardSaveRoutine => 'Enregistrer comme trajet';
+
+  @override
+  String get routineNameLabel => 'Nom (facultatif)';
+
+  @override
+  String get routineDays => 'Jours';
+
+  @override
+  String get routineTime => 'Plage horaire';
+
+  @override
+  String routineFrom(String time) {
+    return 'Dès $time';
+  }
+
+  @override
+  String routineUntil(String time) {
+    return 'Jusqu’à $time';
+  }
+
+  @override
+  String get routineTimeInvalid => 'La fin doit être après le début.';
+
+  @override
+  String get routineDaysEmpty => 'Choisis au moins un jour.';
+
+  @override
+  String get routineDirections => 'Lignes et directions';
+
+  @override
+  String get routineAllDepartures => 'Tous les départs';
+
+  @override
+  String get routineChange => 'Modifier';
+
+  @override
+  String get routineNotify => 'Notifications';
+
+  @override
+  String get routineNotifySubtitle =>
+      'En cas de suppression, changement de voie, perturbation ou retard';
+
+  @override
+  String routineDelayThreshold(int minutes) {
+    return 'Signaler un retard dès $minutes min';
+  }
+
+  @override
+  String get routineSaved => 'Trajet enregistré';
+
+  @override
+  String get routineDelete => 'Supprimer le trajet';
+
+  @override
+  String get routineDeleted => 'Trajet supprimé';
+
+  @override
+  String get routineWorkdays => 'lu–ve';
+
+  @override
+  String get routineEveryDay => 'Tous les jours';
+
+  @override
+  String routineSummary(String days, String from, String until) {
+    return '$days · $from–$until';
+  }
+
+  @override
+  String get routinePauseToday => 'Pas aujourd’hui';
+
+  @override
+  String get routinePausedToday => 'En pause aujourd’hui';
+
+  @override
+  String get routineResume => 'Reprendre';
+
+  @override
+  String routineSoon(String time) {
+    return 'Bientôt · dès $time';
+  }
+
+  @override
+  String routineActive(String time) {
+    return 'En route jusqu’à $time';
+  }
+
+  @override
+  String get routineLightGreen => 'Tout est à l’heure';
+
+  @override
+  String get routineLightYellow => 'Retard ou changement';
+
+  @override
+  String get routineLightRed => 'Suppression ou perturbation';
+
+  @override
+  String get routineLightUnknown => 'Aucun départ correspondant';
+
+  @override
+  String get routinesTodayTitle => 'Tes trajets';
+
+  @override
+  String routineOptions(String name) {
+    return 'Options pour $name';
+  }
+
+  @override
+  String routineAlertTrip(String line, String destination, String time) {
+    return '$line vers $destination, $time';
+  }
+
+  @override
+  String routineAlertCancelled(String trip) {
+    return '$trip est supprimé.';
+  }
+
+  @override
+  String routineAlertDelay(String trip, int minutes) {
+    return '$trip : $minutes min de retard';
+  }
+
+  @override
+  String routineAlertQuay(String trip, String quay) {
+    return '$trip part maintenant de la voie/du quai $quay.';
+  }
+
+  @override
+  String get notificationChannelDescription =>
+      'Suppressions, retards et perturbations de tes trajets';
+
+  @override
+  String get routineNotifyDenied =>
+      'Les notifications sont désactivées. Tu peux les autoriser dans les réglages du système – le statut reste visible sous « Aujourd’hui ».';
 }

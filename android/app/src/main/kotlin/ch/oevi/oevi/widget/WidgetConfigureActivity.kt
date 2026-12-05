@@ -36,21 +36,31 @@ class WidgetConfigureActivity : Activity() {
             return
         }
 
+        val texts = WidgetRenderer.localized(this, snapshot?.language)
         val padding = dp(20)
         val title = TextView(this).apply {
-            text = WidgetRenderer.localized(this@WidgetConfigureActivity, snapshot?.language)
-                .getString(R.string.widget_configure_title)
+            text = texts.getString(R.string.widget_configure_title)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
             setPadding(padding, padding, padding, padding / 2)
         }
+        // Erste Wahl „Automatisch“: laufende Routine, sonst erster Favorit.
+        val labels = listOf(texts.getString(R.string.widget_auto)) +
+            favorites.map {
+                val name = listOfNotNull(it.emoji, it.title).joinToString(" ")
+                if (it.window != null) texts.getString(R.string.widget_routine, name) else name
+            }
         val list = ListView(this).apply {
             adapter = ArrayAdapter(
                 this@WidgetConfigureActivity,
                 android.R.layout.simple_list_item_1,
-                favorites.map { listOfNotNull(it.emoji, it.title).joinToString(" ") },
+                labels,
             )
             setOnItemClickListener { _, _, position, _ ->
-                store.setStop(widgetId, favorites[position].id)
+                if (position == 0) {
+                    store.remove(widgetId)
+                } else {
+                    store.setStop(widgetId, favorites[position - 1].id)
+                }
                 done()
             }
         }

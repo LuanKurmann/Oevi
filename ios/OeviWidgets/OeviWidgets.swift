@@ -17,7 +17,12 @@ struct FavoriteEntity: AppEntity {
 struct FavoriteQuery: EntityQuery {
   private var all: [FavoriteEntity] {
     (WidgetSnapshot.load()?.favorites ?? []).map {
-      FavoriteEntity(id: $0.id, title: [$0.emoji, $0.title].compactMap { $0 }.joined(separator: " "))
+      let name = [$0.emoji, $0.title].compactMap { $0 }.joined(separator: " ")
+      let lang = WidgetSnapshot.load()?.lang
+      return FavoriteEntity(
+        id: $0.id,
+        title: $0.window == nil ? name : widgetText("widget_routine %@", lang, name)
+      )
     }
   }
 
@@ -56,8 +61,10 @@ struct DeparturesProvider: AppIntentTimelineProvider {
   func timeline(for configuration: SelectFavoriteIntent, in context: Context) async -> Timeline<DeparturesEntry> {
     let now = Date.now
     let first = entry(configuration, at: now)
-    let times = (first.favorite?.upcoming(now) ?? []).prefix(6).map { $0.time.addingTimeInterval(30) }
-    let entries = [first] + times.map { entry(configuration, at: $0) }
+    var times = (first.favorite?.upcoming(now) ?? []).prefix(6).map { $0.time.addingTimeInterval(30) }
+    // Routinen beginnen und enden: dann wechselt „Automatisch“ den Inhalt.
+    times += (WidgetSnapshot.load()?.favorites ?? []).compactMap { $0.window?.nextChange(after: now) }
+    let entries = [first] + Set(times).sorted().map { entry(configuration, at: $0) }
     return Timeline(entries: entries, policy: .after(now.addingTimeInterval(30 * 60)))
   }
 
@@ -65,7 +72,7 @@ struct DeparturesProvider: AppIntentTimelineProvider {
     let snapshot = WidgetSnapshot.load()
     return DeparturesEntry(
       date: date,
-      favorite: snapshot?.favorite(configuration.favorite?.id),
+      favorite: snapshot?.favorite(configuration.favorite?.id, now: date),
       hasFavorites: !(snapshot?.favorites.isEmpty ?? true),
       language: snapshot?.lang
     )

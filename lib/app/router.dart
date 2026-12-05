@@ -9,6 +9,7 @@ import 'package:oevi/features/more/presentation/about_screen.dart';
 import 'package:oevi/features/more/presentation/more_screen.dart';
 import 'package:oevi/features/more/presentation/privacy_screen.dart';
 import 'package:oevi/features/nearby/presentation/nearby_screen.dart';
+import 'package:oevi/features/routines/presentation/routines_screen.dart';
 import 'package:oevi/features/search/presentation/search_screen.dart';
 import 'package:oevi/features/settings/presentation/appearance_screen.dart';
 import 'package:oevi/features/stops/application/stop_providers.dart';
@@ -61,6 +62,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: Routes.more,
                 builder: (_, _) => const MoreScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'routinen',
+                    builder: (_, _) => const RoutinesScreen(),
+                  ),
                   GoRoute(
                     path: 'darstellung',
                     builder: (_, _) => const AppearanceScreen(),

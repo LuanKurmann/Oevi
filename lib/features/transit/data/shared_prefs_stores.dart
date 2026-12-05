@@ -4,6 +4,8 @@ import 'package:oevi/features/departures/domain/departure_board.dart';
 import 'package:oevi/features/departures/domain/departure_repository.dart';
 import 'package:oevi/features/disruptions/domain/resolved_disruptions.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
+import 'package:oevi/features/routines/domain/routine.dart';
+import 'package:oevi/features/routines/domain/routine_ports.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 import 'package:oevi/features/stops/domain/stop_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -138,4 +140,68 @@ class SharedPrefsDisruptionMemoryStore implements DisruptionMemoryStore {
       'resolved': [for (final r in memory.resolved) r.toJson()],
     }),
   );
+}
+
+/// Routinen in den SharedPreferences.
+class SharedPrefsRoutinesRepository implements RoutinesRepository {
+  const new(this._prefs);
+  final SharedPreferences _prefs;
+
+  static const key = 'routines.v1';
+
+  @override
+  List<Routine> load() => _readList(_prefs, key, Routine.fromJson);
+
+  @override
+  Future<void> save(List<Routine> routines) =>
+      _prefs.setString(key, jsonEncode([for (final r in routines) r.toJson()]));
+}
+
+/// Bereits gesendete Routinen-Meldungen (Deduplizierung), mit Zeitpunkt.
+/// Einträge älter als [keep] fallen weg.
+class SharedPrefsSentAlerts implements SentAlerts {
+  const new(this._prefs, {this.keep = const Duration(days: 2)});
+  final SharedPreferences _prefs;
+  final Duration keep;
+
+  static const key = 'routines.sent.v1';
+
+  /// Gesendete Schlüssel, die jünger als [keep] sind.
+  @override
+  Set<String> load(DateTime now) => {
+    for (final MapEntry(key: k, value: at) in _read().entries)
+      if (now.difference(at) < keep) k,
+  };
+
+  /// Merkt sich [keys] als gesendet und räumt Altes weg.
+  @override
+  Future<void> add(Iterable<String> keys, DateTime now) {
+    final all = {
+      for (final MapEntry(key: k, value: at) in _read().entries)
+        if (now.difference(at) < keep) k: at,
+      for (final k in keys) k: now,
+    };
+    return _prefs.setString(
+      key,
+      jsonEncode({
+        for (final MapEntry(key: k, value: at) in all.entries)
+          k: at.toUtc().toIso8601String(),
+      }),
+    );
+  }
+
+  Map<String, DateTime> _read() {
+    final raw = _prefs.getString(key);
+    if (raw == null) return const {};
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map) return const {};
+      return {
+        for (final MapEntry(:key, :value) in decoded.entries)
+          if (key is String && value is String) key: ?DateTime.tryParse(value),
+      };
+    } on FormatException {
+      return const {};
+    }
+  }
 }

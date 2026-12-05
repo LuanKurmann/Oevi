@@ -6,6 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
+import java.time.ZoneId
 
 /**
  * Liest dieselbe Beispiel-Datei, die der Dart-Test aus der App erzeugt
@@ -15,13 +16,25 @@ import java.time.Instant
 class WidgetSnapshotTest {
     private val json = javaClass.getResource("/widget_snapshot.json")!!.readText()
     private val snapshot = WidgetSnapshot.parse(json)!!
+    // Freitag, 4. Dezember 2026, 07:40 in Zürich.
     private val now = Instant.parse("2026-12-04T06:40:00Z").toEpochMilli()
+    private val zurich = ZoneId.of("Europe/Zurich")
+    private fun at(iso: String) = Instant.parse(iso).toEpochMilli()
 
     @Test
     fun liestAlleFelder() {
         assertEquals("de", snapshot.language)
         assertEquals(now, snapshot.generatedAt)
-        assertEquals(listOf("Zuhause", "Zürich HB", "Ohne Tafel"), snapshot.favorites.map { it.title })
+        assertEquals(
+            listOf("Zuhause", "Zürich HB", "Ohne Tafel", "Zur Arbeit"),
+            snapshot.favorites.map { it.title },
+        )
+        val routine = snapshot.favorites[3]
+        assertEquals("routine:arbeit", routine.id)
+        assertEquals("hb", routine.linkStopId)
+        assertEquals("bern", snapshot.favorites[0].linkStopId)
+        assertEquals(WidgetWindow(setOf(1, 2, 3, 4, 5), 450, 495), routine.window)
+        assertNull(snapshot.favorites[0].window)
         val bern = snapshot.favorites[0]
         assertEquals("🏠", bern.emoji)
         assertEquals("Bern, Zytglogge", bern.stopName)
@@ -45,10 +58,55 @@ class WidgetSnapshotTest {
 
     @Test
     fun waehltKonfiguriertenOderErstenFavoriten() {
-        assertEquals("hb", snapshot.favorite("hb")?.id)
-        assertEquals("bern", snapshot.favorite("gibts-nicht")?.id)
-        assertEquals("bern", snapshot.favorite(null)?.id)
-        assertNull(WidgetSnapshot(0, emptyList()).favorite("x"))
+        val evening = at("2026-12-04T18:00:00Z")
+        assertEquals("hb", snapshot.favorite("hb", now, zurich)?.id)
+        assertEquals("bern", snapshot.favorite("gibts-nicht", evening, zurich)?.id)
+        assertEquals("bern", snapshot.favorite(null, evening, zurich)?.id)
+        assertNull(WidgetSnapshot(0, emptyList()).favorite("x", now, zurich))
+        // Nur Routinen: dann eben die erste.
+        val onlyRoutine = WidgetSnapshot(0, listOf(snapshot.favorites[3]))
+        assertEquals("routine:arbeit", onlyRoutine.favorite(null, evening, zurich)?.id)
+    }
+
+    @Test
+    fun automatischDieLaufendeRoutine() {
+        // 07:40 in Zürich: Routine 07:30–08:15 läuft.
+        assertEquals("routine:arbeit", snapshot.favorite(null, now, zurich)?.id)
+        // Fest gewählt bleibt fest gewählt.
+        assertEquals("bern", snapshot.favorite("bern", now, zurich)?.id)
+        // 07:05: schon 30 Minuten vorher.
+        assertEquals("routine:arbeit", snapshot.favorite(null, at("2026-12-04T06:05:00Z"), zurich)?.id)
+        assertEquals("bern", snapshot.favorite(null, at("2026-12-04T05:55:00Z"), zurich)?.id)
+        // Ende 08:15 und Samstag: nicht mehr.
+        assertEquals("bern", snapshot.favorite(null, at("2026-12-04T07:15:00Z"), zurich)?.id)
+        assertEquals("bern", snapshot.favorite(null, at("2026-12-05T06:40:00Z"), zurich)?.id)
+        // Heute pausiert („Homeoffice“).
+        val routine = snapshot.favorites[3]
+        val paused = snapshot.copy(
+            favorites = snapshot.favorites.dropLast(1) +
+                routine.copy(window = routine.window!!.copy(pausedOn = "2026-12-04")),
+        )
+        assertEquals("bern", paused.favorite(null, now, zurich)?.id)
+        // Laufende vor baldiger Routine.
+        val soon = routine.copy(id = "routine:bald", window = routine.window!!.copy(start = 470, end = 500))
+        val both = snapshot.copy(favorites = snapshot.favorites + soon)
+        assertEquals("routine:arbeit", both.favorite(null, now, zurich)?.id)
+        val early = routine.copy(id = "routine:frueh", window = routine.window!!.copy(start = 455))
+        val two = snapshot.copy(favorites = snapshot.favorites + early)
+        assertEquals("routine:arbeit", two.favorite(null, now, zurich)?.id)
+    }
+
+    @Test
+    fun neuZeichnenBeiBeginnUndEndeDerRoutine() {
+        val window = snapshot.favorites[3].window!!
+        // Freitag 07:40 → Ende 08:15.
+        assertEquals(at("2026-12-04T07:15:00Z"), window.nextChange(now, zurich))
+        // Freitagabend → Montag 07:00 (30 min vor Beginn).
+        assertEquals(at("2026-12-07T06:00:00Z"), window.nextChange(at("2026-12-04T18:00:00Z"), zurich))
+        assertNull(window.copy(days = emptySet()).nextChange(now, zurich))
+        // Ohne Abfahrten zählt der Wechsel der Routine.
+        val quiet = snapshot.favorites.map { it.copy(departures = emptyList()) }
+        assertEquals(at("2026-12-04T07:15:00Z"), nextRedraw(quiet, now, zurich))
     }
 
     @Test
@@ -82,7 +140,7 @@ class WidgetSnapshotTest {
 
     @Test
     fun neuZeichnenNachDerNaechstenAbfahrt() {
-        val next = nextRedraw(snapshot.favorites, now)
+        val next = nextRedraw(snapshot.favorites, now, zurich)
         assertEquals(Instant.parse("2026-12-04T06:45:00Z").toEpochMilli() + 30_000, next)
         assertNull(nextRedraw(emptyList(), now))
     }

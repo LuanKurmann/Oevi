@@ -54,7 +54,7 @@ object WidgetRenderer {
     ): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_departures)
         val texts = localized(context, snapshot?.language)
-        val favorite = snapshot?.favorite(stopId)
+        val favorite = snapshot?.favorite(stopId, now)
         val clock = DateFormat.getTimeFormat(context)
 
         views.setImageViewResource(R.id.oevi, moodDrawable(moodFor(favorite, now)))
@@ -178,7 +178,7 @@ object WidgetRenderer {
             action = Intent.ACTION_VIEW
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             if (favorite != null) {
-                data = Uri.parse("oevi://open/heute/haltestelle/" + Uri.encode(favorite.id))
+                data = Uri.parse("oevi://open/heute/haltestelle/" + Uri.encode(favorite.linkStopId))
             }
         }
         return PendingIntent.getActivity(

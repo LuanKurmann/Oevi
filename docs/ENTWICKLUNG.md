@@ -113,6 +113,18 @@ Zum Ausprobieren: Favorit speichern, App kurz öffnen und schliessen, dann
 Tafel über `oevi://open/heute/haltestelle/<id>`
 (`adb shell am start -d "oevi://open/heute/haltestelle/ch%3A1%3Asloid%3A3000"`).
 
+## Pendel-Routinen
+
+Routinen (ADR 0011) liegen unter `lib/features/routines/`. Die Prüfung
+(`checkRoutine`) ist eine reine Funktion, die Hintergrundprüfung
+(`runRoutineCheck`) bekommt Platzhalter für Mitteilungen und Planung
+(`test/helpers/fake_routines.dart`). Der Einstieg im Hintergrund steht in
+`lib/app/background.dart`.
+
+Zum Ausprobieren auf einem Gerät: eine Routine anlegen, deren Zeitfenster
+gerade läuft, die App schliessen und einige Minuten warten. Android und iOS
+bestimmen selbst, wann die Prüfung genau läuft.
+
 ## Echte Fahrplandaten prüfen
 
 Mit Key lassen sich Anfragen von Hand gegen die API schicken, z. B. mit

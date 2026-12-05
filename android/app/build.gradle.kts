@@ -6,12 +6,16 @@ plugins {
 
 android {
     namespace = "ch.oevi.oevi"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications und androidx.core brauchen API 37 zum
+    // Kompilieren (ändert nichts am Mindest- oder Ziel-Android).
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // Für flutter_local_notifications (java.time auf älteren Geräten).
+        isCoreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
@@ -54,6 +58,7 @@ flutter {
 }
 
 dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     // Nur für die JUnit-Tests der Widget-Logik (org.json ist auf dem
     // Gerät eingebaut, auf der JVM aber nur ein Stub).
     testImplementation("junit:junit:4.13.2")

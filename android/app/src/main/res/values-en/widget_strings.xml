@@ -11,4 +11,6 @@
     <string name="widget_no_departures">No departures known right now. Open Övi for new times.</string>
     <string name="widget_disruption">Disruption</string>
     <string name="widget_configure_title">Which stop should the widget show?</string>
+    <string name="widget_auto">Automatic: current routine, otherwise first favourite</string>
+    <string name="widget_routine">%1$s (routine)</string>
 </resources>

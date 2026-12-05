@@ -1,7 +1,9 @@
 import 'package:oevi/design_system/tokens/tokens.g.dart';
 import 'package:oevi/features/departures/domain/departure.dart';
 import 'package:oevi/features/departures/domain/departure_board.dart';
+import 'package:oevi/features/departures/domain/departure_filter.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
+import 'package:oevi/features/routines/domain/routine.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
 
 /// Version des Snapshot-Formats (siehe `docs/widget_snapshot.schema.json`).
@@ -11,6 +13,12 @@ const int widgetSnapshotVersion = 1;
 /// Snapshot (das grosse Widget zeigt 6, der Rest überbrückt die Zeit bis
 /// zur nächsten Aktualisierung).
 const int widgetMaxFavorites = 8;
+
+/// Höchstens so viele Routinen im Snapshot (zusätzlich zu den Favoriten).
+const int widgetMaxRoutines = 4;
+
+/// Kennung einer Routine im Snapshot (Favoriten nutzen die Haltestelle).
+String widgetRoutineId(Routine r) => 'routine:${r.id}';
 const int widgetMaxDepartures = 10;
 
 /// Baut den kompakten Snapshot für die Homescreen-Widgets.
@@ -22,6 +30,7 @@ Map<String, Object?> buildWidgetSnapshot({
   required List<Favorite> favorites,
   required DepartureBoard? Function(String stopId) boardFor,
   required DateTime now,
+  List<Routine> routines = const [],
   String? language,
 }) => {
   'v': widgetSnapshotVersion,
@@ -29,31 +38,66 @@ Map<String, Object?> buildWidgetSnapshot({
   'lang': ?language,
   'favorites': [
     for (final f in favorites.take(widgetMaxFavorites))
-      _favorite(f, boardFor(f.id), now),
+      _entry(
+        id: f.id,
+        title: f.title,
+        stopName: f.stop.name,
+        emoji: f.emoji,
+        filter: f.filter,
+        board: boardFor(f.id),
+        now: now,
+      ),
+    // Routinen mit Zeitfenster: Das Widget ohne feste Haltestelle zeigt die
+    // gerade laufende (auch ohne App, die Fenster prüft das Widget selbst).
+    for (final r in routines.take(widgetMaxRoutines))
+      _entry(
+        id: widgetRoutineId(r),
+        stopId: r.stop.id,
+        title: r.title,
+        stopName: r.stop.name,
+        emoji: r.emoji,
+        filter: r.filter,
+        board: boardFor(r.stop.id),
+        now: now,
+        window: {
+          'days': r.weekdays.toList()..sort(),
+          'start': r.startMinute,
+          'end': r.endMinute,
+          'pausedOn': ?r.pausedOn,
+        },
+      ),
   ],
 };
 
-Map<String, Object?> _favorite(
-  Favorite f,
-  DepartureBoard? board,
-  DateTime now,
-) {
+Map<String, Object?> _entry({
+  required String id,
+  required String title,
+  required String stopName,
+  required String? emoji,
+  required DepartureFilter filter,
+  required DepartureBoard? board,
+  required DateTime now,
+  String? stopId,
+  Map<String, Object?>? window,
+}) {
   final upcoming = board?.upcoming(now);
   final active = upcoming?.disruptions
       .where((d) => d.isActiveAt(now.toUtc()))
       .firstOrNull;
   return {
-    'id': f.id,
-    'title': f.title,
-    'stopName': f.stop.name,
-    'emoji': ?f.emoji,
+    'id': id,
+    'stopId': ?stopId,
+    'title': title,
+    'stopName': stopName,
+    'emoji': ?emoji,
     if (board != null) 'updatedAt': _iso(board.fetchedAt),
     'stale': board?.isStale ?? true,
     if (active != null)
       'disruption': {'title': active.title, 'severe': active.severe},
+    'window': ?window,
     'departures': [
       for (final d
-          in f.filter
+          in filter
               .apply(upcoming?.departures ?? const [])
               .take(widgetMaxDepartures))
         _departure(d),

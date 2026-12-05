@@ -111,7 +111,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar. Den Standort nutzt Övi nur, wenn du «In der Nähe» öffnest und es erlaubst, und nur, solange die App offen ist. Er wird vor dem Senden auf rund 100 m gerundet und nie gespeichert. Für das Wetter der Övi-Welt fragt Övi höchstens stündlich Open-Meteo nach dem Wetter bei deiner ersten Lieblingshaltestelle, auf rund 1 km gerundet. Das lässt sich unter Darstellung ausschalten.';
+      'Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, deine IP-Adresse ist dabei technisch sichtbar. Den Standort nutzt Övi nur, wenn du «In der Nähe» öffnest und es erlaubst, und nur, solange die App offen ist. Er wird vor dem Senden auf rund 100 m gerundet und nie gespeichert. Für das Wetter der Övi-Welt fragt Övi höchstens stündlich Open-Meteo nach dem Wetter bei deiner ersten Lieblingshaltestelle, auf rund 1 km gerundet. Das lässt sich unter Darstellung ausschalten. Pendel-Routinen (Haltestelle, Richtungen, Tage, Zeitfenster) bleiben ebenfalls nur auf diesem Gerät. Damit Övi dich warnen kann, fragt die App im Hintergrund nur ab 30 Minuten vor bis zum Ende eines Zeitfensters die Abfahrten dieser Haltestelle ab, höchstens etwa alle 5 Minuten. Benachrichtigungen entstehen auf dem Gerät, es gibt keinen Push-Dienst.';
 
   @override
   String get aboutDataSource => 'Fahrplandaten: opentransportdata.swiss';
@@ -711,4 +711,166 @@ class AppLocalizationsDe extends AppLocalizations {
   String directionSemantics(String line, String destination) {
     return 'Linie $line Richtung $destination';
   }
+
+  @override
+  String get moreRoutines => 'Pendel-Routinen';
+
+  @override
+  String get moreRoutinesSubtitle =>
+      'Övi schaut für dich, ob alles pünktlich ist';
+
+  @override
+  String get routinesEmptyTitle => 'Noch keine Routine';
+
+  @override
+  String get routinesEmptyMessage =>
+      'Öffne die Abfahrtstafel deiner Haltestelle, wähle die Richtung und tippe auf „Als Routine speichern“.';
+
+  @override
+  String get routineNew => 'Neue Routine';
+
+  @override
+  String get routineEditTitle => 'Routine bearbeiten';
+
+  @override
+  String get routinePickStop => 'Für welche Haltestelle?';
+
+  @override
+  String get routineSearchStop => 'Andere Haltestelle suchen';
+
+  @override
+  String get boardSaveRoutine => 'Als Routine speichern';
+
+  @override
+  String get routineNameLabel => 'Name (optional)';
+
+  @override
+  String get routineDays => 'Wochentage';
+
+  @override
+  String get routineTime => 'Zeitfenster';
+
+  @override
+  String routineFrom(String time) {
+    return 'Ab $time';
+  }
+
+  @override
+  String routineUntil(String time) {
+    return 'Bis $time';
+  }
+
+  @override
+  String get routineTimeInvalid => 'Das Ende muss nach dem Beginn liegen.';
+
+  @override
+  String get routineDaysEmpty => 'Wähle mindestens einen Tag.';
+
+  @override
+  String get routineDirections => 'Linien und Richtungen';
+
+  @override
+  String get routineAllDepartures => 'Alle Abfahrten';
+
+  @override
+  String get routineChange => 'Ändern';
+
+  @override
+  String get routineNotify => 'Benachrichtigungen';
+
+  @override
+  String get routineNotifySubtitle =>
+      'Bei Ausfall, Gleiswechsel, Störung und Verspätung';
+
+  @override
+  String routineDelayThreshold(int minutes) {
+    return 'Verspätung melden ab $minutes Min.';
+  }
+
+  @override
+  String get routineSaved => 'Routine gespeichert';
+
+  @override
+  String get routineDelete => 'Routine löschen';
+
+  @override
+  String get routineDeleted => 'Routine gelöscht';
+
+  @override
+  String get routineWorkdays => 'Mo–Fr';
+
+  @override
+  String get routineEveryDay => 'Täglich';
+
+  @override
+  String routineSummary(String days, String from, String until) {
+    return '$days · $from–$until';
+  }
+
+  @override
+  String get routinePauseToday => 'Heute nicht';
+
+  @override
+  String get routinePausedToday => 'Heute pausiert';
+
+  @override
+  String get routineResume => 'Doch fahren';
+
+  @override
+  String routineSoon(String time) {
+    return 'Gleich geht’s los · ab $time';
+  }
+
+  @override
+  String routineActive(String time) {
+    return 'Unterwegs bis $time';
+  }
+
+  @override
+  String get routineLightGreen => 'Alles pünktlich';
+
+  @override
+  String get routineLightYellow => 'Verspätung oder Änderung';
+
+  @override
+  String get routineLightRed => 'Ausfall oder Störung';
+
+  @override
+  String get routineLightUnknown => 'Keine passende Abfahrt';
+
+  @override
+  String get routinesTodayTitle => 'Deine Routinen';
+
+  @override
+  String routineOptions(String name) {
+    return 'Optionen für $name';
+  }
+
+  @override
+  String routineAlertTrip(String line, String destination, String time) {
+    return '$line nach $destination, $time';
+  }
+
+  @override
+  String routineAlertCancelled(String trip) {
+    return '$trip fällt aus.';
+  }
+
+  @override
+  String routineAlertDelay(String trip, int minutes) {
+    return '$trip: $minutes Min. später';
+  }
+
+  @override
+  String routineAlertQuay(String trip, String quay) {
+    return '$trip fährt neu ab Gleis/Kante $quay.';
+  }
+
+  @override
+  String get notificationChannelDescription =>
+      'Ausfälle, Verspätungen und Störungen deiner Routinen';
+
+  @override
+  String get routineNotifyDenied =>
+      'Benachrichtigungen sind ausgeschaltet. Du kannst sie in den Systemeinstellungen erlauben – den Status siehst du trotzdem unter „Heute“.';
 }

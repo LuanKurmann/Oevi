@@ -11,4 +11,6 @@
     <string name="widget_no_departures">Gerade keine Abfahrten bekannt. Öffne Övi für neue Zeiten.</string>
     <string name="widget_disruption">Störung</string>
     <string name="widget_configure_title">Welche Haltestelle soll das Widget zeigen?</string>
+    <string name="widget_auto">Automatisch: laufende Routine, sonst erster Favorit</string>
+    <string name="widget_routine">%1$s (Routine)</string>
 </resources>

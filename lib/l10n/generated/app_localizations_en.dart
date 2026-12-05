@@ -110,7 +110,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Övi needs no account and collects no usage data. Favourites, search history, settings and cached departures stay on this device only. For timetable requests, search terms and stop identifiers are sent to opentransportdata.swiss; your IP address is technically visible in the process. Övi only uses your location when you open “Nearby” and allow it, and only while the app is open. It is rounded to about 100 m before sending and never stored. For the weather in Övi’s world, Övi asks Open-Meteo at most once an hour for the weather at your first favourite stop, rounded to about 1 km. You can turn this off under Appearance.';
+      'Övi needs no account and collects no usage data. Favourites, search history, settings and cached departures stay on this device only. For timetable requests, search terms and stop identifiers are sent to opentransportdata.swiss; your IP address is technically visible in the process. Övi only uses your location when you open “Nearby” and allow it, and only while the app is open. It is rounded to about 100 m before sending and never stored. For the weather in Övi’s world, Övi asks Open-Meteo at most once an hour for the weather at your first favourite stop, rounded to about 1 km. You can turn this off under Appearance. Commute routines (stop, directions, days, time window) also stay on this device only. To warn you, the app checks that stop’s departures in the background only from 30 minutes before until the end of a time window, at most about every 5 minutes. Notifications are created on the device; there is no push service.';
 
   @override
   String get aboutDataSource => 'Timetable data: opentransportdata.swiss';
@@ -708,4 +708,165 @@ class AppLocalizationsEn extends AppLocalizations {
   String directionSemantics(String line, String destination) {
     return 'Line $line towards $destination';
   }
+
+  @override
+  String get moreRoutines => 'Commute routines';
+
+  @override
+  String get moreRoutinesSubtitle => 'Övi checks that everything runs on time';
+
+  @override
+  String get routinesEmptyTitle => 'No routine yet';
+
+  @override
+  String get routinesEmptyMessage =>
+      'Open your stop’s departure board, pick the direction and tap “Save as routine”.';
+
+  @override
+  String get routineNew => 'New routine';
+
+  @override
+  String get routineEditTitle => 'Edit routine';
+
+  @override
+  String get routinePickStop => 'For which stop?';
+
+  @override
+  String get routineSearchStop => 'Search another stop';
+
+  @override
+  String get boardSaveRoutine => 'Save as routine';
+
+  @override
+  String get routineNameLabel => 'Name (optional)';
+
+  @override
+  String get routineDays => 'Days';
+
+  @override
+  String get routineTime => 'Time window';
+
+  @override
+  String routineFrom(String time) {
+    return 'From $time';
+  }
+
+  @override
+  String routineUntil(String time) {
+    return 'Until $time';
+  }
+
+  @override
+  String get routineTimeInvalid => 'The end must be after the start.';
+
+  @override
+  String get routineDaysEmpty => 'Pick at least one day.';
+
+  @override
+  String get routineDirections => 'Lines and directions';
+
+  @override
+  String get routineAllDepartures => 'All departures';
+
+  @override
+  String get routineChange => 'Change';
+
+  @override
+  String get routineNotify => 'Notifications';
+
+  @override
+  String get routineNotifySubtitle =>
+      'On cancellations, platform changes, disruptions and delays';
+
+  @override
+  String routineDelayThreshold(int minutes) {
+    return 'Report delays from $minutes min';
+  }
+
+  @override
+  String get routineSaved => 'Routine saved';
+
+  @override
+  String get routineDelete => 'Delete routine';
+
+  @override
+  String get routineDeleted => 'Routine deleted';
+
+  @override
+  String get routineWorkdays => 'Mon–Fri';
+
+  @override
+  String get routineEveryDay => 'Every day';
+
+  @override
+  String routineSummary(String days, String from, String until) {
+    return '$days · $from–$until';
+  }
+
+  @override
+  String get routinePauseToday => 'Not today';
+
+  @override
+  String get routinePausedToday => 'Paused today';
+
+  @override
+  String get routineResume => 'Resume';
+
+  @override
+  String routineSoon(String time) {
+    return 'Starting soon · from $time';
+  }
+
+  @override
+  String routineActive(String time) {
+    return 'On your way until $time';
+  }
+
+  @override
+  String get routineLightGreen => 'All on time';
+
+  @override
+  String get routineLightYellow => 'Delay or change';
+
+  @override
+  String get routineLightRed => 'Cancellation or disruption';
+
+  @override
+  String get routineLightUnknown => 'No matching departure';
+
+  @override
+  String get routinesTodayTitle => 'Your routines';
+
+  @override
+  String routineOptions(String name) {
+    return 'Options for $name';
+  }
+
+  @override
+  String routineAlertTrip(String line, String destination, String time) {
+    return '$line to $destination, $time';
+  }
+
+  @override
+  String routineAlertCancelled(String trip) {
+    return '$trip is cancelled.';
+  }
+
+  @override
+  String routineAlertDelay(String trip, int minutes) {
+    return '$trip: $minutes min late';
+  }
+
+  @override
+  String routineAlertQuay(String trip, String quay) {
+    return '$trip now leaves from platform $quay.';
+  }
+
+  @override
+  String get notificationChannelDescription =>
+      'Cancellations, delays and disruptions on your routines';
+
+  @override
+  String get routineNotifyDenied =>
+      'Notifications are turned off. You can allow them in the system settings – the status still shows under “Today”.';
 }

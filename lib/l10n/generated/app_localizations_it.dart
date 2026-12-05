@@ -111,7 +111,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Övi non richiede un account e non raccoglie dati d’uso. Preferiti, cronologia delle ricerche, impostazioni e partenze memorizzate restano solo su questo dispositivo. Per consultare l’orario, i termini di ricerca e gli identificativi delle fermate vengono trasmessi a opentransportdata.swiss; il tuo indirizzo IP è tecnicamente visibile. Övi usa la tua posizione solo se apri «Nelle vicinanze» e lo consenti, e solo finché l’app è aperta. Prima dell’invio viene arrotondata a circa 100 m e non viene mai salvata. Per il meteo del mondo di Övi, Övi chiede a Open-Meteo al massimo una volta all’ora il tempo alla tua prima fermata preferita, arrotondata a circa 1 km. Puoi disattivarlo in Aspetto.';
+      'Övi non richiede un account e non raccoglie dati d’uso. Preferiti, cronologia delle ricerche, impostazioni e partenze memorizzate restano solo su questo dispositivo. Per consultare l’orario, i termini di ricerca e gli identificativi delle fermate vengono trasmessi a opentransportdata.swiss; il tuo indirizzo IP è tecnicamente visibile. Övi usa la tua posizione solo se apri «Nelle vicinanze» e lo consenti, e solo finché l’app è aperta. Prima dell’invio viene arrotondata a circa 100 m e non viene mai salvata. Per il meteo del mondo di Övi, Övi chiede a Open-Meteo al massimo una volta all’ora il tempo alla tua prima fermata preferita, arrotondata a circa 1 km. Puoi disattivarlo in Aspetto. Anche i tragitti abituali (fermata, direzioni, giorni, fascia oraria) restano solo su questo dispositivo. Per poterti avvisare, l’app consulta in background le partenze di quella fermata solo da 30 minuti prima fino alla fine di una fascia oraria, al massimo circa ogni 5 minuti. Le notifiche vengono create sul dispositivo, senza servizio push.';
 
   @override
   String get aboutDataSource => 'Dati d\'orario: opentransportdata.swiss';
@@ -709,4 +709,166 @@ class AppLocalizationsIt extends AppLocalizations {
   String directionSemantics(String line, String destination) {
     return 'Linea $line direzione $destination';
   }
+
+  @override
+  String get moreRoutines => 'Tragitti abituali';
+
+  @override
+  String get moreRoutinesSubtitle =>
+      'Övi controlla per te che tutto sia puntuale';
+
+  @override
+  String get routinesEmptyTitle => 'Ancora nessun tragitto';
+
+  @override
+  String get routinesEmptyMessage =>
+      'Apri il tabellone della tua fermata, scegli la direzione e tocca «Salva come tragitto».';
+
+  @override
+  String get routineNew => 'Nuovo tragitto';
+
+  @override
+  String get routineEditTitle => 'Modifica tragitto';
+
+  @override
+  String get routinePickStop => 'Per quale fermata?';
+
+  @override
+  String get routineSearchStop => 'Cerca un’altra fermata';
+
+  @override
+  String get boardSaveRoutine => 'Salva come tragitto';
+
+  @override
+  String get routineNameLabel => 'Nome (facoltativo)';
+
+  @override
+  String get routineDays => 'Giorni';
+
+  @override
+  String get routineTime => 'Fascia oraria';
+
+  @override
+  String routineFrom(String time) {
+    return 'Dalle $time';
+  }
+
+  @override
+  String routineUntil(String time) {
+    return 'Fino alle $time';
+  }
+
+  @override
+  String get routineTimeInvalid => 'La fine deve essere dopo l’inizio.';
+
+  @override
+  String get routineDaysEmpty => 'Scegli almeno un giorno.';
+
+  @override
+  String get routineDirections => 'Linee e direzioni';
+
+  @override
+  String get routineAllDepartures => 'Tutte le partenze';
+
+  @override
+  String get routineChange => 'Modifica';
+
+  @override
+  String get routineNotify => 'Notifiche';
+
+  @override
+  String get routineNotifySubtitle =>
+      'In caso di soppressione, cambio di binario, perturbazione o ritardo';
+
+  @override
+  String routineDelayThreshold(int minutes) {
+    return 'Segnala ritardi da $minutes min';
+  }
+
+  @override
+  String get routineSaved => 'Tragitto salvato';
+
+  @override
+  String get routineDelete => 'Elimina tragitto';
+
+  @override
+  String get routineDeleted => 'Tragitto eliminato';
+
+  @override
+  String get routineWorkdays => 'lu–ve';
+
+  @override
+  String get routineEveryDay => 'Ogni giorno';
+
+  @override
+  String routineSummary(String days, String from, String until) {
+    return '$days · $from–$until';
+  }
+
+  @override
+  String get routinePauseToday => 'Oggi no';
+
+  @override
+  String get routinePausedToday => 'In pausa oggi';
+
+  @override
+  String get routineResume => 'Riprendi';
+
+  @override
+  String routineSoon(String time) {
+    return 'Tra poco · dalle $time';
+  }
+
+  @override
+  String routineActive(String time) {
+    return 'In viaggio fino alle $time';
+  }
+
+  @override
+  String get routineLightGreen => 'Tutto puntuale';
+
+  @override
+  String get routineLightYellow => 'Ritardo o modifica';
+
+  @override
+  String get routineLightRed => 'Soppressione o perturbazione';
+
+  @override
+  String get routineLightUnknown => 'Nessuna partenza corrispondente';
+
+  @override
+  String get routinesTodayTitle => 'I tuoi tragitti';
+
+  @override
+  String routineOptions(String name) {
+    return 'Opzioni per $name';
+  }
+
+  @override
+  String routineAlertTrip(String line, String destination, String time) {
+    return '$line per $destination, $time';
+  }
+
+  @override
+  String routineAlertCancelled(String trip) {
+    return '$trip è soppresso.';
+  }
+
+  @override
+  String routineAlertDelay(String trip, int minutes) {
+    return '$trip: $minutes min di ritardo';
+  }
+
+  @override
+  String routineAlertQuay(String trip, String quay) {
+    return '$trip parte ora dal binario/marciapiede $quay.';
+  }
+
+  @override
+  String get notificationChannelDescription =>
+      'Soppressioni, ritardi e perturbazioni dei tuoi tragitti';
+
+  @override
+  String get routineNotifyDenied =>
+      'Le notifiche sono disattivate. Puoi consentirle nelle impostazioni di sistema – lo stato resta visibile in «Oggi».';
 }

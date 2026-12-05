@@ -63,6 +63,38 @@
       "stopName": "Ohne Tafel",
       "stale": true,
       "departures": []
+    },
+    {
+      "id": "routine:arbeit",
+      "stopId": "hb",
+      "title": "Zur Arbeit",
+      "stopName": "Zürich HB",
+      "emoji": "💼",
+      "updatedAt": "2026-12-04T06:40:00.000Z",
+      "stale": false,
+      "window": {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 450,
+        "end": 495
+      },
+      "departures": [
+        {
+          "line": "S3",
+          "mode": "sbahn",
+          "color": "#3D7CC9",
+          "destination": "Wetzikon",
+          "planned": "2026-12-04T06:45:00.000Z",
+          "time": "2026-12-04T06:45:00.000Z",
+          "quay": "44",
+          "quayChanged": true
+        }
+      ]
     }
   ]
 }

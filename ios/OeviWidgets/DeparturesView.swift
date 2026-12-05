@@ -86,7 +86,7 @@ struct DeparturesView: View {
   }
 
   private func deepLink(_ favorite: WidgetFavorite) -> URL? {
-    let id = favorite.id.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed.subtracting(["/"]))
+    let id = favorite.linkStopId.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed.subtracting(["/"]))
     return id.flatMap { URL(string: "oevi://open/heute/haltestelle/\($0)") }
   }
 }

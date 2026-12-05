@@ -43,6 +43,9 @@ Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss).
   <img src="docs/screenshots/28_stoerung_behoben.png" width="200" alt="Störung behoben">
   <img src="docs/screenshots/36_echt_fischermaetteli_richtung_waehlen.png" width="200" alt="Richtung wählen: Bus 17 und Tram 6 Richtung Bern (echte Daten)">
   <img src="docs/screenshots/37_echt_fischermaetteli_nur_richtung_bern.png" width="200" alt="Tafel Fischermätteli nur Richtung Bern (echte Daten)">
+  <img src="docs/screenshots/38_heute_routine.png" width="200" alt="Heute mit laufender Pendel-Routine und Ampel">
+  <img src="docs/screenshots/39_routinen.png" width="200" alt="Pendel-Routinen">
+  <img src="docs/screenshots/40_routine_bearbeiten.png" width="200" alt="Routine bearbeiten: Tage, Zeitfenster, Richtungen, Benachrichtigungen">
   <img src="docs/screenshots/02_heute_nacht_dunkel.png" width="200" alt="Heute, Nacht, dunkel">
   <img src="docs/screenshots/07_darstellung.png" width="200" alt="Darstellung">
 </p>

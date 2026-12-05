@@ -12,9 +12,10 @@ import 'package:oevi/design_system/widgets/staggered_entrance.dart';
 import 'package:oevi/features/favorites/application/favorites_controller.dart';
 import 'package:oevi/features/favorites/presentation/favorite_card.dart';
 import 'package:oevi/features/oevi_world/presentation/scene_header.dart';
+import 'package:oevi/features/routines/presentation/routine_card.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
 
-/// Startseite: Övi-Welt und Favoriten mit den nächsten Abfahrten. Karten
+/// Startseite: Övi-Welt, laufende Routinen und Favoriten mit den nächsten Abfahrten. Karten
 /// lassen sich durch langes Drücken und Ziehen umsortieren.
 class TodayScreen extends ConsumerWidget {
   const new({super.key});
@@ -28,6 +29,8 @@ class TodayScreen extends ConsumerWidget {
       body: CustomScrollView(
         slivers: [
           const SliverToBoxAdapter(child: SceneHeader()),
+          // Laufende Pendel-Routinen zuerst (Konzept §3.2: „Heute“).
+          const SliverToBoxAdapter(child: TodayRoutines()),
           if (favorites.isEmpty)
             SliverFillRemaining(
               hasScrollBody: false,

@@ -8,3 +8,4 @@
 "widget_no_departures" = "Gerade keine Abfahrten bekannt. Öffne Övi für neue Zeiten.";
 "widget_configure_title" = "Welche Haltestelle soll das Widget zeigen?";
 "widget_favorite" = "Lieblingshaltestelle";
+"widget_routine %@" = "%@ (Routine)";

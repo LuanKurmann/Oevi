@@ -7,6 +7,7 @@ abstract final class Routes {
   static const nearby = '/suchen/naehe';
   static const disruptions = '/stoerungen';
   static const more = '/mehr';
+  static const routines = '/mehr/routinen';
   static const appearance = '/mehr/darstellung';
   static const privacy = '/mehr/datenschutz';
   static const about = '/mehr/ueber';
