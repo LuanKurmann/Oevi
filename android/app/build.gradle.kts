@@ -66,6 +66,10 @@ val robolectricJars = layout.buildDirectory.dir("robolectric-jars")
 val copyRobolectricRuntime by tasks.registering(Copy::class) {
     from(robolectricRuntime)
     into(robolectricJars)
+    doLast {
+        val dir = robolectricJars.get().asFile
+        println("Robolectric-Laufzeiten in $dir: " + (dir.list()?.sorted() ?: emptyList<String>()))
+    }
 }
 tasks.withType<Test>().configureEach {
     dependsOn(copyRobolectricRuntime)
