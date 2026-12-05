@@ -173,7 +173,7 @@ final class SiriSxFeed {
     required this.apiKey,
     required this._client,
     required this._metrics,
-    this.interval = const Duration(minutes: 10),
+    this.interval = const Duration(minutes: 5),
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 

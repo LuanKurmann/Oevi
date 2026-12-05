@@ -9,7 +9,7 @@ final class ServerConfig {
     this.locationsTtl = const Duration(hours: 1),
     this.tripsTtl = const Duration(seconds: 60),
     this.weatherTtl = const Duration(minutes: 15),
-    this.staleFor = const Duration(minutes: 10),
+    this.staleFor = const Duration(minutes: 5),
     this.upstreamPerMinute = 45,
     this.upstreamPerDay = 19000,
     this.clientPerMinute = 60,
@@ -21,7 +21,7 @@ final class ServerConfig {
     this.trustProxy = true,
     this.siriSxApiKey = '',
     this.siriSxUrls = const [],
-    this.siriSxInterval = const Duration(minutes: 10),
+    this.siriSxInterval = const Duration(minutes: 5),
   });
 
   /// Liest [env] (z. B. `Platform.environment`). Fehlt `OJP_API_KEY`, wirft
@@ -65,7 +65,7 @@ final class ServerConfig {
       ),
       tripsTtl: seconds('CACHE_TRIPS_SECONDS', const Duration(seconds: 60)),
       weatherTtl: seconds('CACHE_WEATHER_SECONDS', const Duration(minutes: 15)),
-      staleFor: seconds('CACHE_STALE_SECONDS', const Duration(minutes: 10)),
+      staleFor: seconds('CACHE_STALE_SECONDS', const Duration(minutes: 5)),
       upstreamPerMinute: number('UPSTREAM_PER_MINUTE', 45),
       upstreamPerDay: number('UPSTREAM_PER_DAY', 19000),
       clientPerMinute: number('CLIENT_PER_MINUTE', 60),
@@ -83,13 +83,14 @@ final class ServerConfig {
       ],
       siriSxInterval: seconds(
         'SIRI_SX_INTERVAL_SECONDS',
-        const Duration(minutes: 10),
+        const Duration(minutes: 5),
       ),
     );
   }
 
   static const defaultSiriSxUrl =
-      'https://api.opentransportdata.swiss/la/siri-sx';
+      'https://api.opentransportdata.swiss/la/siri-sx-unplanned,'
+      'https://api.opentransportdata.swiss/la/siri-sx-planned';
 
   static const defaultOjpEndpoint = 'https://api.opentransportdata.swiss/ojp20';
   static const defaultWeatherEndpoint =
