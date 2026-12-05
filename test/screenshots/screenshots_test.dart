@@ -114,6 +114,16 @@ void main() {
     await shot('06_mehr');
   });
 
+  testWidgets('50 Datenschutz', (tester) async {
+    await pumpOeviApp(tester, size: size, devicePixelRatio: dpr);
+    await openTab(tester, 'Mehr');
+    await tester.tap(find.text('Datenschutz'));
+    await settle(tester);
+    await tester.drag(find.byType(ListView).last, const Offset(0, -2000));
+    await settle(tester);
+    await shot('50_datenschutz');
+  });
+
   testWidgets('07 Darstellung', (tester) async {
     await pumpOeviApp(tester, size: size, devicePixelRatio: dpr);
     await openAppearance(tester);

@@ -67,7 +67,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get morePrivacy => 'Datenschutz';
 
   @override
-  String get morePrivacySubtitle => 'Kein Konto, kein Tracking';
+  String get morePrivacySubtitle => 'Kein Konto, kein Tracking, Impressum';
 
   @override
   String get moreAbout => 'Über Övi';
@@ -928,4 +928,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get routineQuietChange => 'Zeiten ändern';
+
+  @override
+  String get privacyContactTitle => 'Verantwortlich';
+
+  @override
+  String get privacyCountry => 'Schweiz';
+
+  @override
+  String get privacyFull => 'Vollständige Datenschutzerklärung';
+
+  @override
+  String get privacyImprint => 'Impressum';
+
+  @override
+  String get privacyMail => 'E-Mail schreiben';
+
+  @override
+  String linkOpenFailed(String url) {
+    return 'Link konnte nicht geöffnet werden: $url';
+  }
 }

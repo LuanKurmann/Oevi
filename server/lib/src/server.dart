@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:oevi_server/src/alerts.dart';
 import 'package:oevi_server/src/cache.dart';
 import 'package:oevi_server/src/config.dart';
+import 'package:oevi_server/src/legal.dart';
 import 'package:oevi_server/src/limits.dart';
 import 'package:oevi_server/src/metrics.dart';
 import 'package:shelf/shelf.dart';
@@ -129,6 +130,9 @@ final class OeviServer {
       ('GET', 'weather') => _weather(request),
       ('GET', 'stats') => Future.syncValue(_guarded(request, _stats)),
       ('GET', 'metrics') => Future.syncValue(_guarded(request, _metrics)),
+      ('GET' || 'HEAD', 'datenschutz' || 'impressum') => Future.syncValue(
+        _legal(request, path),
+      ),
       (_, 'ojp' || 'weather' || 'stats' || 'metrics') => Future.syncValue(
         _text(405, 'Methode nicht erlaubt'),
       ),
@@ -140,6 +144,26 @@ final class OeviServer {
     jsonEncode({'status': 'ok'}),
     headers: {'content-type': 'application/json'},
   );
+
+  /// Datenschutzerklärung und Impressum als HTML, Sprache per `?lang=`
+  /// oder `Accept-Language`.
+  Response _legal(Request request, String path) {
+    final lang = pickLanguage(
+      request.url.queryParameters['lang'],
+      request.headers['accept-language'],
+    );
+    return Response.ok(
+      renderLegal(path, lang),
+      headers: {
+        'content-type': 'text/html; charset=utf-8',
+        'content-language': lang,
+        'cache-control': 'public, max-age=3600',
+        'content-security-policy':
+            "default-src 'none'; style-src 'unsafe-inline'",
+        'vary': 'Accept-Language',
+      },
+    );
+  }
 
   // --- Fahrplan -------------------------------------------------------------
 

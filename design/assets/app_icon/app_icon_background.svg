@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>Övi App-Icon Hintergrund (Android adaptiv)</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F5"/><stop offset="1" stop-color="#EAF6FB"/></linearGradient>
+<clipPath id="squircle"><rect width="1024" height="1024" rx="224"/></clipPath>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<path d="M0 760 L190 560 L330 680 L520 470 L720 690 L860 580 L1024 700 V1024 H0Z" fill="#9DB4D3"/>
+<path d="M470 525 L520 470 L572 532 L548 522 L520 544 L494 522Z" fill="#fff"/>
+<path d="M0 840 Q300 760 560 820 T1024 800 V1024 H0Z" fill="#A8D8A0"/>
+</svg>

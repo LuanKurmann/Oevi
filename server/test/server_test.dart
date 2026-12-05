@@ -301,6 +301,58 @@ void main() {
       expect((await get(s, 'ojp')).statusCode, 405);
     });
 
+    test('Datenschutz und Impressum in vier Sprachen', () async {
+      final s = make();
+      final de = await get(s, 'datenschutz');
+      expect(de.statusCode, 200);
+      expect(de.headers['content-type'], startsWith('text/html'));
+      expect(de.headers['content-language'], 'de');
+      final body = await de.readAsString();
+      expect(body, contains('Datenschutzerklärung'));
+      expect(body, contains('luan@kurmann.dev'));
+      expect(body, contains('Infomaniak'));
+      expect(body, contains('href="/impressum?lang=de"'));
+
+      final fr = await get(
+        s,
+        'impressum',
+        headers: {'accept-language': 'fr-CH,fr;q=0.9,en;q=0.5'},
+      );
+      expect(fr.headers['content-language'], 'fr');
+      expect(await fr.readAsString(), contains('Mentions légales'));
+
+      for (final (lang, title) in [
+        ('it', 'Protezione dei dati'),
+        ('en', 'Privacy policy'),
+        ('fr', 'Protection des données'),
+      ]) {
+        final r = await get(s, 'datenschutz?lang=$lang');
+        expect(await r.readAsString(), contains(title));
+      }
+      for (final (lang, title) in [
+        ('it', 'Note legali'),
+        ('en', 'Legal notice'),
+        ('de', 'Impressum'),
+      ]) {
+        final r = await get(s, 'impressum?lang=$lang');
+        expect(await r.readAsString(), contains(title));
+      }
+      // Unbekannte Sprache: Deutsch.
+      final xx = await get(
+        s,
+        'impressum?lang=xx',
+        headers: {'accept-language': 'ja'},
+      );
+      expect(xx.headers['content-language'], 'de');
+      expect((await get(s, 'impressum', method: 'HEAD')).statusCode, 200);
+    });
+
+    test('Sprachwahl', () {
+      expect(pickLanguage('it', 'fr'), 'it');
+      expect(pickLanguage(null, 'en-GB;q=0.8, de;q=0.5'), 'en');
+      expect(pickLanguage(null, null), 'de');
+    });
+
     test(
       'Fahrplan: weiterleiten mit Schlüssel, dann aus dem Speicher',
       () async {

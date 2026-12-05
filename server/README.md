@@ -8,6 +8,7 @@ Kleiner Proxy zwischen der Övi-App und den Datenquellen:
 - `GET /weather?latitude=…&longitude=…` → Open-Meteo (Koordinaten auf rund
   1 km gerundet)
 - `GET /healthz` → `{"status":"ok"}` für Docker und Dokploy
+- `GET /datenschutz`, `GET /impressum` → Datenschutzerklärung und Impressum als HTML (DE/FR/IT/EN, `?lang=` oder `Accept-Language`); die App verlinkt darauf, und die URL taugt für die Store-Einträge
 - `GET /stats` (JSON) und `GET /metrics` (Prometheus) → nur mit
   `STATS_TOKEN`
 

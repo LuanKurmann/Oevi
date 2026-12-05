@@ -66,7 +66,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get morePrivacy => 'Privacy';
 
   @override
-  String get morePrivacySubtitle => 'No account, no tracking';
+  String get morePrivacySubtitle => 'No account, no tracking, legal notice';
 
   @override
   String get moreAbout => 'About Övi';
@@ -924,4 +924,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineQuietChange => 'Change times';
+
+  @override
+  String get privacyContactTitle => 'Controller';
+
+  @override
+  String get privacyCountry => 'Switzerland';
+
+  @override
+  String get privacyFull => 'Full privacy policy';
+
+  @override
+  String get privacyImprint => 'Legal notice';
+
+  @override
+  String get privacyMail => 'Send an email';
+
+  @override
+  String linkOpenFailed(String url) {
+    return 'Could not open the link: $url';
+  }
 }

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oevi/app/app.dart';
+import 'package:oevi/core/links/legal_links.dart';
 import 'package:oevi/core/providers.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
 import 'package:oevi/features/onboarding/application/onboarding_controller.dart';
@@ -42,6 +43,7 @@ Future<ProviderContainer> pumpOeviApp(
   double textScale = 1,
   double? devicePixelRatio,
   List<Override> overrides = const [],
+  LinkOpener? openLink,
   WeatherSource? weather,
   RoutineNotifications? notifications,
   RoutineScheduler? scheduler,
@@ -75,6 +77,8 @@ Future<ProviderContainer> pumpOeviApp(
       routineSchedulerProvider.overrideWithValue(
         scheduler ?? FakeRoutineScheduler(),
       ),
+      // Nie einen echten Browser öffnen.
+      linkOpenerProvider.overrideWithValue(openLink ?? (_) async => true),
       // Demo-Fahrplan ohne künstliche Wartezeit (ausser der Test setzt
       // einen eigenen Fahrplan).
       if (overrides.isEmpty)

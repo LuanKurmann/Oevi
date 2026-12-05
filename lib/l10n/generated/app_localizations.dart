@@ -213,7 +213,7 @@ abstract class AppLocalizations {
   /// Untertitel Datenschutz
   ///
   /// In de, this message translates to:
-  /// **'Kein Konto, kein Tracking'**
+  /// **'Kein Konto, kein Tracking, Impressum'**
   String get morePrivacySubtitle;
 
   /// Menüpunkt Über Övi
@@ -1595,6 +1595,42 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Zeiten ändern'**
   String get routineQuietChange;
+
+  /// Überschrift Verantwortliche Person im Datenschutz
+  ///
+  /// In de, this message translates to:
+  /// **'Verantwortlich'**
+  String get privacyContactTitle;
+
+  /// Land des Herausgebers
+  ///
+  /// In de, this message translates to:
+  /// **'Schweiz'**
+  String get privacyCountry;
+
+  /// Knopf: vollständige Erklärung im Browser öffnen
+  ///
+  /// In de, this message translates to:
+  /// **'Vollständige Datenschutzerklärung'**
+  String get privacyFull;
+
+  /// Knopf: Impressum im Browser öffnen
+  ///
+  /// In de, this message translates to:
+  /// **'Impressum'**
+  String get privacyImprint;
+
+  /// Knopf: E-Mail an Herausgeber
+  ///
+  /// In de, this message translates to:
+  /// **'E-Mail schreiben'**
+  String get privacyMail;
+
+  /// Hinweis, wenn kein Browser/Mailprogramm den Link öffnet
+  ///
+  /// In de, this message translates to:
+  /// **'Link konnte nicht geöffnet werden: {url}'**
+  String linkOpenFailed(String url);
 }
 
 class _AppLocalizationsDelegate

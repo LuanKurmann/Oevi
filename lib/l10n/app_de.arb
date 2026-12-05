@@ -72,7 +72,7 @@
   "@morePrivacy": {
     "description": "Menüpunkt Datenschutz"
   },
-  "morePrivacySubtitle": "Kein Konto, kein Tracking",
+  "morePrivacySubtitle": "Kein Konto, kein Tracking, Impressum",
   "@morePrivacySubtitle": {
     "description": "Untertitel Datenschutz"
   },
@@ -1299,5 +1299,34 @@
   "routineQuietChange": "Zeiten ändern",
   "@routineQuietChange": {
     "description": "Knopf: Ruhezeit ändern"
+  },
+  "privacyContactTitle": "Verantwortlich",
+  "@privacyContactTitle": {
+    "description": "Überschrift Verantwortliche Person im Datenschutz"
+  },
+  "privacyCountry": "Schweiz",
+  "@privacyCountry": {
+    "description": "Land des Herausgebers"
+  },
+  "privacyFull": "Vollständige Datenschutzerklärung",
+  "@privacyFull": {
+    "description": "Knopf: vollständige Erklärung im Browser öffnen"
+  },
+  "privacyImprint": "Impressum",
+  "@privacyImprint": {
+    "description": "Knopf: Impressum im Browser öffnen"
+  },
+  "privacyMail": "E-Mail schreiben",
+  "@privacyMail": {
+    "description": "Knopf: E-Mail an Herausgeber"
+  },
+  "linkOpenFailed": "Link konnte nicht geöffnet werden: {url}",
+  "@linkOpenFailed": {
+    "description": "Hinweis, wenn kein Browser/Mailprogramm den Link öffnet",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
   }
 }

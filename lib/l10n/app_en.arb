@@ -18,7 +18,7 @@
   "moreAppearance": "Appearance",
   "moreAppearanceSubtitle": "Colour, light/dark, language",
   "morePrivacy": "Privacy",
-  "morePrivacySubtitle": "No account, no tracking",
+  "morePrivacySubtitle": "No account, no tracking, legal notice",
   "moreAbout": "About Övi",
   "moreAboutSubtitle": "Data sources and licences",
   "appearanceAccentTitle": "What colour is your Övi?",
@@ -272,5 +272,11 @@
   "routineQuietTitle": "Quiet hours",
   "routineQuietSubtitle": "No notifications from {from} to {until}",
   "routineQuietOff": "Notifications at any time",
-  "routineQuietChange": "Change times"
+  "routineQuietChange": "Change times",
+  "privacyContactTitle": "Controller",
+  "privacyCountry": "Switzerland",
+  "privacyFull": "Full privacy policy",
+  "privacyImprint": "Legal notice",
+  "privacyMail": "Send an email",
+  "linkOpenFailed": "Could not open the link: {url}"
 }

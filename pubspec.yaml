@@ -26,6 +26,7 @@ dependencies:
   ojp_client:
     path: packages/ojp_client
   shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
   workmanager: ^0.10.10
 
 dev_dependencies:
