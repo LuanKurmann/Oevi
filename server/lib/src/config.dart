@@ -7,6 +7,7 @@ final class ServerConfig {
     this.weatherEndpoint = defaultWeatherEndpoint,
     this.departuresTtl = const Duration(seconds: 20),
     this.locationsTtl = const Duration(hours: 1),
+    this.tripsTtl = const Duration(seconds: 60),
     this.weatherTtl = const Duration(minutes: 15),
     this.staleFor = const Duration(minutes: 10),
     this.upstreamPerMinute = 45,
@@ -59,6 +60,7 @@ final class ServerConfig {
         'CACHE_LOCATIONS_SECONDS',
         const Duration(hours: 1),
       ),
+      tripsTtl: seconds('CACHE_TRIPS_SECONDS', const Duration(seconds: 60)),
       weatherTtl: seconds('CACHE_WEATHER_SECONDS', const Duration(minutes: 15)),
       staleFor: seconds('CACHE_STALE_SECONDS', const Duration(minutes: 10)),
       upstreamPerMinute: number('UPSTREAM_PER_MINUTE', 45),
@@ -86,6 +88,7 @@ final class ServerConfig {
   /// Wie lange Antworten frisch bleiben.
   final Duration departuresTtl;
   final Duration locationsTtl;
+  final Duration tripsTtl;
   final Duration weatherTtl;
 
   /// So lange darf eine abgelaufene Antwort noch als Notlösung dienen

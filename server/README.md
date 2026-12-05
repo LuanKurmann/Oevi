@@ -3,8 +3,8 @@
 Kleiner Proxy zwischen der Övi-App und den Datenquellen:
 
 - `POST /ojp` → opentransportdata.swiss (OJP 2.0), **nur** Abfahrten
-  (`OJPStopEventRequest`) und Haltestellensuche
-  (`OJPLocationInformationRequest`)
+  (`OJPStopEventRequest`), Haltestellensuche
+  (`OJPLocationInformationRequest`) und Verbindungen (`OJPTripRequest`)
 - `GET /weather?latitude=…&longitude=…` → Open-Meteo (Koordinaten auf rund
   1 km gerundet)
 - `GET /healthz` → `{"status":"ok"}` für Docker und Dokploy
@@ -101,6 +101,7 @@ laut opentransportdata.swiss), die Trefferquote des Zwischenspeichers
 | `CLIENT_PER_MINUTE` | `60` | Anfragen/min je Gerät |
 | `CACHE_DEPARTURES_SECONDS` | `20` | Abfahrten frisch halten |
 | `CACHE_LOCATIONS_SECONDS` | `3600` | Haltestellensuche |
+| `CACHE_TRIPS_SECONDS` | `60` | Verbindungen (Zeit auf die Minute genau im Schlüssel) |
 | `CACHE_WEATHER_SECONDS` | `900` | Wetter |
 | `CACHE_STALE_SECONDS` | `600` | Notreserve |
 | `CACHE_MAX_ENTRIES` | `5000` | Grösse des Zwischenspeichers |

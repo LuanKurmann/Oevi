@@ -13,7 +13,7 @@ import 'package:shelf/shelf.dart';
 import 'package:xml/xml.dart';
 
 /// Art einer erlaubten Fahrplan-Anfrage.
-enum OjpRequestType { departures, locations }
+enum OjpRequestType { departures, locations, trips }
 
 /// Erkennt eine erlaubte OJP-Anfrage und bildet den Schlüssel für den
 /// Zwischenspeicher. Zeitstempel und Nachrichten-Kennungen fallen weg,
@@ -27,15 +27,31 @@ enum OjpRequestType { departures, locations }
     return null;
   }
   final names = {for (final e in doc.descendantElements) e.name.local};
-  final departures = names.contains('OJPStopEventRequest');
-  final locations = names.contains('OJPLocationInformationRequest');
-  if (departures == locations) return null; // keine oder beide
+  final found = [
+    if (names.contains('OJPStopEventRequest')) OjpRequestType.departures,
+    if (names.contains('OJPLocationInformationRequest'))
+      OjpRequestType.locations,
+    if (names.contains('OJPTripRequest')) OjpRequestType.trips,
+  ];
+  if (found.length != 1) return null; // keine oder mehrere
+  final type = found.single;
   for (final e in doc.descendantElements.toList()) {
-    if (_volatile.contains(e.name.local)) e.remove();
+    if (e.name.local == 'DepArrTime' && type == OjpRequestType.trips) {
+      // Bei Verbindungen zählt die Zeit, aber nur auf die Minute genau.
+      final t = DateTime.tryParse(e.innerText.trim())?.toUtc();
+      e.innerText = t == null
+          ? ''
+          : DateTime.utc(
+              t.year,
+              t.month,
+              t.day,
+              t.hour,
+              t.minute,
+            ).toIso8601String();
+    } else if (_volatile.contains(e.name.local)) {
+      e.remove();
+    }
   }
-  final type = departures
-      ? OjpRequestType.departures
-      : OjpRequestType.locations;
   return (type: type, key: '${type.name}|${doc.toXmlString()}');
 }
 
@@ -66,7 +82,7 @@ const _volatile = {'RequestTimestamp', 'MessageIdentifier', 'DepArrTime'};
 
 /// Der Övi-Server: Proxy mit Zwischenspeicher, Limits und Monitoring.
 ///
-/// - `POST /ojp` – Fahrplan (nur Abfahrten und Haltestellensuche)
+/// - `POST /ojp` – Fahrplan (Abfahrten, Haltestellensuche, Verbindungen)
 /// - `GET /weather` – aktuelles Wetter (Open-Meteo)
 /// - `GET /healthz` – für Dokploy/Docker
 /// - `GET /stats`, `GET /metrics` – nur mit `STATS_TOKEN`
@@ -182,11 +198,16 @@ final class OeviServer {
     final kind = classifyOjp(body);
     if (kind == null) {
       metrics.request(route, 'bad_request');
-      return _text(400, 'Nur Abfahrten und Haltestellensuche sind erlaubt');
+      return _text(
+        400,
+        'Nur Abfahrten, Haltestellen und Verbindungen sind erlaubt',
+      );
     }
-    final ttl = kind.type == OjpRequestType.departures
-        ? config.departuresTtl
-        : config.locationsTtl;
+    final ttl = switch (kind.type) {
+      OjpRequestType.departures => config.departuresTtl,
+      OjpRequestType.locations => config.locationsTtl,
+      OjpRequestType.trips => config.tripsTtl,
+    };
 
     final fresh = _cache.fresh(kind.key, ttl, now);
     if (fresh != null) return _serve(route, fresh, CacheOutcome.hit);

@@ -80,8 +80,24 @@ void main() {
       expect(classifyOjp(lir)!.type, OjpRequestType.locations);
     });
 
-    test('anderes, beides oder kaputt: abgelehnt', () {
-      expect(classifyOjp('<OJP><OJPTripRequest/></OJP>'), isNull);
+    test('Verbindungen: Zeit zählt auf die Minute genau', () {
+      String trip(String time) =>
+          '<OJP><OJPTripRequest><RequestTimestamp>x</RequestTimestamp>'
+          '<Origin><DepArrTime>$time</DepArrTime></Origin></OJPTripRequest></OJP>';
+      final a = classifyOjp(trip('2026-12-05T10:00:17Z'))!;
+      expect(a.type, OjpRequestType.trips);
+      expect(a.key, classifyOjp(trip('2026-12-05T10:00:48Z'))!.key);
+      expect(a.key, isNot(classifyOjp(trip('2026-12-05T10:01:00Z'))!.key));
+      expect(a.key, contains('2026-12-05T10:00:00.000Z'));
+      expect(classifyOjp(trip('Unsinn'))!.key, isNot(contains('Unsinn')));
+    });
+
+    test('anderes, mehrere oder kaputt: abgelehnt', () {
+      expect(classifyOjp('<OJP><OJPTripInfoRequest/></OJP>'), isNull);
+      expect(
+        classifyOjp('<OJP><OJPTripRequest/><OJPStopEventRequest/></OJP>'),
+        isNull,
+      );
       expect(
         classifyOjp(
           '<OJP><OJPStopEventRequest/><OJPLocationInformationRequest/></OJP>',
@@ -427,7 +443,15 @@ void main() {
 
     test('nur erlaubte und kleine Anfragen', () async {
       final s = make(maxBody: 400);
-      expect((await post(s, '<OJP><OJPTripRequest/></OJP>')).statusCode, 400);
+      expect(
+        (await post(s, '<OJP><OJPExchangePointsRequest/></OJP>')).statusCode,
+        400,
+      );
+      expect(
+        (await post(s, '<OJP><OJPTripRequest/></OJP>')).statusCode,
+        isNot(400),
+      );
+      upstream.clear();
       expect((await post(s, 'x' * 500)).statusCode, 413);
       final streamed = await s.handler(
         Request(
