@@ -663,4 +663,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disruptionDismiss => 'Dismiss';
+
+  @override
+  String get filterDirections => 'Direction';
+
+  @override
+  String filterDirectionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count directions',
+      one: '1 direction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get directionSheetTitle => 'Which way are you going?';
+
+  @override
+  String get directionSheetHint =>
+      'Övi then only shows these departures. For a favourite, the choice also applies to its card and the widget.';
+
+  @override
+  String directionTo(String destination) {
+    return 'Towards $destination';
+  }
+
+  @override
+  String directionAlso(String destinations) {
+    return 'also: $destinations';
+  }
+
+  @override
+  String get directionNotNow => 'No departure right now';
+
+  @override
+  String get directionAll => 'All directions';
+
+  @override
+  String get directionDone => 'Done';
+
+  @override
+  String directionSemantics(String line, String destination) {
+    return 'Line $line towards $destination';
+  }
 }

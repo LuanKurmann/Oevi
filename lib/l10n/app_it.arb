@@ -201,5 +201,15 @@
   "disruptionResolved": "Risolto",
   "disruptionResolvedMessage": "Övi viaggia di nuovo normalmente.",
   "disruptionAffected": "Riguardava {names}",
-  "disruptionDismiss": "Nascondi"
+  "disruptionDismiss": "Nascondi",
+  "filterDirections": "Direzione",
+  "filterDirectionsCount": "{count, plural, =1{1 direzione} other{{count} direzioni}}",
+  "directionSheetTitle": "In che direzione vai?",
+  "directionSheetHint": "Övi mostrerà solo queste partenze. Per un preferito la scelta vale anche per la scheda e il widget.",
+  "directionTo": "Direzione {destination}",
+  "directionAlso": "anche: {destinations}",
+  "directionNotNow": "Al momento nessuna partenza",
+  "directionAll": "Tutte le direzioni",
+  "directionDone": "Fatto",
+  "directionSemantics": "Linea {line} direzione {destination}"
 }

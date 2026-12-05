@@ -124,6 +124,7 @@ Departure departureFromOjp(ojp.Departure d, {Set<String>? relevant}) =>
       line: d.lineName,
       mode: modeFromOjp(d.mode),
       destination: d.destination,
+      direction: d.direction,
       plannedTime: d.timetabledTime,
       estimatedTime: d.estimatedTime,
       plannedQuay: d.plannedQuay,

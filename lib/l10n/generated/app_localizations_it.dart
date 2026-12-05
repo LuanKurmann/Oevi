@@ -664,4 +664,49 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get disruptionDismiss => 'Nascondi';
+
+  @override
+  String get filterDirections => 'Direzione';
+
+  @override
+  String filterDirectionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count direzioni',
+      one: '1 direzione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get directionSheetTitle => 'In che direzione vai?';
+
+  @override
+  String get directionSheetHint =>
+      'Övi mostrerà solo queste partenze. Per un preferito la scelta vale anche per la scheda e il widget.';
+
+  @override
+  String directionTo(String destination) {
+    return 'Direzione $destination';
+  }
+
+  @override
+  String directionAlso(String destinations) {
+    return 'anche: $destinations';
+  }
+
+  @override
+  String get directionNotNow => 'Al momento nessuna partenza';
+
+  @override
+  String get directionAll => 'Tutte le direzioni';
+
+  @override
+  String get directionDone => 'Fatto';
+
+  @override
+  String directionSemantics(String line, String destination) {
+    return 'Linea $line direzione $destination';
+  }
 }

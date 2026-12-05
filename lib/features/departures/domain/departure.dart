@@ -16,6 +16,7 @@ final class Departure {
     this.estimatedQuay,
     this.cancelled = false,
     this.disruptionIds = const [],
+    this.direction,
   });
 
   /// Liest eine gespeicherte Abfahrt. Wirft [FormatException] bei
@@ -42,6 +43,7 @@ final class Departure {
       plannedQuay: json['quay'] as String?,
       estimatedQuay: json['newQuay'] as String?,
       cancelled: json['cancelled'] == true,
+      direction: json['dir'] as String?,
       disruptionIds: [
         if (json['disruptions'] case final List<Object?> ids)
           for (final id in ids)
@@ -60,6 +62,14 @@ final class Departure {
 
   /// Ziel der Fahrt.
   final String destination;
+
+  /// Fahrtrichtung der Linie (in der Schweiz `H` = Hin-, `R` = Rückrichtung),
+  /// falls bekannt.
+  final String? direction;
+
+  /// Linie und Richtung, z. B. `17|R`. Ohne Richtungsangabe zählt das Ziel
+  /// (`17|>Bern Bahnhof`). Grundlage für den Richtungsfilter.
+  String get directionKey => '$line|${direction ?? '>$destination'}';
 
   /// Geplante Abfahrt (UTC).
   final DateTime plannedTime;
@@ -119,6 +129,7 @@ final class Departure {
     if (plannedQuay != null) 'quay': plannedQuay,
     if (estimatedQuay != null) 'newQuay': estimatedQuay,
     if (cancelled) 'cancelled': true,
+    if (direction != null) 'dir': direction,
     if (hasDisruption) 'disruptions': disruptionIds,
   };
 
@@ -129,6 +140,7 @@ final class Departure {
       other.line == line &&
       other.mode == mode &&
       other.destination == destination &&
+      other.direction == direction &&
       other.plannedTime == plannedTime &&
       other.estimatedTime == estimatedTime &&
       other.plannedQuay == plannedQuay &&
@@ -142,6 +154,7 @@ final class Departure {
     line,
     mode,
     destination,
+    direction,
     plannedTime,
     estimatedTime,
     plannedQuay,

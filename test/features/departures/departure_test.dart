@@ -17,13 +17,16 @@ Departure dep({
   String? newQuay,
   bool cancelled = false,
   bool disruption = false,
+  String destination = 'Wabern',
+  String? direction,
 }) {
   final planned = _t0.add(Duration(minutes: inMinutes));
   return Departure(
     id: '$line|$inMinutes',
     line: line,
     mode: mode,
-    destination: 'Wabern',
+    destination: destination,
+    direction: direction,
     plannedTime: planned,
     estimatedTime: delaySeconds == null
         ? null
@@ -80,6 +83,7 @@ void main() {
           cancelled: true,
           disruption: true,
           mode: TransitMode.train,
+          direction: 'R',
         ),
       ]) {
         final back = Departure.fromJson(d.toJson());
@@ -223,6 +227,111 @@ void main() {
         TransitMode.tram,
         TransitMode.bus,
       ]);
+    });
+
+    group('Richtung', () {
+      // Fischermätteli: Bus 17 in beide Richtungen, Tram 6 nur stadtwärts.
+      final board = [
+        dep(
+          line: '17',
+          mode: TransitMode.bus,
+          destination: 'Bern Bahnhof',
+          direction: 'R',
+          inMinutes: 1,
+        ),
+        dep(
+          line: '17',
+          mode: TransitMode.bus,
+          destination: 'Köniz Weiermatt',
+          direction: 'H',
+          inMinutes: 2,
+        ),
+        dep(line: '6', destination: 'Worb Dorf', direction: 'H', inMinutes: 3),
+        dep(line: '6', destination: 'Gümligen', direction: 'H', inMinutes: 4),
+        dep(line: '6', destination: 'Worb Dorf', direction: 'H'),
+        dep(
+          line: '17',
+          mode: TransitMode.bus,
+          destination: 'Bern Bahnhof',
+          direction: 'R',
+          inMinutes: 6,
+        ),
+        // Ohne Richtungsangabe zählt das Ziel.
+        dep(
+          line: 'N',
+          mode: TransitMode.bus,
+          destination: 'Nachtziel',
+          inMinutes: 7,
+        ),
+      ];
+
+      test('Schlüssel aus Linie und Richtung, sonst Ziel', () {
+        expect(board.first.directionKey, '17|R');
+        expect(board.last.directionKey, 'N|>Nachtziel');
+      });
+
+      test('nur Richtung Bern: Bus 17 stadtwärts und Tram 6', () {
+        final f = DepartureFilter.none
+            .toggleDirection('17|R')
+            .toggleDirection('6|H');
+        expect(f.isActive, isTrue);
+        expect(f.apply(board).map((d) => '${d.line} ${d.destination}'), [
+          '17 Bern Bahnhof',
+          '6 Worb Dorf',
+          '6 Gümligen',
+          '6 Worb Dorf',
+          '17 Bern Bahnhof',
+        ]);
+        expect(f.toggleDirection('6|H').apply(board), hasLength(2));
+        expect(
+          f.toggleMode(TransitMode.bus).withoutDirections(),
+          DepartureFilter.none.toggleMode(TransitMode.bus),
+        );
+        expect(
+          f.toggleDirection('17|R').toggleDirection('6|H'),
+          DepartureFilter.none,
+        );
+      });
+
+      test('JSON hin und zurück, Linien- und Moduswechsel behalten sie', () {
+        final f = DepartureFilter.none
+            .toggleDirection('6|H')
+            .toggleDirection('17|R')
+            .toggleLine('6')
+            .toggleMode(TransitMode.tram);
+        expect(f.toJson()['directions'], ['17|R', '6|H']);
+        expect(DepartureFilter.fromJson(f.toJson()), f);
+        expect(f.hashCode, DepartureFilter.fromJson(f.toJson()).hashCode);
+        expect(f.directions, {'6|H', '17|R'});
+        expect(f == f.toggleDirection('x'), isFalse);
+      });
+
+      test('Richtungen der Tafel: sortiert, Ziele nach Häufigkeit', () {
+        final dirs = directionsOf(board);
+        expect(dirs.map((d) => d.key), ['6|H', '17|H', '17|R', 'N|>Nachtziel']);
+        final six = dirs.first;
+        expect(six.line, '6');
+        expect(six.mode, TransitMode.tram);
+        expect(six.destinations, ['Worb Dorf', 'Gümligen']);
+        expect(dirs[2].destinations, ['Bern Bahnhof']);
+        // Schreibvarianten der API zählen als ein Ziel.
+        final variants = directionsOf([
+          dep(destination: 'Bern, Bahnhof', direction: 'H'),
+          dep(destination: 'Bern Bahnhof', direction: 'H'),
+          dep(destination: 'Bern Bahnhof', direction: 'H'),
+          dep(destination: 'Bern Wankdorf', direction: 'H'),
+        ]);
+        expect(variants.single.destinations, ['Bern Bahnhof', 'Bern Wankdorf']);
+        expect(
+          directionsOf([dep(destination: '')]).single.destinations,
+          isEmpty,
+        );
+      });
+
+      test('Liniennamen natürlich sortiert', () {
+        final names = ['S3', '17', 'IC 1', '6', 'B']..sort(compareLineNames);
+        expect(names, ['6', '17', 'B', 'IC 1', 'S3']);
+      });
     });
   });
 }

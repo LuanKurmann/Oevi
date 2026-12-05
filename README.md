@@ -41,6 +41,8 @@ Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss).
   <img src="docs/screenshots/22_stoerungen.png" width="200" alt="Störungen der Lieblingshaltestellen">
   <img src="docs/screenshots/25_echt_lugano_stoerungen_it.png" width="200" alt="Abfahrtstafel Lugano mit echten Störungsmeldungen (italienisch)">
   <img src="docs/screenshots/28_stoerung_behoben.png" width="200" alt="Störung behoben">
+  <img src="docs/screenshots/36_echt_fischermaetteli_richtung_waehlen.png" width="200" alt="Richtung wählen: Bus 17 und Tram 6 Richtung Bern (echte Daten)">
+  <img src="docs/screenshots/37_echt_fischermaetteli_nur_richtung_bern.png" width="200" alt="Tafel Fischermätteli nur Richtung Bern (echte Daten)">
   <img src="docs/screenshots/02_heute_nacht_dunkel.png" width="200" alt="Heute, Nacht, dunkel">
   <img src="docs/screenshots/07_darstellung.png" width="200" alt="Darstellung">
 </p>

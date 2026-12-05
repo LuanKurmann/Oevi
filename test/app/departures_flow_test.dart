@@ -6,6 +6,7 @@ import 'package:oevi/core/failure.dart';
 import 'package:oevi/core/result.dart';
 import 'package:oevi/features/departures/domain/departure.dart';
 import 'package:oevi/features/departures/domain/departure_board.dart';
+import 'package:oevi/features/departures/domain/departure_filter.dart';
 import 'package:oevi/features/departures/domain/departure_repository.dart';
 import 'package:oevi/features/departures/presentation/departure_board_screen.dart';
 import 'package:oevi/features/departures/presentation/departure_tile.dart';
@@ -93,6 +94,7 @@ void main() {
     await tester.tap(find.byType(FavoriteCard));
     await settle(tester);
 
+    await tester.ensureVisible(find.widgetWithText(FilterChip, 'Tram'));
     await tester.tap(find.widgetWithText(FilterChip, 'Tram'));
     await settle(tester);
     final tiles = tester.widgetList<DepartureTile>(find.byType(DepartureTile));
@@ -101,9 +103,66 @@ void main() {
       TransitMode.tram,
     });
 
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Alle'));
     await tester.tap(find.widgetWithText(ChoiceChip, 'Alle'));
     await settle(tester);
     expect(container.read(favoritesProvider).single.filter.isActive, isFalse);
+  });
+
+  testWidgets('Richtung wählen: nur Tram 8 nach Weil am Rhein', (tester) async {
+    final container = await pumpOeviApp(
+      tester,
+      prefs: favoritePrefs([
+        Favorite(
+          stop: demoStop('Basel SBB'),
+          // Früher gewählt, gerade ohne Abfahrt.
+          filter: const DepartureFilter(directions: {'99|H'}),
+        ),
+      ]),
+    );
+    await tester.tap(find.byType(FavoriteCard));
+    await settle(tester);
+
+    await tester.tap(find.widgetWithText(FilterChip, '1 Richtung'));
+    await settle(tester);
+    expect(find.text('In welche Richtung fährst du?'), findsOneWidget);
+    expect(find.text('Gerade keine Abfahrt'), findsOneWidget);
+
+    // Alte Auswahl weg, neue Richtung dazu.
+    await tester.tap(find.text('Gerade keine Abfahrt'));
+    await settle(tester);
+    final weil = find.text('Richtung Weil am Rhein');
+    await tester.scrollUntilVisible(
+      weil,
+      100,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(weil);
+    await settle(tester);
+    await tester.tap(find.text('Fertig'));
+    await settle(tester);
+
+    expect(container.read(favoritesProvider).single.filter.directions, {'8|H'});
+    final tiles = tester.widgetList<DepartureTile>(find.byType(DepartureTile));
+    expect(tiles, isNotEmpty);
+    expect(
+      tiles.every(
+        (t) =>
+            t.departure.line == '8' &&
+            t.departure.destination == 'Weil am Rhein',
+      ),
+      isTrue,
+    );
+
+    // „Alle Richtungen“ hebt die Auswahl auf.
+    await tester.tap(find.widgetWithText(FilterChip, '1 Richtung'));
+    await settle(tester);
+    await tester.tap(find.text('Alle Richtungen'));
+    await settle(tester);
+    await tester.tap(find.text('Fertig'));
+    await settle(tester);
+    expect(container.read(favoritesProvider).single.filter.isActive, isFalse);
+    expect(find.widgetWithText(FilterChip, 'Richtung'), findsOneWidget);
   });
 
   testWidgets('Suchverlauf anzeigen und löschen', (tester) async {

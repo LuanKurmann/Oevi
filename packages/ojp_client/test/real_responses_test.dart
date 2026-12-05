@@ -176,6 +176,20 @@ void main() {
       expect(list.map((d) => d.destination), contains('Fischermätteli'));
     });
 
+    test('Richtung (DirectionRef H/R) je Fahrt', () {
+      final bern = departures('real_ser_bern_zytglogge.xml');
+      expect(bern.map((d) => d.direction).toSet(), {'H', 'R'});
+      expect(bern.every((d) => d.direction != null), isTrue);
+      // Gleiche Linie und Richtung → gleiche Ziele (eine Fahrtrichtung).
+      final byKey = <String, Set<String>>{};
+      for (final d in [...bern, ...departures('real_ser_lausanne_flon.xml')]) {
+        (byKey['${d.lineName}|${d.direction}'] ??= {}).add(d.destination);
+      }
+      for (final MapEntry(:key, :value) in byKey.entries) {
+        expect(value, hasLength(1), reason: key);
+      }
+    });
+
     test('unbekannte Haltestelle → leere Tafel statt Fehler', () {
       expect(departures('real_ser_unknown_stop.xml'), isEmpty);
     });

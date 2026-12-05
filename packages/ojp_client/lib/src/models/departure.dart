@@ -13,6 +13,7 @@ final class Departure {
     required this.timetabledTime,
     this.operatingDayRef,
     this.lineRef,
+    this.direction,
     this.estimatedTime,
     this.plannedQuay,
     this.estimatedQuay,
@@ -31,6 +32,10 @@ final class Departure {
 
   /// Linienreferenz, falls geliefert.
   final String? lineRef;
+
+  /// Richtung der Linie (SIRI `DirectionRef`, in der Schweiz `H` = Hin-
+  /// und `R` = Rückrichtung), falls geliefert.
+  final String? direction;
 
   /// Verkehrsmittel.
   final TransportMode mode;
@@ -85,6 +90,7 @@ final class Departure {
       other.operatingDayRef == operatingDayRef &&
       other.lineName == lineName &&
       other.lineRef == lineRef &&
+      other.direction == direction &&
       other.mode == mode &&
       other.destination == destination &&
       other.timetabledTime == timetabledTime &&
@@ -100,6 +106,7 @@ final class Departure {
     operatingDayRef,
     lineName,
     lineRef,
+    direction,
     mode,
     destination,
     timetabledTime,

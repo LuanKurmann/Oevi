@@ -14,6 +14,7 @@ import 'package:oevi/features/departures/application/departure_board_controller.
 import 'package:oevi/features/departures/domain/departure_board.dart';
 import 'package:oevi/features/departures/domain/departure_filter.dart';
 import 'package:oevi/features/departures/presentation/departure_tile.dart';
+import 'package:oevi/features/departures/presentation/direction_sheet.dart';
 import 'package:oevi/features/departures/presentation/status_views.dart';
 import 'package:oevi/features/departures/presentation/transit_visuals.dart';
 import 'package:oevi/features/disruptions/domain/disruption.dart';
@@ -150,6 +151,7 @@ class _DepartureBoardScreenState extends ConsumerState<DepartureBoardScreen> {
   ) {
     final l10n = AppLocalizations.of(context);
     final modes = modesOf(board.departures);
+    final directions = directionsOf(board.departures);
     final shown = _filter.apply(board.departures);
     final stamp = formatClock(context, board.fetchedAt);
 
@@ -189,12 +191,22 @@ class _DepartureBoardScreenState extends ConsumerState<DepartureBoardScreen> {
             ),
           ),
         ),
-      if (modes.length > 1 || _filter.isActive)
+      if (modes.length > 1 || directions.length > 1 || _filter.isActive)
         SliverToBoxAdapter(
           child: _ModeFilterBar(
             modes: modes,
             filter: _filter,
             onChanged: _setFilter,
+            onDirections: directions.length > 1 || _filter.directions.isNotEmpty
+                ? () => unawaited(
+                    showDirectionSheet(
+                      context,
+                      directions: directions,
+                      filter: _filter,
+                      onChanged: _setFilter,
+                    ),
+                  )
+                : null,
           ),
         ),
       if (board.departures.isEmpty)
@@ -255,17 +267,21 @@ class _DepartureBoardScreenState extends ConsumerState<DepartureBoardScreen> {
   }
 }
 
-/// Filter-Chips für die Verkehrsmittel der Tafel.
+/// Filter-Chips für die Verkehrsmittel der Tafel und die Richtungen.
 class _ModeFilterBar extends StatelessWidget {
   const new({
     required this.modes,
     required this.filter,
     required this.onChanged,
+    this.onDirections,
   });
 
   final List<TransitMode> modes;
   final DepartureFilter filter;
   final ValueChanged<DepartureFilter> onChanged;
+
+  /// Öffnet die Auswahl der Richtungen (`null` = nur eine Richtung).
+  final VoidCallback? onDirections;
 
   @override
   Widget build(BuildContext context) {
@@ -285,6 +301,20 @@ class _ModeFilterBar extends StatelessWidget {
             selected: !filter.isActive,
             onSelected: (_) => onChanged(DepartureFilter.none),
           ),
+          if (onDirections case final open?) ...[
+            const SizedBox(width: OeviSpacing.sm),
+            FilterChip(
+              avatar: const Icon(Icons.alt_route_rounded, size: 18),
+              showCheckmark: false,
+              label: Text(
+                filter.directions.isEmpty
+                    ? l10n.filterDirections
+                    : l10n.filterDirectionsCount(filter.directions.length),
+              ),
+              selected: filter.directions.isNotEmpty,
+              onSelected: (_) => open(),
+            ),
+          ],
           for (final mode in modes) ...[
             const SizedBox(width: OeviSpacing.sm),
             FilterChip(

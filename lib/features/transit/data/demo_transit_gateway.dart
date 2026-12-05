@@ -145,6 +145,7 @@ class DemoTransitGateway implements TransitGateway {
       line: line.name,
       mode: line.mode,
       destination: destination,
+      direction: dir == 0 ? 'H' : 'R',
       plannedTime: planned.toUtc(),
       estimatedTime: cancelled
           ? null

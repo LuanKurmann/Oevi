@@ -1169,6 +1169,66 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Ausblenden'**
   String get disruptionDismiss;
+
+  /// Filter-Chip: Richtungen wählen
+  ///
+  /// In de, this message translates to:
+  /// **'Richtung'**
+  String get filterDirections;
+
+  /// Filter-Chip: Anzahl gewählter Richtungen
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Richtung} other{{count} Richtungen}}'**
+  String filterDirectionsCount(int count);
+
+  /// Titel: Richtungen wählen
+  ///
+  /// In de, this message translates to:
+  /// **'In welche Richtung fährst du?'**
+  String get directionSheetTitle;
+
+  /// Hinweis: Richtungen wählen
+  ///
+  /// In de, this message translates to:
+  /// **'Övi zeigt dann nur diese Abfahrten. Bei einem Favoriten gilt die Auswahl auch auf der Karte und im Widget.'**
+  String get directionSheetHint;
+
+  /// Richtung einer Linie
+  ///
+  /// In de, this message translates to:
+  /// **'Richtung {destination}'**
+  String directionTo(String destination);
+
+  /// Weitere Ziele in derselben Richtung
+  ///
+  /// In de, this message translates to:
+  /// **'auch: {destinations}'**
+  String directionAlso(String destinations);
+
+  /// Gewählte Richtung ohne aktuelle Abfahrt
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade keine Abfahrt'**
+  String get directionNotNow;
+
+  /// Knopf: Richtungsfilter aufheben
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Richtungen'**
+  String get directionAll;
+
+  /// Knopf: Auswahl schliessen
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get directionDone;
+
+  /// Screenreader: Linie und Richtung
+  ///
+  /// In de, this message translates to:
+  /// **'Linie {line} Richtung {destination}'**
+  String directionSemantics(String line, String destination);
 }
 
 class _AppLocalizationsDelegate

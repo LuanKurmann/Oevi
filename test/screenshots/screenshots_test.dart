@@ -41,6 +41,7 @@ class _RecordedTransport implements OjpTransport {
       final r when r.contains('ch:1:sloid:8464') => 'ser_vitznau',
       final r when r.contains('ch:1:sloid:91603') => 'ser_lugano_centro_it',
       final r when r.contains('ch:1:sloid:4300') => 'ser_biel_fr',
+      final r when r.contains('ch:1:sloid:90014') => 'ser_bern_fischermaetteli',
       _ => 'ser_zuerich_hb',
     };
     return File('test/screenshots/real_data/$name.xml').readAsStringSync();
@@ -242,11 +243,12 @@ void main() {
     Future<ProviderContainer> pumpReal(
       WidgetTester tester, {
       Map<String, Object> prefs = const {},
+      DateTime? now,
     }) => pumpOeviApp(
       tester,
       size: size,
       devicePixelRatio: dpr,
-      now: recordedNow,
+      now: now ?? recordedNow,
       prefs: prefs,
       overrides: [
         isDemoModeProvider.overrideWithValue(false),
@@ -275,6 +277,41 @@ void main() {
       );
       await settle(tester);
     }
+
+    group('Bern, Fischermätteli: nur Richtung Bern', () {
+      // Aufgezeichnet am 5.12.2026, 11:22 Uhr (10:22 UTC).
+      final fischNow = DateTime.utc(2026, 12, 5, 10, 22);
+      const fisch = Stop(
+        id: 'ch:1:sloid:90014',
+        name: 'Bern, Fischermätteli',
+        modes: [TransitMode.tram, TransitMode.bus],
+      );
+
+      Future<void> chooseBern(WidgetTester tester) async {
+        await tester.tap(find.widgetWithText(FilterChip, 'Richtung'));
+        await settle(tester);
+        await tester.tap(find.text('Richtung Worb Dorf'));
+        await settle(tester);
+        await tester.tap(find.text('Richtung Bern Bahnhof'));
+        await settle(tester);
+      }
+
+      testWidgets('36 Auswahl der Richtungen', (tester) async {
+        final c = await pumpReal(tester, now: fischNow);
+        await openBoard(tester, c, fisch);
+        await chooseBern(tester);
+        await shot('36_echt_fischermaetteli_richtung_waehlen');
+      });
+
+      testWidgets('37 Tafel nur Richtung Bern', (tester) async {
+        final c = await pumpReal(tester, now: fischNow);
+        await openBoard(tester, c, fisch);
+        await chooseBern(tester);
+        await tester.tap(find.text('Fertig'));
+        await settle(tester);
+        await shot('37_echt_fischermaetteli_nur_richtung_bern');
+      });
+    });
 
     testWidgets('16 In der Nähe Bellevue', (tester) async {
       await pumpReal(tester);

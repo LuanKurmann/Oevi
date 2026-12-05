@@ -201,5 +201,15 @@
   "disruptionResolved": "Résolu",
   "disruptionResolvedMessage": "Övi roule de nouveau normalement.",
   "disruptionAffected": "Concernait {names}",
-  "disruptionDismiss": "Masquer"
+  "disruptionDismiss": "Masquer",
+  "filterDirections": "Direction",
+  "filterDirectionsCount": "{count, plural, =1{1 direction} other{{count} directions}}",
+  "directionSheetTitle": "Dans quelle direction vas-tu ?",
+  "directionSheetHint": "Övi n’affichera alors que ces départs. Pour un favori, le choix vaut aussi pour la carte et le widget.",
+  "directionTo": "Direction {destination}",
+  "directionAlso": "aussi : {destinations}",
+  "directionNotNow": "Aucun départ pour l’instant",
+  "directionAll": "Toutes les directions",
+  "directionDone": "Terminé",
+  "directionSemantics": "Ligne {line} direction {destination}"
 }

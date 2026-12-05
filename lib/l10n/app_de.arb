@@ -903,5 +903,68 @@
   "disruptionDismiss": "Ausblenden",
   "@disruptionDismiss": {
     "description": "Knopf: ausblenden"
+  },
+  "filterDirections": "Richtung",
+  "@filterDirections": {
+    "description": "Filter-Chip: Richtungen wählen"
+  },
+  "filterDirectionsCount": "{count, plural, =1{1 Richtung} other{{count} Richtungen}}",
+  "@filterDirectionsCount": {
+    "description": "Filter-Chip: Anzahl gewählter Richtungen",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "directionSheetTitle": "In welche Richtung fährst du?",
+  "@directionSheetTitle": {
+    "description": "Titel: Richtungen wählen"
+  },
+  "directionSheetHint": "Övi zeigt dann nur diese Abfahrten. Bei einem Favoriten gilt die Auswahl auch auf der Karte und im Widget.",
+  "@directionSheetHint": {
+    "description": "Hinweis: Richtungen wählen"
+  },
+  "directionTo": "Richtung {destination}",
+  "@directionTo": {
+    "description": "Richtung einer Linie",
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "directionAlso": "auch: {destinations}",
+  "@directionAlso": {
+    "description": "Weitere Ziele in derselben Richtung",
+    "placeholders": {
+      "destinations": {
+        "type": "String"
+      }
+    }
+  },
+  "directionNotNow": "Gerade keine Abfahrt",
+  "@directionNotNow": {
+    "description": "Gewählte Richtung ohne aktuelle Abfahrt"
+  },
+  "directionAll": "Alle Richtungen",
+  "@directionAll": {
+    "description": "Knopf: Richtungsfilter aufheben"
+  },
+  "directionDone": "Fertig",
+  "@directionDone": {
+    "description": "Knopf: Auswahl schliessen"
+  },
+  "directionSemantics": "Linie {line} Richtung {destination}",
+  "@directionSemantics": {
+    "description": "Screenreader: Linie und Richtung",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "destination": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -666,4 +666,49 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get disruptionDismiss => 'Ausblenden';
+
+  @override
+  String get filterDirections => 'Richtung';
+
+  @override
+  String filterDirectionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Richtungen',
+      one: '1 Richtung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get directionSheetTitle => 'In welche Richtung fährst du?';
+
+  @override
+  String get directionSheetHint =>
+      'Övi zeigt dann nur diese Abfahrten. Bei einem Favoriten gilt die Auswahl auch auf der Karte und im Widget.';
+
+  @override
+  String directionTo(String destination) {
+    return 'Richtung $destination';
+  }
+
+  @override
+  String directionAlso(String destinations) {
+    return 'auch: $destinations';
+  }
+
+  @override
+  String get directionNotNow => 'Gerade keine Abfahrt';
+
+  @override
+  String get directionAll => 'Alle Richtungen';
+
+  @override
+  String get directionDone => 'Fertig';
+
+  @override
+  String directionSemantics(String line, String destination) {
+    return 'Linie $line Richtung $destination';
+  }
 }

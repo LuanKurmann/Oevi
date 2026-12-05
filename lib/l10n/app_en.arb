@@ -201,5 +201,15 @@
   "disruptionResolved": "Resolved",
   "disruptionResolvedMessage": "Övi is running normally again.",
   "disruptionAffected": "Affected {names}",
-  "disruptionDismiss": "Dismiss"
+  "disruptionDismiss": "Dismiss",
+  "filterDirections": "Direction",
+  "filterDirectionsCount": "{count, plural, =1{1 direction} other{{count} directions}}",
+  "directionSheetTitle": "Which way are you going?",
+  "directionSheetHint": "Övi then only shows these departures. For a favourite, the choice also applies to its card and the widget.",
+  "directionTo": "Towards {destination}",
+  "directionAlso": "also: {destinations}",
+  "directionNotNow": "No departure right now",
+  "directionAll": "All directions",
+  "directionDone": "Done",
+  "directionSemantics": "Line {line} towards {destination}"
 }

@@ -85,6 +85,7 @@ Departure? _parseStopEvent(XmlElement event, String language) {
     operatingDayRef: service.childText('OperatingDayRef'),
     lineName: lineName,
     lineRef: service.childText('LineRef'),
+    direction: _nonEmpty(service.childText('DirectionRef')),
     mode: mode,
     destination: destination,
     timetabledTime: timetabled,
@@ -103,6 +104,11 @@ Departure? _parseStopEvent(XmlElement event, String language) {
         if (n.innerText.trim().isNotEmpty) n.innerText.trim(),
     ],
   );
+}
+
+String? _nonEmpty(String? s) {
+  final t = s?.trim();
+  return t == null || t.isEmpty ? null : t;
 }
 
 /// Anzeigename einer Linie.
