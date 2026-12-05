@@ -33,7 +33,7 @@ void main() {
     final opened = <Uri>[];
     await pumpOeviApp(
       tester,
-      size: const Size(390, 1400),
+      size: const Size(390, 2000),
       openLink: (uri) async {
         opened.add(uri);
         return true;
@@ -59,7 +59,7 @@ void main() {
   ) async {
     await pumpOeviApp(
       tester,
-      size: const Size(390, 1400),
+      size: const Size(390, 2000),
       locale: const Locale('en'),
       openLink: (_) => throw StateError('kein Browser'),
     );
@@ -80,7 +80,7 @@ void main() {
   ) async {
     await pumpOeviApp(
       tester,
-      size: const Size(390, 1400),
+      size: const Size(390, 2000),
       openLink: (_) async => false,
     );
     await openPrivacy(tester);
