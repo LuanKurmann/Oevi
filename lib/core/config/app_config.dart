@@ -6,7 +6,12 @@
 /// `--dart-define=OEVI_SERVER=https://oevi.kurmann.dev` – dann laufen
 /// Fahrplan und Wetter über den Övi-Server, und im APK steckt kein Key.
 class AppConfig {
-  const new({required this.ojpApiKey, this.ojpEndpoint, this.weatherEndpoint});
+  const new({
+    required this.ojpApiKey,
+    this.ojpEndpoint,
+    this.weatherEndpoint,
+    this.disruptionsEndpoint,
+  });
 
   /// Liest die Werte aus der Build-Umgebung.
   factory fromEnvironment() => AppConfig.fromValues(
@@ -33,6 +38,7 @@ class AppConfig {
           ? Uri.parse(ojpEndpoint.trim())
           : at('ojp'),
       weatherEndpoint: at('weather'),
+      disruptionsEndpoint: at('disruptions'),
     );
   }
 
@@ -44,6 +50,9 @@ class AppConfig {
 
   /// Wetter über den Övi-Server. `null` = direkt bei Open-Meteo.
   final Uri? weatherEndpoint;
+
+  /// Schweizweite Störungen (SIRI-SX) – nur über den Övi-Server.
+  final Uri? disruptionsEndpoint;
 
   /// Ist ein Zugang zur Fahrplan-API konfiguriert?
   bool get hasOjpAccess => ojpApiKey.isNotEmpty || ojpEndpoint != null;

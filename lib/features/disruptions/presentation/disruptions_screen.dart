@@ -17,6 +17,7 @@ import 'package:oevi/features/disruptions/domain/affected_disruption.dart';
 import 'package:oevi/features/disruptions/presentation/disruption_card.dart';
 import 'package:oevi/features/disruptions/presentation/disruption_sheet.dart';
 import 'package:oevi/features/disruptions/presentation/resolved_card.dart';
+import 'package:oevi/features/disruptions/presentation/swiss_disruptions_screen.dart';
 import 'package:oevi/features/favorites/application/favorites_controller.dart';
 import 'package:oevi/features/transit/application/transit_providers.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
@@ -59,7 +60,9 @@ class DisruptionsScreen extends ConsumerWidget {
     final demo = ref.watch(isDemoModeProvider);
 
     Future<void> refresh() async {
-      ref.invalidate(favoriteDisruptionsProvider);
+      ref
+        ..invalidate(favoriteDisruptionsProvider)
+        ..invalidate(swissDisruptionsProvider);
       await ref.read(favoriteDisruptionsProvider.future);
     }
 
@@ -109,6 +112,7 @@ class DisruptionsScreen extends ConsumerWidget {
                   icon: Icons.science_outlined,
                   message: l10n.demoBanner,
                 ),
+              const SwissDisruptionsEntry(),
               Expanded(
                 child: RefreshIndicator(onRefresh: refresh, child: content),
               ),

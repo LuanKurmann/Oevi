@@ -1876,6 +1876,48 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Nach {destination}'**
   String journeyRoutineName(String destination);
+
+  /// Titel schweizweite Störungen
+  ///
+  /// In de, this message translates to:
+  /// **'Ganze Schweiz'**
+  String get disruptionsSwissTitle;
+
+  /// Filterfeld
+  ///
+  /// In de, this message translates to:
+  /// **'Nach Linie oder Haltestelle filtern'**
+  String get disruptionsSwissFilter;
+
+  /// Quellenhinweis
+  ///
+  /// In de, this message translates to:
+  /// **'Quelle: Ereignisinformationen öV Schweiz (SIRI-SX), etwa alle 5 Minuten aktualisiert.'**
+  String get disruptionsSwissSource;
+
+  /// Feed aus: Titel
+  ///
+  /// In de, this message translates to:
+  /// **'Störungsdienst gerade nicht verfügbar'**
+  String get disruptionsSwissUnavailableTitle;
+
+  /// Feed aus: Text
+  ///
+  /// In de, this message translates to:
+  /// **'Die Meldungen an deinen Lieblingshaltestellen siehst du trotzdem.'**
+  String get disruptionsSwissUnavailableMessage;
+
+  /// Filter ohne Treffer
+  ///
+  /// In de, this message translates to:
+  /// **'Keine passende Meldung'**
+  String get disruptionsSwissNoMatch;
+
+  /// Anzahl schweizweit
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =0{Gerade keine Meldungen} =1{1 Meldung} other{{count} Meldungen}}'**
+  String disruptionsSwissCount(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -43,6 +43,10 @@ void main() {
         config.weatherEndpoint,
         Uri.parse('https://oevi.kurmann.dev/weather'),
       );
+      expect(
+        config.disruptionsEndpoint,
+        Uri.parse('https://oevi.kurmann.dev/disruptions'),
+      );
       final sub = AppConfig.fromValues(
         ojpApiKey: '',
         ojpEndpoint: '',

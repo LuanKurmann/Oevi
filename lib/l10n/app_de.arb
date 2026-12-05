@@ -1545,5 +1545,38 @@
         "type": "String"
       }
     }
+  },
+  "disruptionsSwissTitle": "Ganze Schweiz",
+  "@disruptionsSwissTitle": {
+    "description": "Titel schweizweite Störungen"
+  },
+  "disruptionsSwissFilter": "Nach Linie oder Haltestelle filtern",
+  "@disruptionsSwissFilter": {
+    "description": "Filterfeld"
+  },
+  "disruptionsSwissSource": "Quelle: Ereignisinformationen öV Schweiz (SIRI-SX), etwa alle 5 Minuten aktualisiert.",
+  "@disruptionsSwissSource": {
+    "description": "Quellenhinweis"
+  },
+  "disruptionsSwissUnavailableTitle": "Störungsdienst gerade nicht verfügbar",
+  "@disruptionsSwissUnavailableTitle": {
+    "description": "Feed aus: Titel"
+  },
+  "disruptionsSwissUnavailableMessage": "Die Meldungen an deinen Lieblingshaltestellen siehst du trotzdem.",
+  "@disruptionsSwissUnavailableMessage": {
+    "description": "Feed aus: Text"
+  },
+  "disruptionsSwissNoMatch": "Keine passende Meldung",
+  "@disruptionsSwissNoMatch": {
+    "description": "Filter ohne Treffer"
+  },
+  "disruptionsSwissCount": "{count, plural, =0{Gerade keine Meldungen} =1{1 Meldung} other{{count} Meldungen}}",
+  "@disruptionsSwissCount": {
+    "description": "Anzahl schweizweit",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

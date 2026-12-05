@@ -1100,4 +1100,37 @@ class AppLocalizationsIt extends AppLocalizations {
   String journeyRoutineName(String destination) {
     return 'Verso $destination';
   }
+
+  @override
+  String get disruptionsSwissTitle => 'Tutta la Svizzera';
+
+  @override
+  String get disruptionsSwissFilter => 'Filtra per linea o fermata';
+
+  @override
+  String get disruptionsSwissSource =>
+      'Fonte: informazioni sugli eventi dei trasporti pubblici svizzeri (SIRI-SX), aggiornate circa ogni 5 minuti.';
+
+  @override
+  String get disruptionsSwissUnavailableTitle =>
+      'Servizio perturbazioni non disponibile';
+
+  @override
+  String get disruptionsSwissUnavailableMessage =>
+      'Vedi comunque le perturbazioni alle tue fermate preferite.';
+
+  @override
+  String get disruptionsSwissNoMatch => 'Nessuna perturbazione corrispondente';
+
+  @override
+  String disruptionsSwissCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count perturbazioni',
+      one: '1 perturbazione',
+      zero: 'Nessuna perturbazione',
+    );
+    return '$_temp0';
+  }
 }

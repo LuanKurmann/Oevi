@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:oevi/app/router.dart';
 import 'package:oevi/app/routes.dart';
 import 'package:oevi/features/departures/domain/departure_filter.dart';
+import 'package:oevi/features/disruptions/application/disruption_providers.dart';
 import 'package:oevi/features/disruptions/presentation/disruption_card.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
 import 'package:oevi/features/journeys/application/journey_providers.dart';
@@ -31,6 +32,8 @@ import 'package:oevi/features/transit/data/shared_prefs_stores.dart';
 import 'package:ojp_client/ojp_client.dart';
 
 import '../app/appearance_test.dart' show openAppearance;
+import '../features/disruptions/swiss_disruptions_test.dart'
+    show SwissFeed, realSwiss;
 import '../helpers/fake_location.dart';
 import '../helpers/fake_weather.dart';
 import '../helpers/pump_app.dart';
@@ -169,6 +172,35 @@ void main() {
     await tester.tap(find.text('Ankunft'));
     await settle(tester);
     await shot('58_verbindung_zeit');
+  });
+
+  Future<void> pumpSwiss(WidgetTester tester) => pumpOeviApp(
+    tester,
+    size: size,
+    devicePixelRatio: dpr,
+    // Aufgezeichnet am 5.12.2026, ca. 20 Uhr.
+    now: DateTime.utc(2026, 12, 5, 19, 10),
+    overrides: [
+      isDemoModeProvider.overrideWithValue(false),
+      disruptionFeedProvider.overrideWithValue(SwissFeed(realSwiss)),
+      transitGatewayProvider.overrideWithValue(
+        DemoTransitGateway(clock: () => fixedNow, latency: Duration.zero),
+      ),
+    ],
+  );
+
+  testWidgets('59 Störungen mit Eintrag Ganze Schweiz', (tester) async {
+    await pumpSwiss(tester);
+    await openTab(tester, 'Störungen');
+    await shot('59_stoerungen_ganze_schweiz_eintrag');
+  });
+
+  testWidgets('60 Ganze Schweiz (echt)', (tester) async {
+    await pumpSwiss(tester);
+    await openTab(tester, 'Störungen');
+    await tester.tap(find.text('Ganze Schweiz'));
+    await settle(tester);
+    await shot('60_echt_ganze_schweiz');
   });
 
   testWidgets('07 Darstellung', (tester) async {

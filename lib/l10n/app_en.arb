@@ -318,5 +318,12 @@
   "journeyWalk": "{minutes} min walk",
   "journeyDirection": "towards {destination}",
   "journeySummary": "Departs {departure}, arrives {arrival}, {duration}, {transfers}",
-  "journeyRoutineName": "To {destination}"
+  "journeyRoutineName": "To {destination}",
+  "disruptionsSwissTitle": "All of Switzerland",
+  "disruptionsSwissFilter": "Filter by line or stop",
+  "disruptionsSwissSource": "Source: Swiss public transport event information (SIRI-SX), updated about every 5 minutes.",
+  "disruptionsSwissUnavailableTitle": "Disruption service unavailable",
+  "disruptionsSwissUnavailableMessage": "You still see the disruptions at your favourite stops.",
+  "disruptionsSwissNoMatch": "No matching disruption",
+  "disruptionsSwissCount": "{count, plural, =0{No disruptions right now} =1{1 disruption} other{{count} disruptions}}"
 }

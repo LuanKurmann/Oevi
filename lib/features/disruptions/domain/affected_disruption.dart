@@ -25,10 +25,14 @@ final class AffectedDisruption {
 
 /// Führt die Meldungen der Tafeln aller Favoriten zusammen: jede Meldung
 /// einmal, mit allen betroffenen Favoriten; laufende zuerst.
+///
+/// [network] sind zusätzliche Meldungen aus dem schweizweiten
+/// Störungsdienst, schon den Favoriten zugeordnet.
 List<AffectedDisruption> collectDisruptions(
   List<(Favorite, DepartureBoard)> boards,
-  DateTime now,
-) {
+  DateTime now, {
+  List<(Favorite, Disruption)> network = const [],
+}) {
   final byId = <String, (Disruption, List<Favorite>)>{};
   final lineModes = <String, TransitMode>{};
   for (final (favorite, board) in boards) {
@@ -41,6 +45,12 @@ List<AffectedDisruption> collectDisruptions(
     }
   }
   final utc = now.toUtc();
+  for (final (favorite, d) in network) {
+    if (d.isOverAt(utc)) continue;
+    // Gleiche Nummer wie aus der Tafel: die Tafel-Meldung bleibt.
+    final entry = byId.putIfAbsent(d.id, () => (d, []));
+    if (!entry.$2.any((f) => f.id == favorite.id)) entry.$2.add(favorite);
+  }
   return [
     for (final (d, favorites) in byId.values)
       AffectedDisruption(
