@@ -7,6 +7,8 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+    # Eigenes Paket mit eigener CI (server/), nicht Teil der App.
+    - server/**
   errors:
     # Riverpod/Router-Konstruktionen sind oft bewusst kurz gehalten.
     lines_longer_than_80_chars: ignore
