@@ -9,6 +9,7 @@ import 'package:oevi_server/src/config.dart';
 import 'package:oevi_server/src/legal.dart';
 import 'package:oevi_server/src/limits.dart';
 import 'package:oevi_server/src/metrics.dart';
+import 'package:oevi_server/src/siri_sx.dart';
 import 'package:shelf/shelf.dart';
 import 'package:xml/xml.dart';
 
@@ -109,6 +110,14 @@ final class OeviServer {
     _perDay = DailyBudget(config.upstreamPerDay);
     _clients = ClientLimiter(config.clientPerMinute);
     _cache = ResponseCache(maxEntries: config.maxCacheEntries);
+    siriSx = SiriSxFeed(
+      urls: config.siriSxUrls,
+      apiKey: config.siriSxApiKey,
+      client: client,
+      metrics: metrics,
+      interval: config.siriSxInterval,
+      clock: _clock,
+    );
   }
 
   final ServerConfig config;
@@ -116,6 +125,9 @@ final class OeviServer {
   final DateTime Function() _clock;
   late final Metrics metrics;
   late final Alerts alerts;
+
+  /// Störungen schweizweit (nur mit `SIRI_SX_API_KEY`).
+  late final SiriSxFeed siriSx;
   late final SlidingWindow _perMinute;
   late final DailyBudget _perDay;
   late final ClientLimiter _clients;
@@ -146,12 +158,12 @@ final class OeviServer {
       ('GET', 'weather') => _weather(request),
       ('GET', 'stats') => Future.syncValue(_guarded(request, _stats)),
       ('GET', 'metrics') => Future.syncValue(_guarded(request, _metrics)),
+      ('GET', 'disruptions') => Future.syncValue(_disruptions(request)),
       ('GET' || 'HEAD', 'datenschutz' || 'impressum') => Future.syncValue(
         _legal(request, path),
       ),
-      (_, 'ojp' || 'weather' || 'stats' || 'metrics') => Future.syncValue(
-        _text(405, 'Methode nicht erlaubt'),
-      ),
+      (_, 'ojp' || 'weather' || 'stats' || 'metrics' || 'disruptions') =>
+        Future.syncValue(_text(405, 'Methode nicht erlaubt')),
       _ => Future.syncValue(_text(404, 'Nicht gefunden')),
     };
   }
@@ -160,6 +172,38 @@ final class OeviServer {
     jsonEncode({'status': 'ok'}),
     headers: {'content-type': 'application/json'},
   );
+
+  /// Störungen zu Linien (`line=`) und Haltestellen (`stop=`), je höchstens
+  /// 50; ohne Filter alle. Antwortet aus dem Speicher, nie mit einer
+  /// Anfrage an die API.
+  Response _disruptions(Request request) {
+    const route = 'disruptions';
+    if (!_clients.tryAcquire(_clientOf(request), _clock())) {
+      metrics.request(route, 'rejected_client');
+      return _text(429, 'Zu viele Anfragen', retryAfter: 60);
+    }
+    final params = request.url.queryParametersAll;
+    final lines = {...?params['line']};
+    final stops = {...?params['stop']};
+    if (lines.length > 50 || stops.length > 50) {
+      metrics.request(route, 'bad_request');
+      return _text(400, 'Zu viele Filter');
+    }
+    metrics.request(route, siriSx.configured ? 'ok' : 'off');
+    return Response.ok(
+      jsonEncode(
+        siriSx.query(
+          lines: lines,
+          stops: stops,
+          lang: pickLanguage(request.url.queryParameters['lang'], null),
+        ),
+      ),
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'public, max-age=60',
+      },
+    );
+  }
 
   /// Datenschutzerklärung und Impressum als HTML, Sprache per `?lang=`
   /// oder `Accept-Language`.

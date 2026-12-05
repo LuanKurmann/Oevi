@@ -11,6 +11,8 @@ services:
       UPSTREAM_PER_MINUTE: ${UPSTREAM_PER_MINUTE:-45}
       UPSTREAM_PER_DAY: ${UPSTREAM_PER_DAY:-19000}
       CLIENT_PER_MINUTE: ${CLIENT_PER_MINUTE:-60}
+      SIRI_SX_API_KEY: ${SIRI_SX_API_KEY:-}
+      SIRI_SX_URLS: ${SIRI_SX_URLS:-}
     expose:
       - "8080"
     # Keine Logs mit Personenbezug: der Server schreibt nur Start/Stopp

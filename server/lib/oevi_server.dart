@@ -8,3 +8,4 @@ export 'src/legal.dart';
 export 'src/limits.dart';
 export 'src/metrics.dart';
 export 'src/server.dart';
+export 'src/siri_sx.dart';

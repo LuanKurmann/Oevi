@@ -23,7 +23,7 @@ Future<void> main(List<String> args) async {
     return;
   }
   final client = http.Client();
-  final app = OeviServer(config: config, client: client);
+  final app = OeviServer(config: config, client: client)..siriSx.start();
   final server =
       await io.serve(app.handler, InternetAddress.anyIPv4, config.port)
         ..autoCompress = true;
@@ -31,11 +31,13 @@ Future<void> main(List<String> args) async {
     'Övi-Server läuft auf Port ${server.port} '
     '(Limits: ${config.upstreamPerMinute}/min, ${config.upstreamPerDay}/Tag; '
     'Monitoring ${config.statsToken.isEmpty ? 'aus' : 'an'}, '
-    'Warnungen ${config.alertWebhook == null ? 'aus' : 'an'}).',
+    'Warnungen ${config.alertWebhook == null ? 'aus' : 'an'}, '
+    'SIRI-SX ${app.siriSx.configured ? 'an' : 'aus'}).',
   );
 
   Future<void> stop(ProcessSignal signal) async {
     stdout.writeln('Övi-Server stoppt ($signal).');
+    app.siriSx.stop();
     await server.close();
     client.close();
     exit(0);

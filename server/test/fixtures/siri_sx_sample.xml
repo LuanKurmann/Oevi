@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetisch nach SIRI 2.0 und dem Schweizer Realisierungsvorgaben-Muster
+     (Texte in PublishingActions). Mit echten Daten prüfen, sobald der Feed
+     freigeschaltet ist. -->
+<Siri xmlns="http://www.siri.org.uk/siri" version="2.0">
+  <ServiceDelivery>
+    <ResponseTimestamp>2026-12-05T10:00:00+01:00</ResponseTimestamp>
+    <SituationExchangeDelivery>
+      <Situations>
+        <PtSituationElement>
+          <CreationTime>2026-12-05T08:00:00+01:00</CreationTime>
+          <ParticipantRef>ch</ParticipantRef>
+          <SituationNumber>ch:1:sstid:100001:a</SituationNumber>
+          <Version>1</Version>
+          <ValidityPeriod>
+            <StartTime>2026-12-05T08:00:00+01:00</StartTime>
+            <EndTime>2026-12-05T18:00:00+01:00</EndTime>
+          </ValidityPeriod>
+          <Severity>severe</Severity>
+          <Planned>false</Planned>
+          <Affects>
+            <Networks>
+              <AffectedNetwork>
+                <AffectedLine>
+                  <LineRef>ch:1:slnid:1</LineRef>
+                  <PublishedLineName>IC1</PublishedLineName>
+                </AffectedLine>
+              </AffectedNetwork>
+            </Networks>
+            <StopPlaces>
+              <AffectedStopPlace>
+                <StopPlaceRef>ch:1:sloid:7000</StopPlaceRef>
+                <PlaceName>Bern</PlaceName>
+              </AffectedStopPlace>
+            </StopPlaces>
+          </Affects>
+          <PublishingActions>
+            <PublishingAction>
+              <PassengerInformationAction>
+                <TextualContent>
+                  <SummaryContent>
+                    <SummaryText xml:lang="DE">Störung Bern–Zürich</SummaryText>
+                    <SummaryText xml:lang="FR">Perturbation Berne–Zurich</SummaryText>
+                  </SummaryContent>
+                  <DescriptionContent>
+                    <DescriptionText xml:lang="DE">Weichenstörung.</DescriptionText>
+                  </DescriptionContent>
+                </TextualContent>
+              </PassengerInformationAction>
+            </PublishingAction>
+          </PublishingActions>
+        </PtSituationElement>
+        <PtSituationElement>
+          <SituationNumber>ch:1:sstid:100001:a</SituationNumber>
+          <Version>2</Version>
+          <ValidityPeriod>
+            <StartTime>2026-12-05T08:00:00+01:00</StartTime>
+            <EndTime>2026-12-05T20:00:00+01:00</EndTime>
+          </ValidityPeriod>
+          <Severity>severe</Severity>
+          <Affects>
+            <Networks><AffectedNetwork><AffectedLine>
+              <PublishedLineName>IC1</PublishedLineName>
+            </AffectedLine></AffectedNetwork></Networks>
+          </Affects>
+          <Summary xml:lang="de">Störung Bern–Zürich (verlängert)</Summary>
+        </PtSituationElement>
+        <PtSituationElement>
+          <SituationNumber>ch:1:sstid:100001:b</SituationNumber>
+          <Version>1</Version>
+          <ValidityPeriod>
+            <StartTime>2026-12-12T00:00:00+01:00</StartTime>
+          </ValidityPeriod>
+          <Planned>true</Planned>
+          <Affects>
+            <StopPoints><AffectedStopPoint>
+              <StopPointRef>ch:1:sloid:90014:0:4</StopPointRef>
+            </AffectedStopPoint></StopPoints>
+          </Affects>
+          <Summary xml:lang="de">Bauarbeiten Fischermätteli</Summary>
+          <Advice xml:lang="de">Ersatzbus</Advice>
+        </PtSituationElement>
+        <PtSituationElement>
+          <SituationNumber>ch:1:sstid:100001:alt</SituationNumber>
+          <ValidityPeriod>
+            <StartTime>2026-11-01T00:00:00Z</StartTime>
+            <EndTime>2026-11-02T00:00:00Z</EndTime>
+          </ValidityPeriod>
+          <ValidityPeriod><StartTime>kaputt</StartTime></ValidityPeriod>
+          <Summary xml:lang="de">Vorbei</Summary>
+        </PtSituationElement>
+        <PtSituationElement>
+          <Summary xml:lang="de">Ohne Nummer</Summary>
+        </PtSituationElement>
+      </Situations>
+    </SituationExchangeDelivery>
+  </ServiceDelivery>
+</Siri>

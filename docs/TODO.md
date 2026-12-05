@@ -11,6 +11,12 @@ bei den Abfahrtsabfragen an den eigenen Haltestellen mitkommen
 
 **Später:** zusätzlich den SIRI-SX-Feed von opentransportdata.swiss nutzen.
 
+**Stand 5.12.2026:** Der Server ist vorbereitet (`server/lib/src/siri_sx.dart`,
+`GET /disruptions`): Er holt den Feed mit `SIRI_SX_API_KEY` alle 2 Minuten
+und filtert nach Linien und Haltestellen. Offen: Abo im API-Manager (der
+bisherige Schlüssel bekommt 403), Feed-URL in `SIRI_SX_URLS`, Parser gegen
+echte Antworten prüfen, dann die App anbinden (Störungs-Tab, Routinen).
+
 - Vorteil: alle Störungen der Schweiz, auch geplante in den nächsten
   Wochen und auf Linien, die gerade nicht an den eigenen Haltestellen
   abfahren. Ermöglicht „Alle in meinen Regionen“ (Konzept §4.4).
