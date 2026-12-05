@@ -383,6 +383,26 @@ void main() {
         await shot('36_echt_fischermaetteli_richtung_waehlen');
       });
 
+      testWidgets('42 Favorit bearbeiten mit Richtungen', (tester) async {
+        await pumpReal(
+          tester,
+          now: fischNow,
+          prefs: favoritePrefs([
+            const Favorite(
+              stop: fisch,
+              label: 'Zuhause',
+              emoji: '🏠',
+              filter: DepartureFilter(directions: {'17|H', '6|H'}),
+            ),
+          ]),
+        );
+        await tester.tap(find.byTooltip('Optionen für Zuhause'));
+        await settle(tester);
+        await tester.tap(find.text('Bearbeiten'));
+        await settle(tester);
+        await shot('42_favorit_richtungen');
+      });
+
       testWidgets('37 Tafel nur Richtung Bern', (tester) async {
         final c = await pumpReal(tester, now: fischNow);
         await openBoard(tester, c, fisch);

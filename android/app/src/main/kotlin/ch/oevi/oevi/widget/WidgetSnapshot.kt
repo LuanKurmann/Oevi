@@ -212,13 +212,23 @@ fun moodFor(favorite: WidgetFavorite?, now: Long): Mood {
     }
 }
 
-/** Anzahl Zeilen je Widgethöhe (dp): klein 2, mittel 4, gross 6. */
-fun rowsForHeight(minHeightDp: Int): Int = when {
-    minHeightDp <= 0 -> 4
-    minHeightDp < 150 -> 2
-    minHeightDp < 250 -> 4
-    else -> 6
-}
+/** Höchstens so viele Zeilen hat das Layout. */
+const val MAX_ROWS = 8
+
+/**
+ * Anzahl Zeilen für die tatsächliche Höhe des Widgets (dp): Kopf rund
+ * 60 dp, jede Abfahrt rund 28 dp. Mindestens 2, höchstens [MAX_ROWS];
+ * ohne Angabe 4.
+ */
+fun rowsForHeight(heightDp: Int): Int =
+    if (heightDp <= 0) 4 else ((heightDp - 60) / 28).coerceIn(2, MAX_ROWS)
+
+/**
+ * Höhe, die das Widget gerade wirklich hat: Android meldet die Höhe im
+ * Querformat als „min“ und im Hochformat als „max“.
+ */
+fun currentHeight(minHeightDp: Int, maxHeightDp: Int, portrait: Boolean): Int =
+    if (portrait) maxOf(minHeightDp, maxHeightDp) else minHeightDp
 
 /**
  * Zeitpunkt, zu dem das Widget neu zeichnen sollte: nach der nächsten

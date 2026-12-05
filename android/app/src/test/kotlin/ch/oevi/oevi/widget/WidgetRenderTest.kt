@@ -103,22 +103,26 @@ class WidgetRenderTest {
     fun grossMitVielenAbfahrten() {
         val many = WidgetSnapshot.parse(json)!!.let { s ->
             val bern = s.favorites[0]
-            val extra = (1..5).map { i ->
+            val extra = (1..7).map { i ->
                 bern.departures[0].copy(
-                    line = listOf("6", "8", "9", "10", "12")[i - 1],
-                    destination = listOf("Fischermätteli", "Brünnen Bhf", "Wankdorf Bahnhof", "Ostermundigen Rüti", "Zentrum Paul Klee")[i - 1],
+                    line = listOf("6", "8", "9", "10", "12", "7", "19")[i - 1],
+                    destination = listOf(
+                        "Fischermätteli", "Brünnen Bhf", "Wankdorf Bahnhof", "Ostermundigen Rüti",
+                        "Zentrum Paul Klee", "Bümpliz", "Elfenau",
+                    )[i - 1],
                     color = if (i % 2 == 0) 0xFFC9622A.toInt() else 0xFF0E7C86.toInt(),
                     time = bern.departures[0].time + i * 4 * 60_000L,
                     planned = bern.departures[0].time + i * 4 * 60_000L,
                     delay = if (i == 3) 4 else 0,
                     disruption = false,
-                    quay = listOf("A", "B", "C", "D", "E")[i - 1],
+                    quay = listOf("A", "B", "C", "D", "E", "A", "F")[i - 1],
                 )
             }
             s.copy(favorites = listOf(bern.copy(departures = bern.departures + extra, disruptionSevere = false)))
         }
-        val v = render("widget_gross", many, "bern", 6, 320, 300)
-        assertEquals(View.VISIBLE, v.findViewById<View>(R.id.row5).visibility)
+        // Hohes Widget im Hochformat: 8 Abfahrten statt nur 2.
+        val v = render("widget_gross", many, "bern", rowsForHeight(330), 320, 330)
+        assertEquals(View.VISIBLE, v.findViewById<View>(R.id.row7).visibility)
     }
 
     @Test

@@ -7,6 +7,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 
 /**
@@ -43,8 +44,14 @@ class OeviWidgetProvider : AppWidgetProvider() {
 
         fun update(context: Context, manager: AppWidgetManager, id: Int) {
             val store = WidgetStore(context)
-            val height = manager.getAppWidgetOptions(id)
-                .getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
+            val options = manager.getAppWidgetOptions(id)
+            // Bisher nur „min“ = Höhe im Querformat: im Hochformat zu wenig
+            // Zeilen. Jetzt die Höhe passend zur Ausrichtung.
+            val height = currentHeight(
+                options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0),
+                options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0),
+                context.resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE,
+            )
             val views = WidgetRenderer.render(
                 context,
                 store.snapshot(),

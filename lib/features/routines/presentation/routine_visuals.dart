@@ -42,8 +42,9 @@ String routineSummary(AppLocalizations l10n, Routine r, String locale) =>
 String filterSummary(
   AppLocalizations l10n,
   DepartureFilter filter,
-  DepartureBoard? board,
-) {
+  DepartureBoard? board, {
+  String separator = ' · ',
+}) {
   if (!filter.isActive) return l10n.routineAllDepartures;
   final known = {
     for (final d in directionsOf(board?.departures ?? const [])) d.key: d,
@@ -55,18 +56,18 @@ String filterSummary(
       switch (known[key]) {
         LineDirection(:final line, :final destinations)
             when destinations.isNotEmpty =>
-          '$line → ${destinations.first}',
+          '$line\u00a0→ ${destinations.first}',
         _ => _lineOfKey(key),
       },
   ];
-  return parts.join(' · ');
+  return parts.join(separator);
 }
 
 String _lineOfKey(String key) {
   final i = key.indexOf('|');
   final line = i < 0 ? key : key.substring(0, i);
   final rest = i < 0 ? '' : key.substring(i + 1);
-  return rest.startsWith('>') ? '$line → ${rest.substring(1)}' : line;
+  return rest.startsWith('>') ? '$line\u00a0→ ${rest.substring(1)}' : line;
 }
 
 /// Farbe der Ampel.

@@ -58,7 +58,7 @@ void main() {
     await tester.tap(find.byTooltip('Als Routine speichern'));
     await settle(tester);
     expect(find.text('Neue Routine'), findsOneWidget);
-    expect(find.text('8 → Weil am Rhein'), findsOneWidget);
+    expect(find.text('8\u00a0→ Weil am Rhein'), findsOneWidget);
     expect(find.text('Ab 07:00'), findsOneWidget);
 
     // Zeit wählen: Dialog bestätigen übernimmt die Zeit.

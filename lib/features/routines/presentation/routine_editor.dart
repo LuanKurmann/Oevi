@@ -300,7 +300,9 @@ class _RoutineEditorScreenState extends ConsumerState<RoutineEditorScreen> {
             margin: EdgeInsets.zero,
             child: ListTile(
               leading: const Icon(Icons.alt_route_rounded),
-              title: Text(filterSummary(l10n, _filter, loaded)),
+              title: Text(
+                filterSummary(l10n, _filter, loaded, separator: '\n'),
+              ),
               trailing: TextButton(
                 onPressed: loaded == null && _filter.directions.isEmpty
                     ? null

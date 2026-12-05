@@ -135,7 +135,12 @@ class WidgetSnapshotTest {
         assertEquals(4, rowsForHeight(0))
         assertEquals(2, rowsForHeight(110))
         assertEquals(4, rowsForHeight(180))
-        assertEquals(6, rowsForHeight(300))
+        assertEquals(8, rowsForHeight(300))
+        assertEquals(8, rowsForHeight(600))
+        // Hochformat: die grössere Höhe zählt (Fehler: nur 2 Zeilen).
+        assertEquals(290, currentHeight(120, 290, portrait = true))
+        assertEquals(120, currentHeight(120, 290, portrait = false))
+        assertEquals(120, currentHeight(120, 0, portrait = true))
     }
 
     @Test

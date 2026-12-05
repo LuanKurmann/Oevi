@@ -24,6 +24,8 @@ object WidgetRenderer {
         Row(R.id.row3, R.id.row3_badge_bg, R.id.row3_line, R.id.row3_destination, R.id.row3_quay, R.id.row3_time, R.id.row3_delay),
         Row(R.id.row4, R.id.row4_badge_bg, R.id.row4_line, R.id.row4_destination, R.id.row4_quay, R.id.row4_time, R.id.row4_delay),
         Row(R.id.row5, R.id.row5_badge_bg, R.id.row5_line, R.id.row5_destination, R.id.row5_quay, R.id.row5_time, R.id.row5_delay),
+        Row(R.id.row6, R.id.row6_badge_bg, R.id.row6_line, R.id.row6_destination, R.id.row6_quay, R.id.row6_time, R.id.row6_delay),
+        Row(R.id.row7, R.id.row7_badge_bg, R.id.row7_line, R.id.row7_destination, R.id.row7_quay, R.id.row7_time, R.id.row7_delay),
     )
 
     private data class Row(

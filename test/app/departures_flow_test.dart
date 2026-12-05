@@ -10,6 +10,7 @@ import 'package:oevi/features/departures/domain/departure_filter.dart';
 import 'package:oevi/features/departures/domain/departure_repository.dart';
 import 'package:oevi/features/departures/presentation/departure_board_screen.dart';
 import 'package:oevi/features/departures/presentation/departure_tile.dart';
+import 'package:oevi/features/departures/presentation/direction_sheet.dart';
 import 'package:oevi/features/favorites/application/favorites_controller.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
 import 'package:oevi/features/favorites/presentation/favorite_card.dart';
@@ -163,6 +164,67 @@ void main() {
     await settle(tester);
     expect(container.read(favoritesProvider).single.filter.isActive, isFalse);
     expect(find.widgetWithText(FilterChip, 'Richtung'), findsOneWidget);
+  });
+
+  testWidgets('Favorit bearbeiten: Richtung wählen und zurücksetzen', (
+    tester,
+  ) async {
+    final container = await pumpOeviApp(
+      tester,
+      prefs: favoritePrefs([Favorite(stop: demoStop('Basel SBB'))]),
+    );
+    await tester.tap(find.byTooltip('Optionen für Basel SBB'));
+    await settle(tester);
+    await tester.tap(find.text('Bearbeiten'));
+    await settle(tester);
+    expect(find.text('Linien und Richtungen'), findsOneWidget);
+    expect(find.text('Alle Abfahrten'), findsOneWidget);
+
+    await tester.tap(find.text('Ändern'));
+    await settle(tester);
+    final weil = find.text('Richtung Weil am Rhein');
+    await tester.scrollUntilVisible(
+      weil,
+      100,
+      scrollable: find
+          .descendant(
+            of: find.byType(DirectionSheet),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    // Nicht hinter der Leiste mit „Fertig“.
+    await tester.drag(
+      find.byType(DirectionSheet),
+      const Offset(0, -150),
+      warnIfMissed: false,
+    );
+    await settle(tester);
+    await tester.tap(weil);
+    await settle(tester);
+    await tester.tap(find.text('Fertig'));
+    await settle(tester);
+    expect(find.text('8\u00a0→ Weil am Rhein'), findsOneWidget);
+    await tester.tap(find.text('Speichern'));
+    await settle(tester);
+    expect(container.read(favoritesProvider).single.filter.directions, {'8|H'});
+    // Karte zeigt nur noch diese Richtung.
+    final tiles = tester.widgetList<DepartureTile>(find.byType(DepartureTile));
+    expect(
+      tiles.every((t) => t.departure.destination == 'Weil am Rhein'),
+      isTrue,
+    );
+
+    // Zurücksetzen im Dialog.
+    await tester.tap(find.byTooltip('Optionen für Basel SBB'));
+    await settle(tester);
+    await tester.tap(find.text('Bearbeiten'));
+    await settle(tester);
+    await tester.tap(find.text('Filter zurücksetzen'));
+    await settle(tester);
+    await tester.tap(find.text('Speichern'));
+    await settle(tester);
+    expect(container.read(favoritesProvider).single.filter.isActive, isFalse);
   });
 
   testWidgets('Suchverlauf anzeigen und löschen', (tester) async {

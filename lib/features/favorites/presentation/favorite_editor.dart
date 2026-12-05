@@ -1,20 +1,31 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:oevi/design_system/tokens/emoji.dart';
 import 'package:oevi/design_system/tokens/tokens.g.dart';
+import 'package:oevi/features/departures/domain/departure_board.dart';
+import 'package:oevi/features/departures/domain/departure_filter.dart';
+import 'package:oevi/features/departures/presentation/direction_sheet.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
+import 'package:oevi/features/routines/presentation/routine_visuals.dart';
 import 'package:oevi/l10n/generated/app_localizations.dart';
 
-/// Dialog für eigenen Namen und Symbol. Liefert den geänderten Favoriten
-/// oder `null` bei „Abbrechen“.
-Future<Favorite?> showFavoriteEditor(BuildContext context, Favorite favorite) =>
-    showDialog<Favorite>(
-      context: context,
-      builder: (_) => _FavoriteEditor(favorite: favorite),
-    );
+/// Dialog für eigenen Namen, Symbol und Richtungen. Liefert den geänderten
+/// Favoriten oder `null` bei „Abbrechen“. [board] ist die zuletzt geladene
+/// Tafel: aus ihr kommen die wählbaren Linien und Richtungen.
+Future<Favorite?> showFavoriteEditor(
+  BuildContext context,
+  Favorite favorite, {
+  DepartureBoard? board,
+}) => showDialog<Favorite>(
+  context: context,
+  builder: (_) => _FavoriteEditor(favorite: favorite, board: board),
+);
 
 class _FavoriteEditor extends StatefulWidget {
-  const new({required this.favorite});
+  const new({required this.favorite, this.board});
   final Favorite favorite;
+  final DepartureBoard? board;
 
   @override
   State<_FavoriteEditor> createState() => _FavoriteEditorState();
@@ -23,6 +34,14 @@ class _FavoriteEditor extends StatefulWidget {
 class _FavoriteEditorState extends State<_FavoriteEditor> {
   late final _name = TextEditingController(text: widget.favorite.label ?? '');
   late String? _emoji = widget.favorite.emoji;
+  late DepartureFilter _filter = widget.favorite.filter;
+
+  Future<void> _pickDirections() => showDirectionSheet(
+    context,
+    directions: directionsOf(widget.board?.departures ?? const []),
+    filter: _filter,
+    onChanged: (f) => setState(() => _filter = f),
+  );
 
   @override
   void dispose() {
@@ -38,6 +57,7 @@ class _FavoriteEditorState extends State<_FavoriteEditor> {
         clearLabel: label.isEmpty,
         emoji: _emoji,
         clearEmoji: _emoji == null,
+        filter: _filter,
       ),
     );
   }
@@ -83,6 +103,42 @@ class _FavoriteEditorState extends State<_FavoriteEditor> {
                     label: Text(e, style: emojiStyle(18)),
                     selected: _emoji == e,
                     onSelected: (_) => setState(() => _emoji = e),
+                  ),
+              ],
+            ),
+            const SizedBox(height: OeviSpacing.md),
+            Text(
+              l10n.routineDirections,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: OeviSpacing.sm),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.alt_route_rounded),
+                const SizedBox(width: OeviSpacing.md),
+                Expanded(
+                  child: Text(
+                    filterSummary(l10n, _filter, widget.board, separator: '\n'),
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                ),
+              ],
+            ),
+            Wrap(
+              spacing: OeviSpacing.xs,
+              children: [
+                TextButton(
+                  onPressed: widget.board == null && _filter.directions.isEmpty
+                      ? null
+                      : () => unawaited(_pickDirections()),
+                  child: Text(l10n.routineChange),
+                ),
+                if (_filter.isActive)
+                  TextButton(
+                    onPressed: () =>
+                        setState(() => _filter = DepartureFilter.none),
+                    child: Text(l10n.filterReset),
                   ),
               ],
             ),

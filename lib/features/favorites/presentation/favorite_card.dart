@@ -51,7 +51,14 @@ class FavoriteCard extends ConsumerWidget {
     final controller = ref.read(favoritesProvider.notifier);
     switch (action) {
       case _Action.edit:
-        final edited = await showFavoriteEditor(context, favorite);
+        final edited = await showFavoriteEditor(
+          context,
+          favorite,
+          board: switch (ref.read(departureBoardProvider(favorite.id))) {
+            AsyncData(value: Ok(:final value)) => value,
+            _ => null,
+          },
+        );
         if (edited != null) await controller.update(edited);
       case _Action.up:
         await controller.reorder(index, index - 1);

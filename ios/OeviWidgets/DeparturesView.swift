@@ -9,7 +9,7 @@ struct DeparturesView: View {
   private var rows: Int {
     switch family {
     case .systemSmall: return 2
-    case .systemLarge: return 6
+    case .systemLarge: return 8
     default: return 4
     }
   }
