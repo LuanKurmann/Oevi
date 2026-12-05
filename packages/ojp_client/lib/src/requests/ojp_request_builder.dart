@@ -1,4 +1,5 @@
 import 'package:ojp_client/src/models/geo_position.dart';
+import 'package:ojp_client/src/models/trip.dart';
 import 'package:ojp_client/src/xml/xml_helpers.dart';
 import 'package:xml/xml.dart';
 
@@ -140,6 +141,77 @@ class OjpRequestBuilder {
               ..element('UseRealtimeData', nest: realtime ? 'full' : 'none');
           },
         );
+    }, language: language);
+  }
+
+  /// Höchstzahl Verbindungen je Anfrage.
+  static const int maxTrips = 10;
+
+  /// Verbindungen von [origin] nach [destination], ab [time] (Standard:
+  /// jetzt) oder mit Ankunft bis [time] ([arriveBy]).
+  String trips(
+    TripPlace origin,
+    TripPlace destination, {
+    DateTime? time,
+    bool arriveBy = false,
+    int maxResults = 5,
+    bool realtime = true,
+    String? language,
+  }) {
+    RangeError.checkValueInInterval(maxResults, 1, maxTrips, 'maxResults');
+    final when = formatOjpTimestamp((time ?? _clock()).toUtc());
+    void place(XmlBuilder b, String name, TripPlace p, {required bool timed}) {
+      b.element(
+        name,
+        nest: () {
+          b.element(
+            'PlaceRef',
+            nest: () {
+              final ref = p.stopRef?.trim();
+              if (ref != null && ref.isNotEmpty) {
+                b.element('StopPlaceRef', nest: ref);
+              } else if (p.position case final pos?) {
+                b.element(
+                  'GeoPosition',
+                  nest: () {
+                    b
+                      ..element('siri:Longitude', nest: _coord(pos.longitude))
+                      ..element('siri:Latitude', nest: _coord(pos.latitude));
+                  },
+                );
+              } else {
+                throw ArgumentError.value(p.name, name, 'ohne Ort');
+              }
+              b.element(
+                'Name',
+                nest: () {
+                  b.element('Text', nest: p.name);
+                },
+              );
+            },
+          );
+          if (timed) b.element('DepArrTime', nest: when);
+        },
+      );
+    }
+
+    return _envelope('OJPTripRequest', (b) {
+      place(b, 'Origin', origin, timed: !arriveBy);
+      place(b, 'Destination', destination, timed: arriveBy);
+      b.element(
+        'Params',
+        nest: () {
+          b
+            ..element('NumberOfResults', nest: maxResults.toString())
+            ..element('IncludeTrackSections', nest: 'false')
+            ..element('IncludeLegProjection', nest: 'false')
+            ..element('IncludeIntermediateStops', nest: 'false')
+            ..element(
+              'UseRealtimeData',
+              nest: realtime ? 'explanatory' : 'none',
+            );
+        },
+      );
     }, language: language);
   }
 

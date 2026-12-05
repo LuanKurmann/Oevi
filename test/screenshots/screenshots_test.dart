@@ -13,6 +13,9 @@ import 'package:oevi/app/routes.dart';
 import 'package:oevi/features/departures/domain/departure_filter.dart';
 import 'package:oevi/features/disruptions/presentation/disruption_card.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
+import 'package:oevi/features/journeys/application/journey_providers.dart';
+import 'package:oevi/features/journeys/data/ojp_journey_planner.dart';
+import 'package:oevi/features/journeys/domain/journey.dart';
 import 'package:oevi/features/nearby/application/nearby_controller.dart';
 import 'package:oevi/features/nearby/domain/location.dart';
 import 'package:oevi/features/nearby/presentation/nearby_entry.dart';
@@ -38,6 +41,8 @@ class _RecordedTransport implements OjpTransport {
   @override
   Future<String> send(String requestXml) async {
     final name = switch (requestXml) {
+      final r when r.contains('OJPTripRequest') =>
+        'trip_fischermaetteli_zuerich',
       final r when r.contains('GeoRestriction') => 'lir_geo_bellevue',
       final r when r.contains('OJPLocationInformationRequest') => 'lir_zuerich',
       final r when r.contains('ch:1:sloid:76193') => 'ser_zuerich_bellevue',
@@ -122,6 +127,48 @@ void main() {
     await tester.drag(find.byType(ListView).last, const Offset(0, -2000));
     await settle(tester);
     await shot('50_datenschutz');
+  });
+
+  testWidgets('54 Verbindung: Start und Ziel wählen', (tester) async {
+    await pumpOeviApp(tester, size: size, devicePixelRatio: dpr);
+    await openTab(tester, 'Suchen');
+    await tester.tap(find.text('Verbindung'));
+    await settle(tester);
+    await shot('54_verbindung_leer');
+  });
+
+  testWidgets('57 Verbindung: Ort wählen', (tester) async {
+    await pumpOeviApp(
+      tester,
+      size: size,
+      devicePixelRatio: dpr,
+      prefs: favoritePrefs([
+        Favorite(stop: demoStop('Bern'), label: 'Arbeit', emoji: '💼'),
+        Favorite(stop: demoStop('Zürich HB')),
+      ]),
+    );
+    await openTab(tester, 'Suchen');
+    await tester.tap(find.text('Verbindung'));
+    await settle(tester);
+    await tester.tap(find.text('Start wählen'));
+    await settle(tester);
+    await shot('57_verbindung_ort_waehlen');
+  });
+
+  testWidgets('58 Verbindung: Zeit wählen (Demo)', (tester) async {
+    final c = await pumpOeviApp(tester, size: size, devicePixelRatio: dpr);
+    await openTab(tester, 'Suchen');
+    await tester.tap(find.text('Verbindung'));
+    await settle(tester);
+    c.read(journeyFormProvider.notifier)
+      ..setFrom(JourneyStopPlace(demoStop('Zürich HB')))
+      ..setTo(JourneyStopPlace(demoStop('Bern')));
+    await settle(tester);
+    await tester.tap(find.text('Jetzt'));
+    await settle(tester);
+    await tester.tap(find.text('Ankunft'));
+    await settle(tester);
+    await shot('58_verbindung_zeit');
   });
 
   testWidgets('07 Darstellung', (tester) async {
@@ -377,6 +424,12 @@ void main() {
         transitGatewayProvider.overrideWithValue(
           OjpTransitGateway(OjpClient(transport: _RecordedTransport())),
         ),
+        journeyPlannerProvider.overrideWithValue(
+          OjpJourneyPlanner(
+            OjpClient(transport: _RecordedTransport()),
+            clock: () => now ?? recordedNow,
+          ),
+        ),
         locationSourceProvider.overrideWithValue(
           FakeLocationSource(
             status: LocationPermission.granted,
@@ -399,6 +452,51 @@ void main() {
       );
       await settle(tester);
     }
+
+    group('Verbindung Fischermätteli → Zürich HB', () {
+      // Aufgezeichnet am 5.12.2026, 18:45 Uhr (17:45 UTC).
+      final tripNow = DateTime.utc(2026, 12, 5, 17, 45);
+
+      Future<void> search(WidgetTester tester, ProviderContainer c) async {
+        await openTab(tester, 'Suchen');
+        await tester.tap(find.text('Verbindung'));
+        await settle(tester);
+        c.read(journeyFormProvider.notifier)
+          ..setFrom(
+            const JourneyStopPlace(
+              Stop(
+                id: 'ch:1:sloid:90014',
+                name: 'Bern, Fischermätteli',
+                modes: [TransitMode.tram, TransitMode.bus],
+              ),
+            ),
+          )
+          ..setTo(
+            const JourneyStopPlace(
+              Stop(
+                id: 'ch:1:sloid:3000',
+                name: 'Zürich HB',
+                modes: [TransitMode.train],
+              ),
+            ),
+          );
+        await settle(tester);
+      }
+
+      testWidgets('55 Verbindungen', (tester) async {
+        final c = await pumpReal(tester, now: tripNow);
+        await search(tester, c);
+        await shot('55_echt_verbindungen');
+      });
+
+      testWidgets('56 Verbindung im Detail', (tester) async {
+        final c = await pumpReal(tester, now: tripNow);
+        await search(tester, c);
+        await tester.tap(find.byType(Card).at(2));
+        await settle(tester);
+        await shot('56_echt_verbindung_detail');
+      });
+    });
 
     group('Bern, Fischermätteli: nur Richtung Bern', () {
       // Aufgezeichnet am 5.12.2026, 11:22 Uhr (10:22 UTC).

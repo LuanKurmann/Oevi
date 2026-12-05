@@ -112,7 +112,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Övi non richiede un account e non raccoglie dati d’uso. Preferiti, cronologia delle ricerche, impostazioni e partenze memorizzate restano solo su questo dispositivo. Per consultare l’orario, i termini di ricerca e gli identificativi delle fermate vengono trasmessi a opentransportdata.swiss; queste richieste passano dal server Övi presso Infomaniak in Svizzera. Vede il tuo indirizzo IP solo brevemente per il limite per dispositivo e non salva né l’indirizzo né le richieste; opentransportdata.swiss e Open-Meteo vedono solo il server. Övi usa la tua posizione solo se apri «Nelle vicinanze» e lo consenti, e solo finché l’app è aperta. Prima dell’invio viene arrotondata a circa 100 m e non viene mai salvata. Per il meteo del mondo di Övi, Övi chiede a Open-Meteo al massimo una volta all’ora il tempo alla tua prima fermata preferita, arrotondata a circa 1 km. Puoi disattivarlo in Aspetto. Anche i tragitti abituali (fermata, direzioni, giorni, fascia oraria) restano solo su questo dispositivo. Per poterti avvisare, l’app consulta in background le partenze di quella fermata solo da 30 minuti prima fino alla fine di una fascia oraria, al massimo circa ogni 5 minuti. Le notifiche vengono create sul dispositivo, senza servizio push.';
+      'Övi non richiede un account e non raccoglie dati d’uso. Preferiti, cronologia delle ricerche, impostazioni e partenze memorizzate restano solo su questo dispositivo. Per consultare l’orario, i termini di ricerca e gli identificativi delle fermate vengono trasmessi a opentransportdata.swiss; queste richieste passano dal server Övi presso Infomaniak in Svizzera. Vede il tuo indirizzo IP solo brevemente per il limite per dispositivo e non salva né l’indirizzo né le richieste; opentransportdata.swiss e Open-Meteo vedono solo il server. Övi usa la tua posizione solo se apri «Nelle vicinanze» o scegli «La mia posizione» per un collegamento e lo consenti, e solo finché l’app è aperta. Prima dell’invio viene arrotondata a circa 100 m e non viene mai salvata. Per il meteo del mondo di Övi, Övi chiede a Open-Meteo al massimo una volta all’ora il tempo alla tua prima fermata preferita, arrotondata a circa 1 km. Puoi disattivarlo in Aspetto. Anche i tragitti abituali (fermata, direzioni, giorni, fascia oraria) restano solo su questo dispositivo. Per poterti avvisare, l’app consulta in background le partenze di quella fermata solo da 30 minuti prima fino alla fine di una fascia oraria, al massimo circa ogni 5 minuti. Le notifiche vengono create sul dispositivo, senza servizio push.';
 
   @override
   String get aboutDataSource => 'Dati d\'orario: opentransportdata.swiss';
@@ -946,5 +946,158 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String linkOpenFailed(String url) {
     return 'Impossibile aprire il link: $url';
+  }
+
+  @override
+  String get searchModeStops => 'Fermata';
+
+  @override
+  String get searchModeJourney => 'Collegamento';
+
+  @override
+  String get journeyFrom => 'Da';
+
+  @override
+  String get journeyTo => 'A';
+
+  @override
+  String get journeyPickFrom => 'Scegli la partenza';
+
+  @override
+  String get journeyPickTo => 'Scegli la destinazione';
+
+  @override
+  String get journeySwap => 'Inverti partenza e destinazione';
+
+  @override
+  String get journeyHere => 'La mia posizione';
+
+  @override
+  String get journeyHereHint =>
+      'Determinata solo per questa ricerca, arrotondata a circa 100 m';
+
+  @override
+  String get journeyFavorites => 'Preferiti';
+
+  @override
+  String get journeyRecent => 'Cercate di recente';
+
+  @override
+  String get journeyNow => 'Ora';
+
+  @override
+  String get journeyTimeTitle => 'Quando?';
+
+  @override
+  String get journeyDeparture => 'Partenza';
+
+  @override
+  String get journeyArrival => 'Arrivo';
+
+  @override
+  String get journeyToday => 'Oggi';
+
+  @override
+  String get journeyTomorrow => 'Domani';
+
+  @override
+  String get journeyApply => 'Applica';
+
+  @override
+  String get journeyIdleTitle => 'Dove vai?';
+
+  @override
+  String get journeyIdleMessage =>
+      'Scegli partenza e destinazione – Övi ti cerca i collegamenti migliori.';
+
+  @override
+  String get journeySame => 'Partenza e destinazione coincidono.';
+
+  @override
+  String get journeyNoneTitle => 'Nessun collegamento trovato';
+
+  @override
+  String get journeyNoneMessage => 'Prova un altro orario o un’altra fermata.';
+
+  @override
+  String get journeyLoading => 'Övi cerca collegamenti …';
+
+  @override
+  String get journeyLater => 'Collegamenti successivi';
+
+  @override
+  String get journeyDisrupted => 'Perturbazione su questo collegamento';
+
+  @override
+  String get journeyBroken => 'Una parte è soppressa';
+
+  @override
+  String get journeyDetailTitle => 'Il tuo collegamento';
+
+  @override
+  String get journeySaveRoutine => 'Salva come tragitto abituale';
+
+  @override
+  String get journeyLocationTitle => 'Övi non ti trova';
+
+  @override
+  String get journeyLocationMessage =>
+      'Senza posizione Övi ha bisogno di una fermata come partenza. Puoi consentire l’accesso nelle impostazioni.';
+
+  @override
+  String journeyDepartAt(String time) {
+    return 'Partenza $time';
+  }
+
+  @override
+  String journeyArriveAt(String time) {
+    return 'Arrivo $time';
+  }
+
+  @override
+  String journeyMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String journeyHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String journeyTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cambi',
+      one: '1 cambio',
+      zero: 'diretto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journeyWalk(int minutes) {
+    return '$minutes min a piedi';
+  }
+
+  @override
+  String journeyDirection(String destination) {
+    return 'Direzione $destination';
+  }
+
+  @override
+  String journeySummary(
+    String departure,
+    String arrival,
+    String duration,
+    String transfers,
+  ) {
+    return 'Partenza $departure, arrivo $arrival, $duration, $transfers';
+  }
+
+  @override
+  String journeyRoutineName(String destination) {
+    return 'Verso $destination';
   }
 }

@@ -40,3 +40,15 @@ Linie gekürzt.
 
 Jeder Fehler, der in der Praxis auftritt, bekommt eine eigene Fixture.
 Tests laufen nie gegen das echte Netz.
+
+### Verbindungen (`real_trip_*.xml`)
+
+Aufgezeichnet am 5. Dezember 2026 über den Övi-Server (`OJPTripRequest`),
+gekürzt wie oben (zusätzlich ohne `Places`, Zugnummern, CO₂-Angaben und
+Auslastung), IDs als `T1`, `T2`, …
+
+| Datei | Inhalt |
+|---|---|
+| `real_trip_fischermaetteli_zuerich.xml` | Bus 17 → Fussweg → IC, Echtzeit, eine Störung (IC1) |
+| `real_trip_geo_arrive.xml` | Ab Position („Mein Standort“, `ContinuousLeg`), Ankunftszeit, S-Bahn |
+| `real_trip_lugano_biel_fr.xml` | Französisch, Standseilbahn, zwei Umstiege |

@@ -2,8 +2,10 @@ import 'package:ojp_client/src/models/departure.dart';
 import 'package:ojp_client/src/models/geo_position.dart';
 import 'package:ojp_client/src/models/situation.dart';
 import 'package:ojp_client/src/models/stop_place.dart';
+import 'package:ojp_client/src/models/trip.dart';
 import 'package:ojp_client/src/parsing/location_parser.dart';
 import 'package:ojp_client/src/parsing/stop_event_parser.dart';
+import 'package:ojp_client/src/parsing/trip_parser.dart';
 import 'package:ojp_client/src/requests/ojp_request_builder.dart';
 import 'package:ojp_client/src/transport/ojp_transport.dart';
 
@@ -88,5 +90,30 @@ class OjpClient {
       ),
     );
     return parseStopEvents(body, language: language);
+  }
+
+  /// Verbindungen von [origin] nach [destination]. Positionen werden vorher
+  /// gerundet (Datenschutz).
+  Future<TripResults> trips(
+    TripPlace origin,
+    TripPlace destination, {
+    DateTime? time,
+    bool arriveBy = false,
+    int maxResults = 5,
+  }) async {
+    TripPlace round(TripPlace p) => p.position == null
+        ? p
+        : TripPlace.at(p.position!.rounded(coordinateDecimals), name: p.name);
+    final body = await _transport.send(
+      _builder.trips(
+        round(origin),
+        round(destination),
+        time: time,
+        arriveBy: arriveBy,
+        maxResults: maxResults,
+        language: language,
+      ),
+    );
+    return parseTripResponse(body, language: language);
   }
 }

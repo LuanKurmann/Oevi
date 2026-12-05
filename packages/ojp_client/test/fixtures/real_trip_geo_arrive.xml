@@ -1,0 +1,925 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OJP xmlns:siri="http://www.siri.org.uk/siri" version="2.0" xmlns="http://www.vdv.de/ojp">
+<OJPResponse>
+<siri:ServiceDelivery>
+<siri:ResponseTimestamp>2026-12-05T18:45:00+01:00</siri:ResponseTimestamp>
+<siri:ProducerRef>OJP</siri:ProducerRef>
+<OJPTripDelivery>
+<siri:ResponseTimestamp>2026-12-05T18:45:00+01:00</siri:ResponseTimestamp>
+<siri:DefaultLanguage>de</siri:DefaultLanguage>
+<TripResponseContext>
+<Situations />
+</TripResponseContext>
+<TripResult>
+<Id>T1</Id>
+<Trip>
+<Id>T1</Id>
+<Duration>PT30M24S</Duration>
+<StartTime>2026-12-05T17:01:24Z</StartTime>
+<EndTime>2026-12-05T17:31:48Z</EndTime>
+<Transfers>1</Transfers>
+<Leg>
+<Id>1</Id>
+<Duration>PT10M</Duration>
+<ContinuousLeg>
+<LegStart>
+<GeoPosition>
+<siri:Longitude>7.444</siri:Longitude>
+<siri:Latitude>46.947</siri:Latitude>
+</GeoPosition>
+<Name>
+<Text xml:lang="de">Mein Standort</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:7000:3:6</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Bern</Text>
+</Name>
+</LegEnd>
+<Service>
+<PersonalModeOfOperation>own</PersonalModeOfOperation>
+<PersonalMode>foot</PersonalMode>
+</Service>
+<Duration>PT10M</Duration>
+<Length>0</Length>
+</ContinuousLeg>
+</Leg>
+<Leg>
+<Id>2</Id>
+<Duration>PT9M24S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:7000:3:6</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Bern</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">6</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">6</Text>
+</EstimatedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T17:10:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T17:11:24Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:7003:1:1</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Gümligen</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">1</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">1</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T17:22:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T17:20:48Z</EstimatedTime>
+</ServiceArrival>
+<Order>3</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100015:15269-001</JourneyRef>
+<PublicCode>S2</PublicCode>
+<siri:LineRef>ojp:91002:A</siri:LineRef>
+<siri:DirectionRef>R</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>local</siri:RailSubmode>
+<Name>
+<Text xml:lang="de">Zug</Text>
+</Name>
+<ShortName>
+<Text xml:lang="de">S</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="de">S2</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:8207</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="de">Langnau i.E.</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+<Leg>
+<Id>3</Id>
+<Duration>PT2M</Duration>
+<TransferLeg>
+<TransferType>walk</TransferType>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:7003:1:1</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Gümligen</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:7003:2:2</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Gümligen</Text>
+</Name>
+</LegEnd>
+<Duration>PT2M</Duration>
+</TransferLeg>
+</Leg>
+<Leg>
+<Id>4</Id>
+<Duration>PT6M18S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:7003:2:2</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Gümligen</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">2</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">2</Text>
+</EstimatedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T17:25:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T17:25:30Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:7006:1:1</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Münsingen</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">1</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">1</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T17:32:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T17:31:48Z</EstimatedTime>
+</ServiceArrival>
+<Order>3</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100015:15167-001</JourneyRef>
+<PublicCode>S1</PublicCode>
+<siri:LineRef>ojp:91001:E</siri:LineRef>
+<siri:DirectionRef>H</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>local</siri:RailSubmode>
+<Name>
+<Text xml:lang="de">Zug</Text>
+</Name>
+<ShortName>
+<Text xml:lang="de">S</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="de">S1</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:7100</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="de">Thun</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+</Trip>
+</TripResult>
+<TripResult>
+<Id>T2</Id>
+<Trip>
+<Id>T2</Id>
+<Duration>PT29M48S</Duration>
+<StartTime>2026-12-05T17:02:00Z</StartTime>
+<EndTime>2026-12-05T17:31:48Z</EndTime>
+<Transfers>2</Transfers>
+<Leg>
+<Id>1</Id>
+<Duration>PT2M</Duration>
+<ContinuousLeg>
+<LegStart>
+<GeoPosition>
+<siri:Longitude>7.444</siri:Longitude>
+<siri:Latitude>46.947</siri:Latitude>
+</GeoPosition>
+<Name>
+<Text xml:lang="de">Mein Standort</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:90048:0:2</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Bern, Bundesplatz</Text>
+</Name>
+</LegEnd>
+<Service>
+<PersonalModeOfOperation>own</PersonalModeOfOperation>
+<PersonalMode>foot</PersonalMode>
+</Service>
+<Duration>PT2M</Duration>
+<Length>0</Length>
+</ContinuousLeg>
+</Leg>
+<Leg>
+<Id>2</Id>
+<Duration>PT1M</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:90048:0:2</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Bern, Bundesplatz</Text>
+</StopPointName>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T17:04:00Z</TimetabledTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:76646:0:11</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Bern, Bahnhof</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">I</Text>
+</PlannedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T17:05:00Z</TimetabledTime>
+</ServiceArrival>
+<Order>2</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100626:plan:92c89b78-0a64-4ac4-a249-370eb558c577</JourneyRef>
+<PublicCode>10</PublicCode>
+<siri:LineRef>ojp:92010:_x0020_</siri:LineRef>
+<siri:DirectionRef>R</siri:DirectionRef>
+<Mode>
+<PtMode>bus</PtMode>
+<siri:BusSubmode>localBus</siri:BusSubmode>
+<Name>
+<Text xml:lang="de">Bus</Text>
+</Name>
+<ShortName>
+<Text xml:lang="de">B</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="de">10</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:95932</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="de">Schliern, Bus-Endstation</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+<Leg>
+<Id>3</Id>
+<Duration>PT6M</Duration>
+<TransferLeg>
+<TransferType>walk</TransferType>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:76646:0:11</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Bern, Bahnhof</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:7000:3:6</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Bern</Text>
+</Name>
+</LegEnd>
+<Duration>PT6M</Duration>
+</TransferLeg>
+</Leg>
+<Leg>
+<Id>4</Id>
+<Duration>PT9M24S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:7000:3:6</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Bern</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">6</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">6</Text>
+</EstimatedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T17:10:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T17:11:24Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:7003:1:1</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Gümligen</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">1</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">1</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T17:22:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T17:20:48Z</EstimatedTime>
+</ServiceArrival>
+<Order>3</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100015:15269-001</JourneyRef>
+<PublicCode>S2</PublicCode>
+<siri:LineRef>ojp:91002:A</siri:LineRef>
+<siri:DirectionRef>R</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>local</siri:RailSubmode>
+<Name>
+<Text xml:lang="de">Zug</Text>
+</Name>
+<ShortName>
+<Text xml:lang="de">S</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="de">S2</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:8207</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="de">Langnau i.E.</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+<Leg>
+<Id>5</Id>
+<Duration>PT2M</Duration>
+<TransferLeg>
+<TransferType>walk</TransferType>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:7003:1:1</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Gümligen</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:7003:2:2</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Gümligen</Text>
+</Name>
+</LegEnd>
+<Duration>PT2M</Duration>
+</TransferLeg>
+</Leg>
+<Leg>
+<Id>6</Id>
+<Duration>PT6M18S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:7003:2:2</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Gümligen</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">2</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">2</Text>
+</EstimatedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T17:25:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T17:25:30Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:7006:1:1</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Münsingen</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">1</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">1</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T17:32:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T17:31:48Z</EstimatedTime>
+</ServiceArrival>
+<Order>3</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100015:15167-001</JourneyRef>
+<PublicCode>S1</PublicCode>
+<siri:LineRef>ojp:91001:E</siri:LineRef>
+<siri:DirectionRef>H</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>local</siri:RailSubmode>
+<Name>
+<Text xml:lang="de">Zug</Text>
+</Name>
+<ShortName>
+<Text xml:lang="de">S</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="de">S1</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:7100</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="de">Thun</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+</Trip>
+</TripResult>
+<TripResult>
+<Id>T3</Id>
+<Trip>
+<Id>T3</Id>
+<Duration>PT22M54S</Duration>
+<StartTime>2026-12-05T17:29:30Z</StartTime>
+<EndTime>2026-12-05T17:52:24Z</EndTime>
+<Transfers>0</Transfers>
+<Leg>
+<Id>1</Id>
+<Duration>PT10M</Duration>
+<ContinuousLeg>
+<LegStart>
+<GeoPosition>
+<siri:Longitude>7.444</siri:Longitude>
+<siri:Latitude>46.947</siri:Latitude>
+</GeoPosition>
+<Name>
+<Text xml:lang="de">Mein Standort</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:7000:5:9</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Bern</Text>
+</Name>
+</LegEnd>
+<Service>
+<PersonalModeOfOperation>own</PersonalModeOfOperation>
+<PersonalMode>foot</PersonalMode>
+</Service>
+<Duration>PT10M</Duration>
+<Length>0</Length>
+</ContinuousLeg>
+</Leg>
+<Leg>
+<Id>2</Id>
+<Duration>PT12M54S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:7000:5:9</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Bern</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">9</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">9</Text>
+</EstimatedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T17:39:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T17:39:30Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:7006:1:1</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Münsingen</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">1</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">1</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T17:52:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T17:52:24Z</EstimatedTime>
+</ServiceArrival>
+<Order>3</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100015:4183-001</JourneyRef>
+<PublicCode>RE1</PublicCode>
+<siri:LineRef>ojp:91001:N</siri:LineRef>
+<siri:DirectionRef>R</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>local</siri:RailSubmode>
+<Name>
+<Text xml:lang="de">Zug</Text>
+</Name>
+<ShortName>
+<Text xml:lang="de">RE</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="de">RE1</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:7483</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="de">Brig</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+</Trip>
+</TripResult>
+<TripResult>
+<Id>T4</Id>
+<Trip>
+<Id>T4</Id>
+<Duration>PT21M36S</Duration>
+<StartTime>2026-12-05T17:30:48Z</StartTime>
+<EndTime>2026-12-05T17:52:24Z</EndTime>
+<Transfers>1</Transfers>
+<Leg>
+<Id>1</Id>
+<Duration>PT2M</Duration>
+<ContinuousLeg>
+<LegStart>
+<GeoPosition>
+<siri:Longitude>7.444</siri:Longitude>
+<siri:Latitude>46.947</siri:Latitude>
+</GeoPosition>
+<Name>
+<Text xml:lang="de">Mein Standort</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:90048:0:2</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Bern, Bundesplatz</Text>
+</Name>
+</LegEnd>
+<Service>
+<PersonalModeOfOperation>own</PersonalModeOfOperation>
+<PersonalMode>foot</PersonalMode>
+</Service>
+<Duration>PT2M</Duration>
+<Length>0</Length>
+</ContinuousLeg>
+</Leg>
+<Leg>
+<Id>2</Id>
+<Duration>PT48S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:90048:0:2</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Bern, Bundesplatz</Text>
+</StopPointName>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T17:32:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T17:32:48Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:76646:0:11</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Bern, Bahnhof</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">I</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">I</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T17:33:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T17:33:36Z</EstimatedTime>
+</ServiceArrival>
+<Order>2</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100626:plan:92110c8d-6b56-4ffe-8c99-ae975b943265</JourneyRef>
+<PublicCode>10</PublicCode>
+<siri:LineRef>ojp:92010:_x0020_</siri:LineRef>
+<siri:DirectionRef>R</siri:DirectionRef>
+<Mode>
+<PtMode>bus</PtMode>
+<siri:BusSubmode>localBus</siri:BusSubmode>
+<Name>
+<Text xml:lang="de">Bus</Text>
+</Name>
+<ShortName>
+<Text xml:lang="de">B</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="de">10</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:95932</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="de">Schliern, Bus-Endstation</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+<Leg>
+<Id>3</Id>
+<Duration>PT6M</Duration>
+<TransferLeg>
+<TransferType>walk</TransferType>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:76646:0:11</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Bern, Bahnhof</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:7000:5:9</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Bern</Text>
+</Name>
+</LegEnd>
+<Duration>PT6M</Duration>
+</TransferLeg>
+</Leg>
+<Leg>
+<Id>4</Id>
+<Duration>PT12M54S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:7000:5:9</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Bern</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">9</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">9</Text>
+</EstimatedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T17:39:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T17:39:30Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:7006:1:1</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Münsingen</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">1</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">1</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T17:52:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T17:52:24Z</EstimatedTime>
+</ServiceArrival>
+<Order>3</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100015:4183-001</JourneyRef>
+<PublicCode>RE1</PublicCode>
+<siri:LineRef>ojp:91001:N</siri:LineRef>
+<siri:DirectionRef>R</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>local</siri:RailSubmode>
+<Name>
+<Text xml:lang="de">Zug</Text>
+</Name>
+<ShortName>
+<Text xml:lang="de">RE</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="de">RE1</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:7483</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="de">Spiez | Brig</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+<Infeasible>true</Infeasible>
+</Trip>
+</TripResult>
+<TripResult>
+<Id>T5</Id>
+<Trip>
+<Id>T5</Id>
+<Duration>PT32M18S</Duration>
+<StartTime>2026-12-05T18:00:12Z</StartTime>
+<EndTime>2026-12-05T18:32:30Z</EndTime>
+<Transfers>1</Transfers>
+<Leg>
+<Id>1</Id>
+<Duration>PT10M</Duration>
+<ContinuousLeg>
+<LegStart>
+<GeoPosition>
+<siri:Longitude>7.444</siri:Longitude>
+<siri:Latitude>46.947</siri:Latitude>
+</GeoPosition>
+<Name>
+<Text xml:lang="de">Mein Standort</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:7000:3:6</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Bern</Text>
+</Name>
+</LegEnd>
+<Service>
+<PersonalModeOfOperation>own</PersonalModeOfOperation>
+<PersonalMode>foot</PersonalMode>
+</Service>
+<Duration>PT10M</Duration>
+<Length>0</Length>
+</ContinuousLeg>
+</Leg>
+<Leg>
+<Id>2</Id>
+<Duration>PT11M18S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:7000:3:6</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Bern</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">6</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">6</Text>
+</EstimatedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T18:10:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T18:10:12Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:7003:1:1</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Gümligen</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">1</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">1</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T18:22:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T18:21:30Z</EstimatedTime>
+</ServiceArrival>
+<Order>3</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100015:15273-001</JourneyRef>
+<PublicCode>S2</PublicCode>
+<siri:LineRef>ojp:91002:A</siri:LineRef>
+<siri:DirectionRef>R</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>local</siri:RailSubmode>
+<Name>
+<Text xml:lang="de">Zug</Text>
+</Name>
+<ShortName>
+<Text xml:lang="de">S</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="de">S2</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:8207</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="de">Langnau i.E.</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+<Leg>
+<Id>3</Id>
+<Duration>PT2M</Duration>
+<TransferLeg>
+<TransferType>walk</TransferType>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:7003:1:1</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Gümligen</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:7003:2:2</siri:StopPointRef>
+<Name>
+<Text xml:lang="de">Gümligen</Text>
+</Name>
+</LegEnd>
+<Duration>PT2M</Duration>
+</TransferLeg>
+</Leg>
+<Leg>
+<Id>4</Id>
+<Duration>PT6M18S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:7003:2:2</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Gümligen</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">2</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">2</Text>
+</EstimatedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T18:25:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T18:26:12Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:7006:1:1</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="de">Münsingen</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="de">1</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="de">1</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T18:32:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T18:32:30Z</EstimatedTime>
+</ServiceArrival>
+<Order>3</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100015:15171-001</JourneyRef>
+<PublicCode>S1</PublicCode>
+<siri:LineRef>ojp:91001:E</siri:LineRef>
+<siri:DirectionRef>H</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>local</siri:RailSubmode>
+<Name>
+<Text xml:lang="de">Zug</Text>
+</Name>
+<ShortName>
+<Text xml:lang="de">S</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="de">S1</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:7100</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="de">Thun</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+</Trip>
+</TripResult>
+</OJPTripDelivery>
+</siri:ServiceDelivery>
+</OJPResponse>
+</OJP>

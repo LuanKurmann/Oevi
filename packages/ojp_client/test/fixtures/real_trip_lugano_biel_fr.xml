@@ -1,0 +1,868 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OJP xmlns:siri="http://www.siri.org.uk/siri" version="2.0" xmlns="http://www.vdv.de/ojp">
+<OJPResponse>
+<siri:ServiceDelivery>
+<siri:ResponseTimestamp>2026-12-05T18:45:00+01:00</siri:ResponseTimestamp>
+<siri:ProducerRef>OJP</siri:ProducerRef>
+<OJPTripDelivery>
+<siri:ResponseTimestamp>2026-12-05T18:45:00+01:00</siri:ResponseTimestamp>
+<siri:DefaultLanguage>fr</siri:DefaultLanguage>
+<TripResponseContext>
+<Situations />
+</TripResponseContext>
+<TripResult>
+<Id>T1</Id>
+<Trip>
+<Id>T1</Id>
+<Duration>PT3H26M6S</Duration>
+<StartTime>2026-12-05T17:48:30Z</StartTime>
+<EndTime>2026-12-05T21:14:36Z</EndTime>
+<Transfers>1</Transfers>
+<Leg>
+<Id>1</Id>
+<Duration>PT14M</Duration>
+<ContinuousLeg>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:91603::400101</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Lugano, Centro</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:5300:2:3</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Lugano</Text>
+</Name>
+</LegEnd>
+<Service>
+<PersonalModeOfOperation>own</PersonalModeOfOperation>
+<PersonalMode>foot</PersonalMode>
+</Service>
+<Duration>PT14M</Duration>
+<Length>0</Length>
+</ContinuousLeg>
+</Leg>
+<Leg>
+<Id>2</Id>
+<Duration>PT1H52M6S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:5300:2:3</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Lugano</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">3</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="fr">3</Text>
+</EstimatedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T18:02:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T18:02:30Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:3000:4:7</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Zürich HB</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">7</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="fr">7</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T19:55:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T19:54:36Z</EstimatedTime>
+</ServiceArrival>
+<Order>8</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100001:890-001</JourneyRef>
+<PublicCode>IC2</PublicCode>
+<siri:LineRef>ojp:91002:G</siri:LineRef>
+<siri:DirectionRef>R</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>highSpeedRail</siri:RailSubmode>
+<Name>
+<Text xml:lang="fr">Train</Text>
+</Name>
+<ShortName>
+<Text xml:lang="fr">IC</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="fr">IC2</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:3000</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="fr">Zürich HB</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+<Leg>
+<Id>3</Id>
+<Duration>PT7M</Duration>
+<TransferLeg>
+<TransferType>walk</TransferType>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:3000:4:7</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Zürich HB</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:3000:500:32</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Zürich HB</Text>
+</Name>
+</LegEnd>
+<Duration>PT7M</Duration>
+</TransferLeg>
+</Leg>
+<Leg>
+<Id>4</Id>
+<Duration>PT1H10M6S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:3000:500:32</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Zürich HB</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">32</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="fr">32</Text>
+</EstimatedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T20:04:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T20:04:30Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:4300:3:5</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Biel/Bienne</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">5</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="fr">5</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T21:14:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T21:14:36Z</EstimatedTime>
+</ServiceArrival>
+<Order>6</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100001:538-001</JourneyRef>
+<PublicCode>IC5</PublicCode>
+<siri:LineRef>ojp:91005:A</siri:LineRef>
+<siri:DirectionRef>R</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>highSpeedRail</siri:RailSubmode>
+<Name>
+<Text xml:lang="fr">Train</Text>
+</Name>
+<ShortName>
+<Text xml:lang="fr">IC</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="fr">IC5</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:1120</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="fr">Lausanne</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+</Trip>
+</TripResult>
+<TripResult>
+<Id>T2</Id>
+<Trip>
+<Id>T2</Id>
+<Duration>PT3H25M36S</Duration>
+<StartTime>2026-12-05T17:49:00Z</StartTime>
+<EndTime>2026-12-05T21:14:36Z</EndTime>
+<Transfers>2</Transfers>
+<Leg>
+<Id>1</Id>
+<Duration>PT6M</Duration>
+<ContinuousLeg>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:91603::400101</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Lugano, Centro</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:30461</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Lugano Città (funicolare)</Text>
+</Name>
+</LegEnd>
+<Service>
+<PersonalModeOfOperation>own</PersonalModeOfOperation>
+<PersonalMode>foot</PersonalMode>
+</Service>
+<Duration>PT6M</Duration>
+<Length>0</Length>
+</ContinuousLeg>
+</Leg>
+<Leg>
+<Id>2</Id>
+<Duration>PT2M</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:30461</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Lugano Città (funicolare)</Text>
+</StopPointName>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T17:55:00Z</TimetabledTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:30462</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Lugano Stazione (funicolare)</Text>
+</StopPointName>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T17:57:00Z</TimetabledTime>
+</ServiceArrival>
+<Order>2</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:101132:SKI-1-167</JourneyRef>
+<PublicCode>2650</PublicCode>
+<siri:LineRef>ojp:93265:0</siri:LineRef>
+<siri:DirectionRef>H</siri:DirectionRef>
+<Mode>
+<PtMode>telecabin</PtMode>
+<siri:FunicularSubmode>funicular</siri:FunicularSubmode>
+<Name>
+<Text xml:lang="fr">Funiculaire</Text>
+</Name>
+<ShortName>
+<Text xml:lang="fr">FUN</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="fr">2650</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:30462</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="fr">Lugano Stazione (funicolare)</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+<Leg>
+<Id>3</Id>
+<Duration>PT3M</Duration>
+<TransferLeg>
+<TransferType>walk</TransferType>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:30462</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Lugano Stazione (funicolare)</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:5300:2:3</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Lugano</Text>
+</Name>
+</LegEnd>
+<Duration>PT3M</Duration>
+</TransferLeg>
+</Leg>
+<Leg>
+<Id>4</Id>
+<Duration>PT1H52M6S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:5300:2:3</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Lugano</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">3</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="fr">3</Text>
+</EstimatedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T18:02:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T18:02:30Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:3000:4:7</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Zürich HB</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">7</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="fr">7</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T19:55:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T19:54:36Z</EstimatedTime>
+</ServiceArrival>
+<Order>8</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100001:890-001</JourneyRef>
+<PublicCode>IC2</PublicCode>
+<siri:LineRef>ojp:91002:G</siri:LineRef>
+<siri:DirectionRef>R</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>highSpeedRail</siri:RailSubmode>
+<Name>
+<Text xml:lang="fr">Train</Text>
+</Name>
+<ShortName>
+<Text xml:lang="fr">IC</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="fr">IC2</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:3000</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="fr">Zürich HB</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+<Leg>
+<Id>5</Id>
+<Duration>PT7M</Duration>
+<TransferLeg>
+<TransferType>walk</TransferType>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:3000:4:7</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Zürich HB</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:3000:500:32</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Zürich HB</Text>
+</Name>
+</LegEnd>
+<Duration>PT7M</Duration>
+</TransferLeg>
+</Leg>
+<Leg>
+<Id>6</Id>
+<Duration>PT1H10M6S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:3000:500:32</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Zürich HB</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">32</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="fr">32</Text>
+</EstimatedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T20:04:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T20:04:30Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:4300:3:5</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Biel/Bienne</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">5</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="fr">5</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T21:14:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T21:14:36Z</EstimatedTime>
+</ServiceArrival>
+<Order>6</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100001:538-001</JourneyRef>
+<PublicCode>IC5</PublicCode>
+<siri:LineRef>ojp:91005:A</siri:LineRef>
+<siri:DirectionRef>R</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>highSpeedRail</siri:RailSubmode>
+<Name>
+<Text xml:lang="fr">Train</Text>
+</Name>
+<ShortName>
+<Text xml:lang="fr">IC</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="fr">IC5</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:1120</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="fr">Lausanne</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+</Trip>
+</TripResult>
+<TripResult>
+<Id>T3</Id>
+<Trip>
+<Id>T3</Id>
+<Duration>PT3H26M30S</Duration>
+<StartTime>2026-12-05T18:48:30Z</StartTime>
+<EndTime>2026-12-05T22:15:00Z</EndTime>
+<Transfers>1</Transfers>
+<Leg>
+<Id>1</Id>
+<Duration>PT14M</Duration>
+<ContinuousLeg>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:91603::400101</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Lugano, Centro</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:5300:2:3</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Lugano</Text>
+</Name>
+</LegEnd>
+<Service>
+<PersonalModeOfOperation>own</PersonalModeOfOperation>
+<PersonalMode>foot</PersonalMode>
+</Service>
+<Duration>PT14M</Duration>
+<Length>0</Length>
+</ContinuousLeg>
+</Leg>
+<Leg>
+<Id>2</Id>
+<Duration>PT2H25M54S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:5300:2:3</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Lugano</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">3</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="fr">3</Text>
+</EstimatedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T19:02:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T19:02:30Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:218:6:11</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Olten</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">11</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="fr">11</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T21:28:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T21:28:24Z</EstimatedTime>
+</ServiceArrival>
+<Order>7</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100001:692-001</JourneyRef>
+<PublicCode>IC21</PublicCode>
+<siri:LineRef>ojp:91021:D</siri:LineRef>
+<siri:DirectionRef>H</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>highSpeedRail</siri:RailSubmode>
+<Name>
+<Text xml:lang="fr">Train</Text>
+</Name>
+<ShortName>
+<Text xml:lang="fr">IC</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="fr">IC21</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:10</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="fr">Bâle CFF</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+<Leg>
+<Id>3</Id>
+<Duration>PT5M</Duration>
+<TransferLeg>
+<TransferType>walk</TransferType>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:218:6:11</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Olten</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:218:5:8</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Olten</Text>
+</Name>
+</LegEnd>
+<Duration>PT5M</Duration>
+</TransferLeg>
+</Leg>
+<Leg>
+<Id>4</Id>
+<Duration>PT35M</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:218:5:8</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Olten</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">8</Text>
+</PlannedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T21:40:00Z</TimetabledTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:4300:3:5</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Biel/Bienne</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">5</Text>
+</PlannedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T22:15:00Z</TimetabledTime>
+</ServiceArrival>
+<Order>5</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100001:540-001</JourneyRef>
+<PublicCode>IC5</PublicCode>
+<siri:LineRef>ojp:91005:A</siri:LineRef>
+<siri:DirectionRef>R</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>highSpeedRail</siri:RailSubmode>
+<Name>
+<Text xml:lang="fr">Train</Text>
+</Name>
+<ShortName>
+<Text xml:lang="fr">IC</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="fr">IC5</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:1120</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="fr">Lausanne</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+</Trip>
+</TripResult>
+<TripResult>
+<Id>T4</Id>
+<Trip>
+<Id>T4</Id>
+<Duration>PT3H26M</Duration>
+<StartTime>2026-12-05T18:49:00Z</StartTime>
+<EndTime>2026-12-05T22:15:00Z</EndTime>
+<Transfers>2</Transfers>
+<Leg>
+<Id>1</Id>
+<Duration>PT6M</Duration>
+<ContinuousLeg>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:91603::400101</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Lugano, Centro</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:30461</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Lugano Città (funicolare)</Text>
+</Name>
+</LegEnd>
+<Service>
+<PersonalModeOfOperation>own</PersonalModeOfOperation>
+<PersonalMode>foot</PersonalMode>
+</Service>
+<Duration>PT6M</Duration>
+<Length>0</Length>
+</ContinuousLeg>
+</Leg>
+<Leg>
+<Id>2</Id>
+<Duration>PT2M</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:30461</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Lugano Città (funicolare)</Text>
+</StopPointName>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T18:55:00Z</TimetabledTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:30462</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Lugano Stazione (funicolare)</Text>
+</StopPointName>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T18:57:00Z</TimetabledTime>
+</ServiceArrival>
+<Order>2</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:101132:SKI-1-179</JourneyRef>
+<PublicCode>2650</PublicCode>
+<siri:LineRef>ojp:93265:0</siri:LineRef>
+<siri:DirectionRef>H</siri:DirectionRef>
+<Mode>
+<PtMode>telecabin</PtMode>
+<siri:FunicularSubmode>funicular</siri:FunicularSubmode>
+<Name>
+<Text xml:lang="fr">Funiculaire</Text>
+</Name>
+<ShortName>
+<Text xml:lang="fr">FUN</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="fr">2650</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:30462</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="fr">Lugano Stazione (funicolare)</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+<Leg>
+<Id>3</Id>
+<Duration>PT3M</Duration>
+<TransferLeg>
+<TransferType>walk</TransferType>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:30462</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Lugano Stazione (funicolare)</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:5300:2:3</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Lugano</Text>
+</Name>
+</LegEnd>
+<Duration>PT3M</Duration>
+</TransferLeg>
+</Leg>
+<Leg>
+<Id>4</Id>
+<Duration>PT2H25M54S</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:5300:2:3</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Lugano</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">3</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="fr">3</Text>
+</EstimatedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T19:02:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T19:02:30Z</EstimatedTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:218:6:11</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Olten</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">11</Text>
+</PlannedQuay>
+<EstimatedQuay>
+<Text xml:lang="fr">11</Text>
+</EstimatedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T21:28:00Z</TimetabledTime>
+<EstimatedTime>2026-12-05T21:28:24Z</EstimatedTime>
+</ServiceArrival>
+<Order>7</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100001:692-001</JourneyRef>
+<PublicCode>IC21</PublicCode>
+<siri:LineRef>ojp:91021:D</siri:LineRef>
+<siri:DirectionRef>H</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>highSpeedRail</siri:RailSubmode>
+<Name>
+<Text xml:lang="fr">Train</Text>
+</Name>
+<ShortName>
+<Text xml:lang="fr">IC</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="fr">IC21</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:10</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="fr">Bâle CFF</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+<Leg>
+<Id>5</Id>
+<Duration>PT5M</Duration>
+<TransferLeg>
+<TransferType>walk</TransferType>
+<LegStart>
+<siri:StopPointRef>ch:1:sloid:218:6:11</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Olten</Text>
+</Name>
+</LegStart>
+<LegEnd>
+<siri:StopPointRef>ch:1:sloid:218:5:8</siri:StopPointRef>
+<Name>
+<Text xml:lang="fr">Olten</Text>
+</Name>
+</LegEnd>
+<Duration>PT5M</Duration>
+</TransferLeg>
+</Leg>
+<Leg>
+<Id>6</Id>
+<Duration>PT35M</Duration>
+<TimedLeg>
+<LegBoard>
+<siri:StopPointRef>ch:1:sloid:218:5:8</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Olten</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">8</Text>
+</PlannedQuay>
+<ServiceDeparture>
+<TimetabledTime>2026-12-05T21:40:00Z</TimetabledTime>
+</ServiceDeparture>
+<Order>1</Order>
+</LegBoard>
+<LegAlight>
+<siri:StopPointRef>ch:1:sloid:4300:3:5</siri:StopPointRef>
+<StopPointName>
+<Text xml:lang="fr">Biel/Bienne</Text>
+</StopPointName>
+<PlannedQuay>
+<Text xml:lang="fr">5</Text>
+</PlannedQuay>
+<ServiceArrival>
+<TimetabledTime>2026-12-05T22:15:00Z</TimetabledTime>
+</ServiceArrival>
+<Order>5</Order>
+</LegAlight>
+<Service>
+<OperatingDayRef>2026-12-05</OperatingDayRef>
+<JourneyRef>ch:1:sjyid:100001:540-001</JourneyRef>
+<PublicCode>IC5</PublicCode>
+<siri:LineRef>ojp:91005:A</siri:LineRef>
+<siri:DirectionRef>R</siri:DirectionRef>
+<Mode>
+<PtMode>rail</PtMode>
+<siri:RailSubmode>highSpeedRail</siri:RailSubmode>
+<Name>
+<Text xml:lang="fr">Train</Text>
+</Name>
+<ShortName>
+<Text xml:lang="fr">IC</Text>
+</ShortName>
+</Mode>
+<PublishedServiceName>
+<Text xml:lang="fr">IC5</Text>
+</PublishedServiceName>
+<DestinationStopPointRef>ch:1:sloid:1120</DestinationStopPointRef>
+<DestinationText>
+<Text xml:lang="fr">Lausanne</Text>
+</DestinationText>
+</Service>
+</TimedLeg>
+</Leg>
+</Trip>
+</TripResult>
+</OJPTripDelivery>
+</siri:ServiceDelivery>
+</OJPResponse>
+</OJP>

@@ -125,7 +125,7 @@ ein Blick aufs Widget, und du weisst Bescheid.
 
 ### 3.2 Bewusst nicht im MVP
 
-- Verbindungssuche A → B (v1.x, über OJP `TripRequest`)
+- Verbindungssuche A → B (v1.x, über OJP `TripRequest`) ✅ ADR 0013
 - Tickets/Billette
 - Konten, Synchronisation
 - Live Activities / laufende Fahrt (v1.x)
@@ -632,7 +632,7 @@ on tag:
 | **3 – Widgets** ✅ | Snapshot-Format, iOS WidgetKit + Android RemoteViews (Abfahrten, Sperrbildschirm) | Widgets auf beiden Plattformen |
 | **4 – Störungen & Routinen** ✅ | SIRI-SX, Routinen, Hintergrundprüfung, lokale Notifications, Pendel- und Störungs-Widget | MVP komplett |
 | **5 – Release** | Datenschutzerklärung, Impressum, Store-Einträge, Privacy Labels, Beta über TestFlight/Play Testing | v1.0 |
-| **v1.x** | Mini-Proxy (Key-Schutz + Caching) ✅ (ADR 0012), Verbindungssuche, Live Activities, Trinkgeld-IAP | |
+| **v1.x** | Mini-Proxy (Key-Schutz + Caching) ✅ (ADR 0012), Verbindungssuche ✅ (ADR 0013), Live Activities, Trinkgeld-IAP | |
 | **v2 (optional)** | Schlankes Backend für echte Push-Benachrichtigungen bei Störungen (anonyme Push-Tokens, Hosting CH/EU) | Zuverlässige Echtzeit-Alarme |
 
 ---

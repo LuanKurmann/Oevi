@@ -110,7 +110,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Övi needs no account and collects no usage data. Favourites, search history, settings and cached departures stay on this device only. For timetable requests, search terms and stop identifiers are sent to opentransportdata.swiss; these requests go through the Övi server at Infomaniak in Switzerland. It only sees your IP address briefly for the per-device limit and stores neither it nor the requests; opentransportdata.swiss and Open-Meteo only see the server. Övi only uses your location when you open “Nearby” and allow it, and only while the app is open. It is rounded to about 100 m before sending and never stored. For the weather in Övi’s world, Övi asks Open-Meteo at most once an hour for the weather at your first favourite stop, rounded to about 1 km. You can turn this off under Appearance. Commute routines (stop, directions, days, time window) also stay on this device only. To warn you, the app checks that stop’s departures in the background only from 30 minutes before until the end of a time window, at most about every 5 minutes. Notifications are created on the device; there is no push service.';
+      'Övi needs no account and collects no usage data. Favourites, search history, settings and cached departures stay on this device only. For timetable requests, search terms and stop identifiers are sent to opentransportdata.swiss; these requests go through the Övi server at Infomaniak in Switzerland. It only sees your IP address briefly for the per-device limit and stores neither it nor the requests; opentransportdata.swiss and Open-Meteo only see the server. Övi only uses your location when you open “Nearby” or choose “My location” for a journey and allow it, and only while the app is open. It is rounded to about 100 m before sending and never stored. For the weather in Övi’s world, Övi asks Open-Meteo at most once an hour for the weather at your first favourite stop, rounded to about 1 km. You can turn this off under Appearance. Commute routines (stop, directions, days, time window) also stay on this device only. To warn you, the app checks that stop’s departures in the background only from 30 minutes before until the end of a time window, at most about every 5 minutes. Notifications are created on the device; there is no push service.';
 
   @override
   String get aboutDataSource => 'Timetable data: opentransportdata.swiss';
@@ -943,5 +943,158 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String linkOpenFailed(String url) {
     return 'Could not open the link: $url';
+  }
+
+  @override
+  String get searchModeStops => 'Stop';
+
+  @override
+  String get searchModeJourney => 'Journey';
+
+  @override
+  String get journeyFrom => 'From';
+
+  @override
+  String get journeyTo => 'To';
+
+  @override
+  String get journeyPickFrom => 'Choose start';
+
+  @override
+  String get journeyPickTo => 'Choose destination';
+
+  @override
+  String get journeySwap => 'Swap start and destination';
+
+  @override
+  String get journeyHere => 'My location';
+
+  @override
+  String get journeyHereHint =>
+      'Only determined for this search, rounded to about 100 m';
+
+  @override
+  String get journeyFavorites => 'Favourites';
+
+  @override
+  String get journeyRecent => 'Recently searched';
+
+  @override
+  String get journeyNow => 'Now';
+
+  @override
+  String get journeyTimeTitle => 'When?';
+
+  @override
+  String get journeyDeparture => 'Departure';
+
+  @override
+  String get journeyArrival => 'Arrival';
+
+  @override
+  String get journeyToday => 'Today';
+
+  @override
+  String get journeyTomorrow => 'Tomorrow';
+
+  @override
+  String get journeyApply => 'Apply';
+
+  @override
+  String get journeyIdleTitle => 'Where to?';
+
+  @override
+  String get journeyIdleMessage =>
+      'Choose start and destination – Övi finds you the best connections.';
+
+  @override
+  String get journeySame => 'Start and destination are the same.';
+
+  @override
+  String get journeyNoneTitle => 'No connection found';
+
+  @override
+  String get journeyNoneMessage => 'Try another time or stop.';
+
+  @override
+  String get journeyLoading => 'Övi is looking for connections …';
+
+  @override
+  String get journeyLater => 'Later connections';
+
+  @override
+  String get journeyDisrupted => 'Disruption on this journey';
+
+  @override
+  String get journeyBroken => 'Part of it is cancelled';
+
+  @override
+  String get journeyDetailTitle => 'Your journey';
+
+  @override
+  String get journeySaveRoutine => 'Save as routine';
+
+  @override
+  String get journeyLocationTitle => 'Övi can’t find you';
+
+  @override
+  String get journeyLocationMessage =>
+      'Without your location, Övi needs a stop as start. You can allow access in the settings.';
+
+  @override
+  String journeyDepartAt(String time) {
+    return 'Depart $time';
+  }
+
+  @override
+  String journeyArriveAt(String time) {
+    return 'Arrive $time';
+  }
+
+  @override
+  String journeyMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String journeyHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String journeyTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes',
+      one: '1 change',
+      zero: 'direct',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journeyWalk(int minutes) {
+    return '$minutes min walk';
+  }
+
+  @override
+  String journeyDirection(String destination) {
+    return 'towards $destination';
+  }
+
+  @override
+  String journeySummary(
+    String departure,
+    String arrival,
+    String duration,
+    String transfers,
+  ) {
+    return 'Departs $departure, arrives $arrival, $duration, $transfers';
+  }
+
+  @override
+  String journeyRoutineName(String destination) {
+    return 'To $destination';
   }
 }

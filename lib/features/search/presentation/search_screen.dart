@@ -12,6 +12,7 @@ import 'package:oevi/design_system/widgets/staggered_entrance.dart';
 import 'package:oevi/features/departures/presentation/status_views.dart';
 import 'package:oevi/features/departures/presentation/transit_visuals.dart';
 import 'package:oevi/features/favorites/presentation/favorite_toggle.dart';
+import 'package:oevi/features/journeys/presentation/journey_panel.dart';
 import 'package:oevi/features/nearby/presentation/nearby_entry.dart';
 import 'package:oevi/features/stops/application/stop_providers.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
@@ -34,6 +35,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   final _controller = TextEditingController();
   Timer? _debounce;
   String _query = '';
+  bool _journey = false;
 
   @override
   void dispose() {
@@ -78,30 +80,26 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               OeviSpacing.lg,
               OeviSpacing.sm,
             ),
-            child: TextField(
-              controller: _controller,
-              onChanged: _onChanged,
-              onSubmitted: (v) {
-                _debounce?.cancel();
-                setState(() => _query = v.trim());
-              },
-              textInputAction: TextInputAction.search,
-              autocorrect: false,
-              decoration: InputDecoration(
-                hintText: l10n.searchHint,
-                prefixIcon: const Icon(Icons.search_rounded),
-                suffixIcon: _controller.text.isEmpty
-                    ? null
-                    : IconButton(
-                        tooltip: l10n.searchClear,
-                        onPressed: _clear,
-                        icon: const Icon(Icons.close_rounded),
-                      ),
-                filled: true,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(OeviRadius.pill),
-                  borderSide: BorderSide.none,
-                ),
+            child: SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<bool>(
+                segments: [
+                  ButtonSegment(
+                    value: false,
+                    label: Text(l10n.searchModeStops),
+                    icon: const Icon(Icons.place_rounded),
+                  ),
+                  ButtonSegment(
+                    value: true,
+                    label: Text(l10n.searchModeJourney),
+                    icon: const Icon(Icons.alt_route_rounded),
+                  ),
+                ],
+                selected: {_journey},
+                onSelectionChanged: (s) {
+                  FocusScope.of(context).unfocus();
+                  setState(() => _journey = s.first);
+                },
               ),
             ),
           ),
@@ -113,9 +111,47 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 message: l10n.demoBanner,
               ),
             ),
-          Expanded(
-            child: _query.isEmpty ? _recent(context) : _results(context),
-          ),
+          if (_journey)
+            const Expanded(child: JourneyPanel())
+          else ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                OeviSpacing.lg,
+                OeviSpacing.xs,
+                OeviSpacing.lg,
+                OeviSpacing.sm,
+              ),
+              child: TextField(
+                controller: _controller,
+                onChanged: _onChanged,
+                onSubmitted: (v) {
+                  _debounce?.cancel();
+                  setState(() => _query = v.trim());
+                },
+                textInputAction: TextInputAction.search,
+                autocorrect: false,
+                decoration: InputDecoration(
+                  hintText: l10n.searchHint,
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  suffixIcon: _controller.text.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: l10n.searchClear,
+                          onPressed: _clear,
+                          icon: const Icon(Icons.close_rounded),
+                        ),
+                  filled: true,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(OeviRadius.pill),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: _query.isEmpty ? _recent(context) : _results(context),
+            ),
+          ],
         ],
       ),
     );

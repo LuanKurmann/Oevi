@@ -291,7 +291,7 @@ abstract class AppLocalizations {
   /// Kurzfassung Datenschutz
   ///
   /// In de, this message translates to:
-  /// **'Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, diese Anfragen laufen über den Övi-Server bei Infomaniak in der Schweiz. Er sieht deine IP-Adresse nur kurz für das Limit je Gerät und speichert weder sie noch die Anfragen; opentransportdata.swiss und Open-Meteo sehen nur den Server. Den Standort nutzt Övi nur, wenn du «In der Nähe» öffnest und es erlaubst, und nur, solange die App offen ist. Er wird vor dem Senden auf rund 100 m gerundet und nie gespeichert. Für das Wetter der Övi-Welt fragt Övi höchstens stündlich Open-Meteo nach dem Wetter bei deiner ersten Lieblingshaltestelle, auf rund 1 km gerundet. Das lässt sich unter Darstellung ausschalten. Pendel-Routinen (Haltestelle, Richtungen, Tage, Zeitfenster) bleiben ebenfalls nur auf diesem Gerät. Damit Övi dich warnen kann, fragt die App im Hintergrund nur ab 30 Minuten vor bis zum Ende eines Zeitfensters die Abfahrten dieser Haltestelle ab, höchstens etwa alle 5 Minuten. Benachrichtigungen entstehen auf dem Gerät, es gibt keinen Push-Dienst.'**
+  /// **'Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe, Haltestellen-Kennungen sowie Start und Ziel einer Verbindung an opentransportdata.swiss übermittelt, diese Anfragen laufen über den Övi-Server bei Infomaniak in der Schweiz. Er sieht deine IP-Adresse nur kurz für das Limit je Gerät und speichert weder sie noch die Anfragen; opentransportdata.swiss und Open-Meteo sehen nur den Server. Den Standort nutzt Övi nur, wenn du «In der Nähe» öffnest oder bei einer Verbindung «Mein Standort» wählst und es erlaubst, und nur, solange die App offen ist. Er wird vor dem Senden auf rund 100 m gerundet und nie gespeichert. Für das Wetter der Övi-Welt fragt Övi höchstens stündlich Open-Meteo nach dem Wetter bei deiner ersten Lieblingshaltestelle, auf rund 1 km gerundet. Das lässt sich unter Darstellung ausschalten. Pendel-Routinen (Haltestelle, Richtungen, Tage, Zeitfenster) bleiben ebenfalls nur auf diesem Gerät. Damit Övi dich warnen kann, fragt die App im Hintergrund nur ab 30 Minuten vor bis zum Ende eines Zeitfensters die Abfahrten dieser Haltestelle ab, höchstens etwa alle 5 Minuten. Benachrichtigungen entstehen auf dem Gerät, es gibt keinen Push-Dienst.'**
   String get privacyBody;
 
   /// Hinweis auf die Datenquelle
@@ -1631,6 +1631,251 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Link konnte nicht geöffnet werden: {url}'**
   String linkOpenFailed(String url);
+
+  /// Umschalter Suchen: Haltestelle
+  ///
+  /// In de, this message translates to:
+  /// **'Haltestelle'**
+  String get searchModeStops;
+
+  /// Umschalter Suchen: Verbindung
+  ///
+  /// In de, this message translates to:
+  /// **'Verbindung'**
+  String get searchModeJourney;
+
+  /// Feld Start
+  ///
+  /// In de, this message translates to:
+  /// **'Von'**
+  String get journeyFrom;
+
+  /// Feld Ziel
+  ///
+  /// In de, this message translates to:
+  /// **'Nach'**
+  String get journeyTo;
+
+  /// Platzhalter Start
+  ///
+  /// In de, this message translates to:
+  /// **'Start wählen'**
+  String get journeyPickFrom;
+
+  /// Platzhalter Ziel
+  ///
+  /// In de, this message translates to:
+  /// **'Ziel wählen'**
+  String get journeyPickTo;
+
+  /// Knopf tauschen
+  ///
+  /// In de, this message translates to:
+  /// **'Start und Ziel tauschen'**
+  String get journeySwap;
+
+  /// Ort: eigener Standort
+  ///
+  /// In de, this message translates to:
+  /// **'Mein Standort'**
+  String get journeyHere;
+
+  /// Untertitel eigener Standort
+  ///
+  /// In de, this message translates to:
+  /// **'Wird nur für diese Suche bestimmt, auf rund 100 m gerundet'**
+  String get journeyHereHint;
+
+  /// Überschrift im Ortswähler
+  ///
+  /// In de, this message translates to:
+  /// **'Favoriten'**
+  String get journeyFavorites;
+
+  /// Überschrift im Ortswähler
+  ///
+  /// In de, this message translates to:
+  /// **'Zuletzt gesucht'**
+  String get journeyRecent;
+
+  /// Zeit: jetzt
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt'**
+  String get journeyNow;
+
+  /// Titel Zeitwahl
+  ///
+  /// In de, this message translates to:
+  /// **'Wann?'**
+  String get journeyTimeTitle;
+
+  /// Zeitwahl: Abfahrt
+  ///
+  /// In de, this message translates to:
+  /// **'Abfahrt'**
+  String get journeyDeparture;
+
+  /// Zeitwahl: Ankunft
+  ///
+  /// In de, this message translates to:
+  /// **'Ankunft'**
+  String get journeyArrival;
+
+  /// Tag heute
+  ///
+  /// In de, this message translates to:
+  /// **'Heute'**
+  String get journeyToday;
+
+  /// Tag morgen
+  ///
+  /// In de, this message translates to:
+  /// **'Morgen'**
+  String get journeyTomorrow;
+
+  /// Zeitwahl übernehmen
+  ///
+  /// In de, this message translates to:
+  /// **'Übernehmen'**
+  String get journeyApply;
+
+  /// Leerzustand Verbindung
+  ///
+  /// In de, this message translates to:
+  /// **'Wohin geht’s?'**
+  String get journeyIdleTitle;
+
+  /// Leerzustand Verbindung: Text
+  ///
+  /// In de, this message translates to:
+  /// **'Wähle Start und Ziel – Övi sucht dir die besten Verbindungen.'**
+  String get journeyIdleMessage;
+
+  /// Hinweis gleiche Orte
+  ///
+  /// In de, this message translates to:
+  /// **'Start und Ziel sind gleich.'**
+  String get journeySame;
+
+  /// Keine Treffer: Titel
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Verbindung gefunden'**
+  String get journeyNoneTitle;
+
+  /// Keine Treffer: Text
+  ///
+  /// In de, this message translates to:
+  /// **'Versuch es mit einer anderen Zeit oder Haltestelle.'**
+  String get journeyNoneMessage;
+
+  /// Laden
+  ///
+  /// In de, this message translates to:
+  /// **'Övi sucht Verbindungen …'**
+  String get journeyLoading;
+
+  /// Knopf spätere
+  ///
+  /// In de, this message translates to:
+  /// **'Spätere Verbindungen'**
+  String get journeyLater;
+
+  /// Hinweis Störung
+  ///
+  /// In de, this message translates to:
+  /// **'Störung auf dieser Verbindung'**
+  String get journeyDisrupted;
+
+  /// Hinweis Ausfall
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Teil fällt aus'**
+  String get journeyBroken;
+
+  /// Titel Detail
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Verbindung'**
+  String get journeyDetailTitle;
+
+  /// Knopf Routine
+  ///
+  /// In de, this message translates to:
+  /// **'Als Routine speichern'**
+  String get journeySaveRoutine;
+
+  /// Standort fehlt: Titel
+  ///
+  /// In de, this message translates to:
+  /// **'Övi findet dich nicht'**
+  String get journeyLocationTitle;
+
+  /// Standort fehlt: Text
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Standort braucht Övi eine Haltestelle als Start. Du kannst den Zugriff in den Einstellungen erlauben.'**
+  String get journeyLocationMessage;
+
+  /// Zeit: Abfahrt ab
+  ///
+  /// In de, this message translates to:
+  /// **'Ab {time}'**
+  String journeyDepartAt(String time);
+
+  /// Zeit: Ankunft bis
+  ///
+  /// In de, this message translates to:
+  /// **'An {time}'**
+  String journeyArriveAt(String time);
+
+  /// Dauer kurz
+  ///
+  /// In de, this message translates to:
+  /// **'{minutes} Min.'**
+  String journeyMinutes(int minutes);
+
+  /// Dauer lang
+  ///
+  /// In de, this message translates to:
+  /// **'{hours} Std. {minutes} Min.'**
+  String journeyHoursMinutes(int hours, int minutes);
+
+  /// Umstiege
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =0{direkt} =1{1 Umstieg} other{{count} Umstiege}}'**
+  String journeyTransfers(int count);
+
+  /// Fussweg
+  ///
+  /// In de, this message translates to:
+  /// **'{minutes} Min. zu Fuss'**
+  String journeyWalk(int minutes);
+
+  /// Richtung einer Fahrt
+  ///
+  /// In de, this message translates to:
+  /// **'Richtung {destination}'**
+  String journeyDirection(String destination);
+
+  /// Screenreader: Verbindung
+  ///
+  /// In de, this message translates to:
+  /// **'Ab {departure}, an {arrival}, {duration}, {transfers}'**
+  String journeySummary(
+    String departure,
+    String arrival,
+    String duration,
+    String transfers,
+  );
+
+  /// Name einer Routine aus einer Verbindung
+  ///
+  /// In de, this message translates to:
+  /// **'Nach {destination}'**
+  String journeyRoutineName(String destination);
 }
 
 class _AppLocalizationsDelegate

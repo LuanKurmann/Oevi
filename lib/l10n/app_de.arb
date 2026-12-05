@@ -134,7 +134,7 @@
   "@privacyTitle": {
     "description": "Titel Datenschutz-Seite"
   },
-  "privacyBody": "Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss übermittelt, diese Anfragen laufen über den Övi-Server bei Infomaniak in der Schweiz. Er sieht deine IP-Adresse nur kurz für das Limit je Gerät und speichert weder sie noch die Anfragen; opentransportdata.swiss und Open-Meteo sehen nur den Server. Den Standort nutzt Övi nur, wenn du «In der Nähe» öffnest und es erlaubst, und nur, solange die App offen ist. Er wird vor dem Senden auf rund 100 m gerundet und nie gespeichert. Für das Wetter der Övi-Welt fragt Övi höchstens stündlich Open-Meteo nach dem Wetter bei deiner ersten Lieblingshaltestelle, auf rund 1 km gerundet. Das lässt sich unter Darstellung ausschalten. Pendel-Routinen (Haltestelle, Richtungen, Tage, Zeitfenster) bleiben ebenfalls nur auf diesem Gerät. Damit Övi dich warnen kann, fragt die App im Hintergrund nur ab 30 Minuten vor bis zum Ende eines Zeitfensters die Abfahrten dieser Haltestelle ab, höchstens etwa alle 5 Minuten. Benachrichtigungen entstehen auf dem Gerät, es gibt keinen Push-Dienst.",
+  "privacyBody": "Övi braucht kein Konto und sammelt keine Nutzungsdaten. Favoriten, Suchverlauf, Einstellungen und zwischengespeicherte Abfahrten bleiben nur auf diesem Gerät. Für Fahrplanabfragen werden Suchbegriffe, Haltestellen-Kennungen sowie Start und Ziel einer Verbindung an opentransportdata.swiss übermittelt, diese Anfragen laufen über den Övi-Server bei Infomaniak in der Schweiz. Er sieht deine IP-Adresse nur kurz für das Limit je Gerät und speichert weder sie noch die Anfragen; opentransportdata.swiss und Open-Meteo sehen nur den Server. Den Standort nutzt Övi nur, wenn du «In der Nähe» öffnest oder bei einer Verbindung «Mein Standort» wählst und es erlaubst, und nur, solange die App offen ist. Er wird vor dem Senden auf rund 100 m gerundet und nie gespeichert. Für das Wetter der Övi-Welt fragt Övi höchstens stündlich Open-Meteo nach dem Wetter bei deiner ersten Lieblingshaltestelle, auf rund 1 km gerundet. Das lässt sich unter Darstellung ausschalten. Pendel-Routinen (Haltestelle, Richtungen, Tage, Zeitfenster) bleiben ebenfalls nur auf diesem Gerät. Damit Övi dich warnen kann, fragt die App im Hintergrund nur ab 30 Minuten vor bis zum Ende eines Zeitfensters die Abfahrten dieser Haltestelle ab, höchstens etwa alle 5 Minuten. Benachrichtigungen entstehen auf dem Gerät, es gibt keinen Push-Dienst.",
   "@privacyBody": {
     "description": "Kurzfassung Datenschutz"
   },
@@ -1325,6 +1325,223 @@
     "description": "Hinweis, wenn kein Browser/Mailprogramm den Link öffnet",
     "placeholders": {
       "url": {
+        "type": "String"
+      }
+    }
+  },
+  "searchModeStops": "Haltestelle",
+  "@searchModeStops": {
+    "description": "Umschalter Suchen: Haltestelle"
+  },
+  "searchModeJourney": "Verbindung",
+  "@searchModeJourney": {
+    "description": "Umschalter Suchen: Verbindung"
+  },
+  "journeyFrom": "Von",
+  "@journeyFrom": {
+    "description": "Feld Start"
+  },
+  "journeyTo": "Nach",
+  "@journeyTo": {
+    "description": "Feld Ziel"
+  },
+  "journeyPickFrom": "Start wählen",
+  "@journeyPickFrom": {
+    "description": "Platzhalter Start"
+  },
+  "journeyPickTo": "Ziel wählen",
+  "@journeyPickTo": {
+    "description": "Platzhalter Ziel"
+  },
+  "journeySwap": "Start und Ziel tauschen",
+  "@journeySwap": {
+    "description": "Knopf tauschen"
+  },
+  "journeyHere": "Mein Standort",
+  "@journeyHere": {
+    "description": "Ort: eigener Standort"
+  },
+  "journeyHereHint": "Wird nur für diese Suche bestimmt, auf rund 100 m gerundet",
+  "@journeyHereHint": {
+    "description": "Untertitel eigener Standort"
+  },
+  "journeyFavorites": "Favoriten",
+  "@journeyFavorites": {
+    "description": "Überschrift im Ortswähler"
+  },
+  "journeyRecent": "Zuletzt gesucht",
+  "@journeyRecent": {
+    "description": "Überschrift im Ortswähler"
+  },
+  "journeyNow": "Jetzt",
+  "@journeyNow": {
+    "description": "Zeit: jetzt"
+  },
+  "journeyTimeTitle": "Wann?",
+  "@journeyTimeTitle": {
+    "description": "Titel Zeitwahl"
+  },
+  "journeyDeparture": "Abfahrt",
+  "@journeyDeparture": {
+    "description": "Zeitwahl: Abfahrt"
+  },
+  "journeyArrival": "Ankunft",
+  "@journeyArrival": {
+    "description": "Zeitwahl: Ankunft"
+  },
+  "journeyToday": "Heute",
+  "@journeyToday": {
+    "description": "Tag heute"
+  },
+  "journeyTomorrow": "Morgen",
+  "@journeyTomorrow": {
+    "description": "Tag morgen"
+  },
+  "journeyApply": "Übernehmen",
+  "@journeyApply": {
+    "description": "Zeitwahl übernehmen"
+  },
+  "journeyIdleTitle": "Wohin geht’s?",
+  "@journeyIdleTitle": {
+    "description": "Leerzustand Verbindung"
+  },
+  "journeyIdleMessage": "Wähle Start und Ziel – Övi sucht dir die besten Verbindungen.",
+  "@journeyIdleMessage": {
+    "description": "Leerzustand Verbindung: Text"
+  },
+  "journeySame": "Start und Ziel sind gleich.",
+  "@journeySame": {
+    "description": "Hinweis gleiche Orte"
+  },
+  "journeyNoneTitle": "Keine Verbindung gefunden",
+  "@journeyNoneTitle": {
+    "description": "Keine Treffer: Titel"
+  },
+  "journeyNoneMessage": "Versuch es mit einer anderen Zeit oder Haltestelle.",
+  "@journeyNoneMessage": {
+    "description": "Keine Treffer: Text"
+  },
+  "journeyLoading": "Övi sucht Verbindungen …",
+  "@journeyLoading": {
+    "description": "Laden"
+  },
+  "journeyLater": "Spätere Verbindungen",
+  "@journeyLater": {
+    "description": "Knopf spätere"
+  },
+  "journeyDisrupted": "Störung auf dieser Verbindung",
+  "@journeyDisrupted": {
+    "description": "Hinweis Störung"
+  },
+  "journeyBroken": "Ein Teil fällt aus",
+  "@journeyBroken": {
+    "description": "Hinweis Ausfall"
+  },
+  "journeyDetailTitle": "Deine Verbindung",
+  "@journeyDetailTitle": {
+    "description": "Titel Detail"
+  },
+  "journeySaveRoutine": "Als Routine speichern",
+  "@journeySaveRoutine": {
+    "description": "Knopf Routine"
+  },
+  "journeyLocationTitle": "Övi findet dich nicht",
+  "@journeyLocationTitle": {
+    "description": "Standort fehlt: Titel"
+  },
+  "journeyLocationMessage": "Ohne Standort braucht Övi eine Haltestelle als Start. Du kannst den Zugriff in den Einstellungen erlauben.",
+  "@journeyLocationMessage": {
+    "description": "Standort fehlt: Text"
+  },
+  "journeyDepartAt": "Ab {time}",
+  "@journeyDepartAt": {
+    "description": "Zeit: Abfahrt ab",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyArriveAt": "An {time}",
+  "@journeyArriveAt": {
+    "description": "Zeit: Ankunft bis",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyMinutes": "{minutes} Min.",
+  "@journeyMinutes": {
+    "description": "Dauer kurz",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyHoursMinutes": "{hours} Std. {minutes} Min.",
+  "@journeyHoursMinutes": {
+    "description": "Dauer lang",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyTransfers": "{count, plural, =0{direkt} =1{1 Umstieg} other{{count} Umstiege}}",
+  "@journeyTransfers": {
+    "description": "Umstiege",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyWalk": "{minutes} Min. zu Fuss",
+  "@journeyWalk": {
+    "description": "Fussweg",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyDirection": "Richtung {destination}",
+  "@journeyDirection": {
+    "description": "Richtung einer Fahrt",
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "journeySummary": "Ab {departure}, an {arrival}, {duration}, {transfers}",
+  "@journeySummary": {
+    "description": "Screenreader: Verbindung",
+    "placeholders": {
+      "departure": {
+        "type": "String"
+      },
+      "arrival": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      },
+      "transfers": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyRoutineName": "Nach {destination}",
+  "@journeyRoutineName": {
+    "description": "Name einer Routine aus einer Verbindung",
+    "placeholders": {
+      "destination": {
         "type": "String"
       }
     }

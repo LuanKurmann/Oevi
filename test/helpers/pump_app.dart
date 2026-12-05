@@ -8,6 +8,8 @@ import 'package:oevi/app/app.dart';
 import 'package:oevi/core/links/legal_links.dart';
 import 'package:oevi/core/providers.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
+import 'package:oevi/features/journeys/application/journey_providers.dart';
+import 'package:oevi/features/journeys/data/demo_journey_planner.dart';
 import 'package:oevi/features/onboarding/application/onboarding_controller.dart';
 import 'package:oevi/features/routines/application/routine_providers.dart';
 import 'package:oevi/features/routines/domain/routine_ports.dart';
@@ -81,6 +83,13 @@ Future<ProviderContainer> pumpOeviApp(
       linkOpenerProvider.overrideWithValue(openLink ?? (_) async => true),
       // Demo-Fahrplan ohne künstliche Wartezeit (ausser der Test setzt
       // einen eigenen Fahrplan).
+      if (overrides.isEmpty)
+        journeyPlannerProvider.overrideWithValue(
+          DemoJourneyPlanner(
+            clock: () => now ?? fixedNow,
+            latency: Duration.zero,
+          ),
+        ),
       if (overrides.isEmpty)
         transitGatewayProvider.overrideWithValue(
           DemoTransitGateway(

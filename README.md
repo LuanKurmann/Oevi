@@ -8,7 +8,7 @@
 - 🔔 Lokale Hinweise für deine Pendel-Routinen
 - 🔒 Kein Konto, kein Tracking, keine Werbung
 
-> Status: MVP komplett (Phasen 0–4): Abfahrten mit Richtungsfilter, Övi-Welt mit echtem Wetter, In der Nähe, Störungen, Pendel-Routinen mit Benachrichtigungen, drei Startbildschirm-Widgets, Onboarding und eigener Server. Als Nächstes: Release-Vorbereitung. Details stehen in [docs/KONZEPT.md](docs/KONZEPT.md), das Design in [design/](design/README.md) (animierte Vorschau: `design/preview.html`).
+> Status: MVP komplett (Phasen 0–4): Abfahrten mit Richtungsfilter, Övi-Welt mit echtem Wetter, In der Nähe, Störungen, Pendel-Routinen mit Benachrichtigungen, drei Startbildschirm-Widgets, Onboarding, eigener Server, Verbindungssuche A → B, App-Icon sowie Datenschutzerklärung und Impressum (oevi.kurmann.dev/datenschutz). Als Nächstes: Release-Vorbereitung. Details stehen in [docs/KONZEPT.md](docs/KONZEPT.md), das Design in [design/](design/README.md) (animierte Vorschau: `design/preview.html`).
 
 Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss), Wetter von [Open-Meteo](https://open-meteo.com). Beide laufen über den kleinen [Övi-Server](server/README.md) (Docker, Dokploy), damit kein Schlüssel in der App steckt.
 Övi ist keine offizielle App eines Transportunternehmens.

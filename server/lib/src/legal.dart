@@ -50,7 +50,7 @@ LegalPage privacyPage(String lang) => switch (lang) {
       (
         'Horaire',
         [
-          'Pour les départs et la recherche d’arrêts, les termes recherchés et identifiants d’arrêts sont transmis à opentransportdata.swiss (Plateforme open data de la mobilité suisse). Ce service ne voit que le serveur Övi, pas ton appareil.',
+          'Pour les départs, la recherche d’arrêts et les itinéraires, les termes recherchés, identifiants d’arrêts ainsi que départ et destination sont transmis à opentransportdata.swiss (Plateforme open data de la mobilité suisse). Ce service ne voit que le serveur Övi, pas ton appareil.',
         ],
       ),
       (
@@ -102,7 +102,7 @@ LegalPage privacyPage(String lang) => switch (lang) {
       (
         'Orario',
         [
-          'Per partenze e ricerca di fermate, i termini di ricerca e gli identificativi delle fermate vengono trasmessi a opentransportdata.swiss (piattaforma open data per la mobilità in Svizzera). Il servizio vede solo il server Övi, non il tuo dispositivo.',
+          'Per partenze, ricerca di fermate e collegamenti, i termini di ricerca, gli identificativi delle fermate e partenza e destinazione vengono trasmessi a opentransportdata.swiss (piattaforma open data per la mobilità in Svizzera). Il servizio vede solo il server Övi, non il tuo dispositivo.',
         ],
       ),
       (
@@ -154,7 +154,7 @@ LegalPage privacyPage(String lang) => switch (lang) {
       (
         'Timetable',
         [
-          'For departures and stop search, search terms and stop identifiers are sent to opentransportdata.swiss (Open Data Platform Mobility Switzerland). That service only sees the Övi server, not your device.',
+          'For departures, stop search and journeys, search terms, stop identifiers and the start and destination are sent to opentransportdata.swiss (Open Data Platform Mobility Switzerland). That service only sees the Övi server, not your device.',
         ],
       ),
       (
@@ -206,7 +206,7 @@ LegalPage privacyPage(String lang) => switch (lang) {
       (
         'Fahrplan',
         [
-          'Für Abfahrten und Haltestellensuche werden Suchbegriffe und Haltestellen-Kennungen an opentransportdata.swiss (Open-Data-Plattform Mobilität Schweiz) übermittelt. Dieser Dienst sieht nur den Övi-Server, nicht dein Gerät.',
+          'Für Abfahrten, Haltestellensuche und Verbindungen werden Suchbegriffe, Haltestellen-Kennungen sowie Start und Ziel an opentransportdata.swiss (Open-Data-Plattform Mobilität Schweiz) übermittelt. Dieser Dienst sieht nur den Övi-Server, nicht dein Gerät.',
         ],
       ),
       (
