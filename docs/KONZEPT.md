@@ -40,8 +40,8 @@ ein Blick aufs Widget, und du weisst Bescheid.
 | Framework | Flutter (Dart), Homescreen-Widgets nativ (SwiftUI/WidgetKit, Kotlin/`RemoteViews`, siehe ADR 0010) |
 | Architektur | Feature-First Clean Architecture mit Riverpod |
 | Datenquelle | [opentransportdata.swiss](https://opentransportdata.swiss) (OJP 2.0 für Haltestellen/Abfahrten, SIRI-SX für Störungen) |
-| Backend | Zum Start keines. Architektur vorbereitet für einen späteren Mini-Proxy bzw. ein Backend |
-| API-Key | Zum Start obfuskiert in der App, später über einen Proxy (z. B. Cloudflare Worker) |
+| Backend | Kleiner Övi-Server als Proxy (Dart, Docker, Dokploy auf einem VPS in der Schweiz), siehe ADR 0012 |
+| API-Key | Nur auf dem Övi-Server, nicht in der App (ADR 0012) |
 | Benachrichtigungen | Lokal, auf Basis von Pendel-Routinen (Zeitfenster) |
 | Sprachen | DE, FR, IT, EN |
 | Design | Modern, verspielt & lebendig: Swiss-Pastell-Illustrationen, Maskottchen „Övi“, animierte Szenen (Tageszeit, Wetter, Saison), animierte Piktogramme, Haptik statt Ton |

@@ -112,6 +112,35 @@ jobs:
           docker run --rm -v "$PWD:/src" ghcr.io/google/osv-scanner:latest
           scan source --lockfile /src/pubspec.lock
 
+  server:
+    name: Övi-Server
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.14.0"
+      - name: Abhängigkeiten
+        run: dart pub get
+      - name: Formatierung und Analyse
+        run: |
+          dart format --output=none --set-exit-if-changed .
+          dart analyze --fatal-infos
+      - name: Tests mit Abdeckung (ohne Netz)
+        run: dart run coverage:test_with_coverage
+      - name: Coverage-Gate Server
+        run: dart run ../tool/coverage_gate.dart coverage/lcov.info 95
+      - name: Docker-Image bauen und starten
+        run: |
+          docker build -t oevi-server .
+          docker run -d --name oevi -e OJP_API_KEY=ci-dummy -p 8080:8080 oevi-server
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8080/healthz && break; sleep 1; done
+          curl -fs http://127.0.0.1:8080/healthz
+
   android:
     name: Android-APK
     needs: quality
@@ -129,11 +158,15 @@ jobs:
           channel: stable
           cache: true
       - name: APK bauen
-        # Mit Secret OJP_API_KEY echte Fahrplandaten, sonst Demo-Fahrplan.
+        # Mit Variable OEVI_SERVER über den Övi-Server (ohne Schlüssel im
+        # APK), sonst mit Secret OJP_API_KEY direkt, sonst Demo-Fahrplan.
         env:
+          OEVI_SERVER: ${{ vars.OEVI_SERVER }}
           OJP_API_KEY: ${{ secrets.OJP_API_KEY }}
         run: |
-          if [ -n "$OJP_API_KEY" ]; then
+          if [ -n "$OEVI_SERVER" ]; then
+            flutter build apk --release --dart-define=OEVI_SERVER="$OEVI_SERVER"
+          elif [ -n "$OJP_API_KEY" ]; then
             flutter build apk --release --dart-define=OJP_API_KEY="$OJP_API_KEY"
           else
             flutter build apk --release

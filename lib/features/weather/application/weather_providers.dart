@@ -13,7 +13,12 @@ import 'package:oevi/features/weather/domain/weather_source.dart';
 final weatherSourceProvider = Provider<WeatherSource>((ref) {
   final client = http.Client();
   ref.onDispose(client.close);
-  return OpenMeteoWeatherSource(client);
+  // Über den Övi-Server, falls gebaut mit OEVI_SERVER: Open-Meteo sieht
+  // dann nicht die IP-Adressen der Geräte.
+  return OpenMeteoWeatherSource(
+    client,
+    endpoint: ref.watch(appConfigProvider).weatherEndpoint,
+  );
 });
 
 final weatherCacheProvider = Provider<WeatherCache>(

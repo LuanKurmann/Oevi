@@ -1,0 +1,22 @@
+# Für Dokploy („Docker Compose“) oder lokal: `docker compose up --build`.
+# Werte kommen aus der Umgebung bzw. aus Dokploy (Environment).
+services:
+  oevi-server:
+    build: .
+    restart: unless-stopped
+    environment:
+      OJP_API_KEY: ${OJP_API_KEY:?OJP_API_KEY fehlt}
+      STATS_TOKEN: ${STATS_TOKEN:-}
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+      UPSTREAM_PER_MINUTE: ${UPSTREAM_PER_MINUTE:-45}
+      UPSTREAM_PER_DAY: ${UPSTREAM_PER_DAY:-19000}
+      CLIENT_PER_MINUTE: ${CLIENT_PER_MINUTE:-60}
+    expose:
+      - "8080"
+    # Keine Logs mit Personenbezug: der Server schreibt nur Start/Stopp
+    # und Fehlerarten. Trotzdem klein halten.
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "3"

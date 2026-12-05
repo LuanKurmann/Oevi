@@ -1,4 +1,5 @@
 {
   "OJP_API_KEY": "hier-deinen-key-von-opentransportdata.swiss-eintragen",
-  "OJP_ENDPOINT": ""
+  "OJP_ENDPOINT": "",
+  "OEVI_SERVER": ""
 }

@@ -10,7 +10,7 @@
 
 > Status: Phase 0 (Fundament) abgeschlossen: App-Gerüst mit Theme, Einstellungen und Övi-Welt, OJP-Client, CI. Details stehen in [docs/KONZEPT.md](docs/KONZEPT.md), das Design in [design/](design/README.md) (animierte Vorschau: `design/preview.html`).
 
-Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss).
+Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss), Wetter von [Open-Meteo](https://open-meteo.com). Beide laufen über den kleinen [Övi-Server](server/README.md) (Docker, Dokploy), damit kein Schlüssel in der App steckt.
 Övi ist keine offizielle App eines Transportunternehmens.
 
 ## Screenshots

@@ -18,9 +18,14 @@ Den API-Key gibt es kostenlos bei [opentransportdata.swiss](https://api-manager.
 Ohne Key läuft die App mit einem **Demo-Fahrplan**: erfundene, aber
 plausible Haltestellen und Abfahrten (mit Verspätungen, Ausfällen,
 Gleisänderungen; nachts fährt nichts). Ein Hinweis in Suche und Tafel macht
-das sichtbar. In GitHub Actions wird das APK mit dem Repository-Secret
-`OJP_API_KEY` gebaut, falls es gesetzt ist. Achtung: Wer das APK-Artefakt
-herunterladen kann, kann den Key daraus auslesen.
+das sichtbar.
+
+Für Veröffentlichungen läuft alles über den **Övi-Server**
+(`server/`, ADR 0012): `flutter build apk --release
+--dart-define=OEVI_SERVER=https://oevi.kurmann.dev` – dann steckt kein Key
+im APK. In GitHub Actions wird das APK mit der Repository-Variable
+`OEVI_SERVER` gebaut, sonst mit dem Secret `OJP_API_KEY` (Achtung: dann
+lässt sich der Key aus dem APK-Artefakt auslesen).
 
 ## Projektaufbau
 
@@ -124,6 +129,16 @@ Routinen (ADR 0011) liegen unter `lib/features/routines/`. Die Prüfung
 Zum Ausprobieren auf einem Gerät: eine Routine anlegen, deren Zeitfenster
 gerade läuft, die App schliessen und einige Minuten warten. Android und iOS
 bestimmen selbst, wann die Prüfung genau läuft.
+
+## Övi-Server
+
+Proxy für Fahrplan und Wetter mit Zwischenspeicher, Limits und
+Monitoring. Einrichtung in Dokploy, alle Einstellungen und Tests:
+[server/README.md](../server/README.md).
+
+```sh
+cd server && dart test     # ohne Netz
+```
 
 ## Echte Fahrplandaten prüfen
 

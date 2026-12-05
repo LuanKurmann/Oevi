@@ -1,0 +1,18 @@
+name: oevi_server
+description: Övi-Server – Proxy für Fahrplan (opentransportdata.swiss) und Wetter (Open-Meteo) mit Zwischenspeicher, Limits und Monitoring.
+version: 0.1.0
+publish_to: none
+
+# Bewusst nicht im Workspace der App: Docker baut den Server ohne Flutter.
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  http: ^1.6.0
+  shelf: ^1.4.2
+  xml: ">=6.5.0 <8.0.0"
+
+dev_dependencies:
+  coverage: ^1.16.2
+  test: ^1.30.0
+  very_good_analysis: ^11.1.0

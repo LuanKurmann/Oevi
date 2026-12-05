@@ -25,14 +25,16 @@ bei den Abfahrtsabfragen an den eigenen Haltestellen mitkommen
   Aktualisierungsrhythmus, Datenschutz (nur Regionen/Linien senden, nie
   Standort).
 
-## Key-Schutz und Kontingent (vor dem Release)
+## Övi-Server (nach ADR 0012)
 
-Gratis-Key: 50 Abfragen pro Minute, 20 000 pro Tag – für **alle**
-Installationen zusammen, weil der Key im APK steckt (und auslesbar ist).
-Schon wenige Dutzend gleichzeitig offene Tafeln (Aktualisierung alle 30 s)
-reichen für das Minutenlimit. Vor einer öffentlichen Verteilung: Mini-Proxy
-(Roadmap v1.x) mit eigenem Key, Caching je Haltestelle (z. B. 20 s) und
-Drosselung; die App spricht dann nur den Proxy an (`OJP_ENDPOINT`).
+- Eigenen API-Schlüssel für den Server anlegen und bei
+  opentransportdata.swiss ein höheres Kontingent anfragen; den
+  Entwicklungsschlüssel danach nur noch lokal nutzen.
+- Nach dem ersten Deployment: Trefferquote unter `/stats` beobachten,
+  `CACHE_DEPARTURES_SECONDS` und Limits anpassen.
+- Bei mehreren Instanzen: gemeinsamer Zwischenspeicher (Redis).
+- Optional: App-Bestätigung (Play Integrity, App Attest), falls Missbrauch
+  auftritt.
 
 ## Widgets (nach ADR 0010)
 
