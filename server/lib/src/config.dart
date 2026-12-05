@@ -19,8 +19,7 @@ final class ServerConfig {
     this.alertWebhook,
     this.alertDailyPercent = 80,
     this.trustProxy = true,
-    this.siriSxApiKey = '',
-    this.siriSxUrls = const [],
+    this.siriSxFeeds = const [],
     this.siriSxInterval = const Duration(minutes: 5),
   });
 
@@ -76,10 +75,15 @@ final class ServerConfig {
       alertDailyPercent: number('ALERT_DAILY_PERCENT', 80),
       trustProxy: text('TRUST_PROXY') != 'false',
       // Gleicher Schlüssel wie OJP, wenn beide Produkte daran hängen.
-      siriSxApiKey: text('SIRI_SX_API_KEY') ?? key,
-      siriSxUrls: [
-        for (final u in (text('SIRI_SX_URLS') ?? defaultSiriSxUrl).split(','))
-          if (u.trim().isNotEmpty) Uri.parse(u.trim()),
+      // Jeder Feed hat im API-Manager einen eigenen Token; ohne Token
+      // bleibt der Feed aus.
+      siriSxFeeds: [
+        for (final (url, keyName, fallback) in [
+          ('SIRI_SX_UNPLANNED_URL', 'SIRI_SX_UNPLANNED_API_KEY', unplannedUrl),
+          ('SIRI_SX_PLANNED_URL', 'SIRI_SX_PLANNED_API_KEY', plannedUrl),
+        ])
+          if (text(keyName) case final k?)
+            (url: Uri.parse(text(url) ?? fallback), key: k),
       ],
       siriSxInterval: seconds(
         'SIRI_SX_INTERVAL_SECONDS',
@@ -88,8 +92,9 @@ final class ServerConfig {
     );
   }
 
-  static const defaultSiriSxUrl =
-      'https://api.opentransportdata.swiss/la/siri-sx-unplanned,'
+  static const unplannedUrl =
+      'https://api.opentransportdata.swiss/la/siri-sx-unplanned';
+  static const plannedUrl =
       'https://api.opentransportdata.swiss/la/siri-sx-planned';
 
   static const defaultOjpEndpoint = 'https://api.opentransportdata.swiss/ojp20';
@@ -134,12 +139,12 @@ final class ServerConfig {
   /// Hinter Traefik (Dokploy): Client-Adresse aus `X-Forwarded-For`.
   final bool trustProxy;
 
-  /// Eigener Schlüssel für den SIRI-SX-Feed (leer = aus).
-  final String siriSxApiKey;
-
-  /// Feed-Adressen (geplant und ungeplant, durch Komma getrennt).
-  final List<Uri> siriSxUrls;
+  /// SIRI-SX-Feeds (ungeplant, geplant) mit je eigenem Token.
+  final List<SiriSxSource> siriSxFeeds;
 
   /// Wie oft der Feed geholt wird.
   final Duration siriSxInterval;
 }
+
+/// Ein SIRI-SX-Feed mit seinem Token.
+typedef SiriSxSource = ({Uri url, String key});

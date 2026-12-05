@@ -111,8 +111,7 @@ final class OeviServer {
     _clients = ClientLimiter(config.clientPerMinute);
     _cache = ResponseCache(maxEntries: config.maxCacheEntries);
     siriSx = SiriSxFeed(
-      urls: config.siriSxUrls,
-      apiKey: config.siriSxApiKey,
+      feeds: config.siriSxFeeds,
       client: client,
       metrics: metrics,
       interval: config.siriSxInterval,
@@ -126,7 +125,7 @@ final class OeviServer {
   late final Metrics metrics;
   late final Alerts alerts;
 
-  /// Störungen schweizweit (nur mit `SIRI_SX_API_KEY`).
+  /// Störungen schweizweit (nur mit SIRI-SX-Tokens).
   late final SiriSxFeed siriSx;
   late final SlidingWindow _perMinute;
   late final DailyBudget _perDay;

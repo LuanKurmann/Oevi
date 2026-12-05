@@ -105,8 +105,9 @@ laut opentransportdata.swiss), die Trefferquote des Zwischenspeichers
 | `CLIENT_PER_MINUTE` | `60` | Anfragen/min je Gerät |
 | `CACHE_DEPARTURES_SECONDS` | `20` | Abfahrten frisch halten |
 | `CACHE_LOCATIONS_SECONDS` | `3600` | Haltestellensuche |
-| `SIRI_SX_API_KEY` | `OJP_API_KEY` | Schlüssel für SIRI-SX; nur nötig, wenn er sich vom OJP-Schlüssel unterscheidet |
-| `SIRI_SX_URLS` | `…/la/siri-sx-unplanned,…/la/siri-sx-planned` | Feed-Adressen, durch Komma getrennt (Kontingent je Feed: 2/min, 3000/Tag) |
+| `SIRI_SX_UNPLANNED_API_KEY` | leer (aus) | Token des Produkts SIRI-SX-UNPLANNED (eigener Token im API-Manager) |
+| `SIRI_SX_PLANNED_API_KEY` | leer (aus) | Token des Produkts für geplante Ereignisse |
+| `SIRI_SX_UNPLANNED_URL`, `SIRI_SX_PLANNED_URL` | `…/la/siri-sx-unplanned`, `…/la/siri-sx-planned` | Nur ändern, wenn der API-Manager eine andere URL zeigt (Kontingent je Feed: 2/min, 3000/Tag) |
 | `SIRI_SX_INTERVAL_SECONDS` | `300` | Wie oft der Feed geholt wird |
 | `CACHE_TRIPS_SECONDS` | `60` | Verbindungen (Zeit auf die Minute genau im Schlüssel) |
 | `CACHE_WEATHER_SECONDS` | `900` | Wetter |

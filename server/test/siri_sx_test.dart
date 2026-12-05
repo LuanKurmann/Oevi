@@ -61,11 +61,13 @@ void main() {
     late List<http.Request> calls;
     late http.Response Function(http.Request) answer;
 
-    SiriSxFeed feed({String key = 'k', List<Uri>? urls}) => SiriSxFeed(
-      urls:
-          urls ??
-          [Uri.parse('https://sx.test/a'), Uri.parse('https://sx.test/b')],
-      apiKey: key,
+    SiriSxFeed feed({bool off = false}) => SiriSxFeed(
+      feeds: off
+          ? const []
+          : [
+              (url: Uri.parse('https://sx.test/a'), key: 'k'),
+              (url: Uri.parse('https://sx.test/b'), key: 'k2'),
+            ],
       client: MockClient((r) async {
         calls.add(r);
         return answer(r);
@@ -83,7 +85,7 @@ void main() {
     });
 
     test('ohne Schlüssel: nichts', () async {
-      final f = feed(key: '')..start();
+      final f = feed(off: true)..start();
       await f.refresh();
       expect(calls, isEmpty);
       expect(f.query(lines: {}, stops: {}, lang: 'de')['available'], isFalse);
@@ -95,6 +97,7 @@ void main() {
       await f.refresh();
       expect(calls, hasLength(2));
       expect(calls.first.headers['Authorization'], 'Bearer k');
+      expect(calls.last.headers['Authorization'], 'Bearer k2');
       expect(f.situations, hasLength(2));
       expect(f.updatedAt, now);
 
@@ -145,8 +148,9 @@ void main() {
     OeviServer make({String key = ''}) => OeviServer(
       config: ServerConfig(
         ojpApiKey: 'x',
-        siriSxApiKey: key,
-        siriSxUrls: [Uri.parse('https://sx.test/a')],
+        siriSxFeeds: [
+          if (key.isNotEmpty) (url: Uri.parse('https://sx.test/a'), key: key),
+        ],
         clientPerMinute: 2,
       ),
       client: MockClient(
@@ -187,21 +191,26 @@ void main() {
     test('Konfiguration aus der Umgebung', () {
       final c = ServerConfig.fromEnvironment({
         'OJP_API_KEY': 'x',
-        'SIRI_SX_API_KEY': 'y',
-        'SIRI_SX_URLS': 'https://a.test/x, https://b.test/y,',
+        'SIRI_SX_UNPLANNED_API_KEY': 'u',
+        'SIRI_SX_PLANNED_API_KEY': 'p',
+        'SIRI_SX_PLANNED_URL': 'https://b.test/y',
         'SIRI_SX_INTERVAL_SECONDS': '300',
       });
-      expect(c.siriSxApiKey, 'y');
-      expect(c.siriSxUrls.map((u) => u.host), ['a.test', 'b.test']);
-      expect(c.siriSxInterval, const Duration(minutes: 5));
-      final d = ServerConfig.fromEnvironment({'OJP_API_KEY': 'x'});
-      // Ohne eigenen Schlüssel: derselbe wie für OJP.
-      expect(d.siriSxApiKey, 'x');
-      expect(d.siriSxInterval, const Duration(minutes: 5));
-      expect(d.siriSxUrls.map((u) => u.path), [
-        '/la/siri-sx-unplanned',
-        '/la/siri-sx-planned',
+      expect(c.siriSxFeeds.map((f) => (f.url.toString(), f.key)), [
+        (ServerConfig.unplannedUrl, 'u'),
+        ('https://b.test/y', 'p'),
       ]);
+      expect(c.siriSxInterval, const Duration(minutes: 5));
+      final only = ServerConfig.fromEnvironment({
+        'OJP_API_KEY': 'x',
+        'SIRI_SX_UNPLANNED_API_KEY': 'u',
+      });
+      expect(only.siriSxFeeds.single.url.path, '/la/siri-sx-unplanned');
+      // Ohne Token kein Feed, auch nicht mit dem OJP-Schlüssel.
+      expect(
+        ServerConfig.fromEnvironment({'OJP_API_KEY': 'x'}).siriSxFeeds,
+        isEmpty,
+      );
     });
   });
 }

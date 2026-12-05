@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:oevi_server/src/config.dart';
 import 'package:oevi_server/src/metrics.dart';
 import 'package:xml/xml.dart';
 
@@ -166,19 +167,17 @@ SxSituation? _situation(XmlElement el) {
 
 /// Holt den SIRI-SX-Feed regelmässig (eine Anfrage je URL und Intervall,
 /// unabhängig von der Zahl der Geräte) und hält die Meldungen im Speicher.
-/// Ohne Schlüssel bleibt alles aus.
+/// Ohne Feeds (Tokens) bleibt alles aus.
 final class SiriSxFeed {
   new({
-    required this.urls,
-    required this.apiKey,
+    required this.feeds,
     required this._client,
     required this._metrics,
     this.interval = const Duration(minutes: 5),
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
-  final List<Uri> urls;
-  final String apiKey;
+  final List<SiriSxSource> feeds;
   final Duration interval;
   final http.Client _client;
   final Metrics _metrics;
@@ -192,7 +191,7 @@ final class SiriSxFeed {
   /// lesbar), für die Fehlersuche ohne Zugang zu den Logs.
   final Map<String, int> lastStatus = {};
 
-  bool get configured => apiKey.isNotEmpty && urls.isNotEmpty;
+  bool get configured => feeds.isNotEmpty;
 
   List<SxSituation> get situations => _situations;
 
@@ -215,13 +214,13 @@ final class SiriSxFeed {
     if (!configured) return;
     final merged = <String, SxSituation>{};
     var ok = 0;
-    for (final url in urls) {
+    for (final (:url, :key) in feeds) {
       try {
         final r = await _client
             .get(
               url,
               headers: {
-                'Authorization': 'Bearer $apiKey',
+                'Authorization': 'Bearer $key',
                 'User-Agent': 'Oevi-Server',
               },
             )
