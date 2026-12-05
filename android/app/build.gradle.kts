@@ -57,6 +57,7 @@ flutter {
     source = "../.."
 }
 
+// Hinweis: Die Dateinamen gelten für Java 21 (wie in der CI).
 // Robolectric lädt seine Android-Laufzeit sonst während der Tests selbst
 // aus Maven Central (ohne Wiederholung; in der CI scheiterte das). So
 // lädt Gradle sie wie jede Abhängigkeit, und Robolectric läuft offline.
@@ -70,6 +71,10 @@ tasks.withType<Test>().configureEach {
     dependsOn(copyRobolectricRuntime)
     systemProperty("robolectric.offline", "true")
     systemProperty("robolectric.dependency.dir", robolectricJars.get().asFile.absolutePath)
+    // Vollständige Fehlermeldungen im CI-Log.
+    testLogging {
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
 }
 
 dependencies {
