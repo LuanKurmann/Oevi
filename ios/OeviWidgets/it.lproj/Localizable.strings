@@ -9,3 +9,16 @@
 "widget_configure_title" = "Quale fermata deve mostrare il widget?";
 "widget_favorite" = "Fermata preferita";
 "widget_routine %@" = "%@ (tragitto)";
+"widget_commute_name" = "Övi – Tragitti";
+"widget_commute_description" = "Il tuo tragitto in corso con semaforo e conto alla rovescia";
+"widget_light_green" = "Tutto puntuale";
+"widget_light_yellow" = "Ritardo o modifica";
+"widget_light_red" = "Soppressione o perturbazione";
+"widget_light_unknown" = "Nessuna partenza corrispondente";
+"widget_commute_until %@" = "fino alle %@";
+"widget_commute_next %@ %@" = "Prossimo tragitto: %@ %@";
+"widget_commute_none" = "Crea un tragitto abituale in Övi.";
+"widget_disruptions_name" = "Övi – Perturbazioni";
+"widget_disruptions_description" = "Perturbazioni alle tue fermate preferite";
+"widget_disruptions_title" = "Perturbazioni";
+"widget_disruptions_none" = "Tutto a posto 🌞\nNessuna perturbazione alle tue fermate preferite.";

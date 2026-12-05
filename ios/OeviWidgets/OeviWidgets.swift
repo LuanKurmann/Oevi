@@ -83,7 +83,11 @@ struct DeparturesProvider: AppIntentTimelineProvider {
 
 @main
 struct OeviWidgetsBundle: WidgetBundle {
-  var body: some Widget { DeparturesWidget() }
+  var body: some Widget {
+    DeparturesWidget()
+    CommuteWidget()
+    DisruptionsWidget()
+  }
 }
 
 struct DeparturesWidget: Widget {

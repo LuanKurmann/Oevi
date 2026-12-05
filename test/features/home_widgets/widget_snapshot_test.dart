@@ -195,6 +195,7 @@ void main() {
       'days': [1, 2, 3, 4, 5],
       'start': 450,
       'end': 495,
+      'delay': 3,
     });
     expect(
       (arbeit['departures']! as List).cast<Map<String, Object?>>().map(

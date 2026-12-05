@@ -3,6 +3,7 @@ import 'package:oevi/features/stops/domain/stop.dart';
 /// Pfade der App. Deutsch, da sie nie sichtbar sind, aber gut lesbar im Code.
 abstract final class Routes {
   static const today = '/heute';
+  static const welcome = '/willkommen';
   static const search = '/suchen';
   static const nearby = '/suchen/naehe';
   static const disruptions = '/stoerungen';

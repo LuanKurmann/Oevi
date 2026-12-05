@@ -18,6 +18,7 @@ Ohne App Group passiert einfach nichts.
    Die von Xcode erzeugten Beispieldateien löschen.
 3. Die Dateien dieses Ordners zum neuen Target hinzufügen
    (`OeviWidgets.swift`, `WidgetSnapshot.swift`, `DeparturesView.swift`,
+   `ExtraWidgets.swift` (Pendeln, Störungen),
    `Assets.xcassets`, `*.lproj/Localizable.strings`, `Info.plist`).
 4. *Signing & Capabilities* → **App Groups** → `group.ch.oevi.oevi`,
    und zwar für **Runner und OeviWidgets**. Als Entitlements-Dateien

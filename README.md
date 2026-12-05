@@ -8,7 +8,7 @@
 - 🔔 Lokale Hinweise für deine Pendel-Routinen
 - 🔒 Kein Konto, kein Tracking, keine Werbung
 
-> Status: Phase 0 (Fundament) abgeschlossen: App-Gerüst mit Theme, Einstellungen und Övi-Welt, OJP-Client, CI. Details stehen in [docs/KONZEPT.md](docs/KONZEPT.md), das Design in [design/](design/README.md) (animierte Vorschau: `design/preview.html`).
+> Status: MVP komplett (Phasen 0–4): Abfahrten mit Richtungsfilter, Övi-Welt mit echtem Wetter, In der Nähe, Störungen, Pendel-Routinen mit Benachrichtigungen, drei Startbildschirm-Widgets, Onboarding und eigener Server. Als Nächstes: Release-Vorbereitung. Details stehen in [docs/KONZEPT.md](docs/KONZEPT.md), das Design in [design/](design/README.md) (animierte Vorschau: `design/preview.html`).
 
 Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss), Wetter von [Open-Meteo](https://open-meteo.com). Beide laufen über den kleinen [Övi-Server](server/README.md) (Docker, Dokploy), damit kein Schlüssel in der App steckt.
 Övi ist keine offizielle App eines Transportunternehmens.
@@ -28,6 +28,8 @@ Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss), Wetter 
   <img src="docs/screenshots/29_widget_mittel.png" width="300" alt="Startbildschirm-Widget mit Abfahrten, Störung und Countdown">
   <img src="docs/screenshots/30_widget_mittel_dunkel.png" width="300" alt="Startbildschirm-Widget im Dunkelmodus">
   <img src="docs/screenshots/32_widget_klein.png" width="160" alt="Kleines Widget">
+  <img src="docs/screenshots/46_widget_pendeln.png" width="160" alt="Pendel-Widget mit Ampel und Countdown">
+  <img src="docs/screenshots/48_widget_stoerungen.png" width="220" alt="Störungs-Widget">
 </p>
 
 <p>
@@ -43,6 +45,7 @@ Datenquelle: [opentransportdata.swiss](https://opentransportdata.swiss), Wetter 
   <img src="docs/screenshots/28_stoerung_behoben.png" width="200" alt="Störung behoben">
   <img src="docs/screenshots/36_echt_fischermaetteli_richtung_waehlen.png" width="200" alt="Richtung wählen: Bus 17 und Tram 6 Richtung Bern (echte Daten)">
   <img src="docs/screenshots/37_echt_fischermaetteli_nur_richtung_bern.png" width="200" alt="Tafel Fischermätteli nur Richtung Bern (echte Daten)">
+  <img src="docs/screenshots/43_onboarding_willkommen.png" width="200" alt="Onboarding: Hoi, ich bin Övi">
   <img src="docs/screenshots/38_heute_routine.png" width="200" alt="Heute mit laufender Pendel-Routine und Ampel">
   <img src="docs/screenshots/39_routinen.png" width="200" alt="Pendel-Routinen">
   <img src="docs/screenshots/40_routine_bearbeiten.png" width="200" alt="Routine bearbeiten: Tage, Zeitfenster, Richtungen, Benachrichtigungen">

@@ -75,6 +75,8 @@ class RoutinesScreen extends ConsumerWidget {
                 96,
               ),
               children: [
+                const _QuietHoursCard(),
+                const SizedBox(height: OeviSpacing.md),
                 for (final (i, r) in routines.indexed)
                   StaggeredEntrance(
                     index: i,
@@ -193,6 +195,80 @@ class _StopPicker extends StatelessWidget {
           },
         ),
       ],
+    );
+  }
+}
+
+/// Ruhezeit für alle Routinen: an/aus und Zeiten.
+class _QuietHoursCard extends ConsumerWidget {
+  const new();
+
+  Future<int?> _pick(BuildContext context, int minute) async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: minute ~/ 60, minute: minute % 60),
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+        child: child!,
+      ),
+    );
+    return picked == null ? null : picked.hour * 60 + picked.minute;
+  }
+
+  Future<void> _change(BuildContext context, WidgetRef ref) async {
+    final controller = ref.read(quietHoursProvider.notifier);
+    final quiet = ref.read(quietHoursProvider);
+    final start = await _pick(context, quiet.startMinute);
+    if (start == null || !context.mounted) return;
+    final end = await _pick(context, quiet.endMinute);
+    if (end == null) return;
+    await controller.set(
+      quiet.copyWith(enabled: true, startMinute: start, endMinute: end),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final quiet = ref.watch(quietHoursProvider);
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Column(
+        children: [
+          SwitchListTile(
+            secondary: const Icon(Icons.bedtime_rounded),
+            title: Text(l10n.routineQuietTitle),
+            subtitle: Text(
+              quiet.enabled
+                  ? l10n.routineQuietSubtitle(
+                      minuteLabel(quiet.startMinute),
+                      minuteLabel(quiet.endMinute),
+                    )
+                  : l10n.routineQuietOff,
+            ),
+            value: quiet.enabled,
+            onChanged: (on) => unawaited(
+              ref
+                  .read(quietHoursProvider.notifier)
+                  .set(quiet.copyWith(enabled: on)),
+            ),
+          ),
+          if (quiet.enabled)
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: Padding(
+                padding: const EdgeInsets.only(
+                  right: OeviSpacing.sm,
+                  bottom: OeviSpacing.xs,
+                ),
+                child: TextButton(
+                  onPressed: () => unawaited(_change(context, ref)),
+                  child: Text(l10n.routineQuietChange),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

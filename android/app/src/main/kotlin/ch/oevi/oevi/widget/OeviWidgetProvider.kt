@@ -29,16 +29,30 @@ class OeviWidgetProvider : AppWidgetProvider() {
         options: Bundle,
     ) = update(context, manager, id)
 
+    /** Wecker für alle Övi-Widgets (Abfahrten, Pendeln, Störungen). */
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == ACTION_REDRAW) {
+            updateAll(context)
+            return
+        }
+        super.onReceive(context, intent)
+    }
+
     override fun onDeleted(context: Context, ids: IntArray) {
         val store = WidgetStore(context)
         ids.forEach(store::remove)
     }
 
     companion object {
+        const val ACTION_REDRAW = "ch.oevi.oevi.widget.REDRAW"
+
+        /** Zeichnet alle Övi-Widgets neu (nach neuem Snapshot oder Wecker). */
         fun updateAll(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, OeviWidgetProvider::class.java))
             ids.forEach { update(context, manager, it) }
+            CommuteWidgetProvider.updateAll(context)
+            DisruptionsWidgetProvider.updateAll(context)
             scheduleNextRedraw(context)
         }
 
@@ -64,15 +78,18 @@ class OeviWidgetProvider : AppWidgetProvider() {
         }
 
         /** Ungefährer Wecker zur nächsten Abfahrt (kein exakter Alarm nötig). */
-        private fun scheduleNextRedraw(context: Context) {
+        fun scheduleNextRedraw(context: Context) {
             val snapshot = WidgetStore(context).snapshot() ?: return
             val at = nextRedraw(snapshot.favorites, System.currentTimeMillis()) ?: return
             val manager = AppWidgetManager.getInstance(context)
-            val ids = manager.getAppWidgetIds(ComponentName(context, OeviWidgetProvider::class.java))
-            if (ids.isEmpty()) return
+            val any = listOf(
+                OeviWidgetProvider::class.java,
+                CommuteWidgetProvider::class.java,
+                DisruptionsWidgetProvider::class.java,
+            ).any { manager.getAppWidgetIds(ComponentName(context, it)).isNotEmpty() }
+            if (!any) return
             val intent = Intent(context, OeviWidgetProvider::class.java).apply {
-                action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
-                putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
+                action = ACTION_REDRAW
             }
             val pending = PendingIntent.getBroadcast(
                 context,

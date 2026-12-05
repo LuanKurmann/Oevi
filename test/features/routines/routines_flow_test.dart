@@ -223,6 +223,28 @@ void main() {
     expect(find.text('Deine Routinen'), findsNothing);
   });
 
+  testWidgets('Ruhezeit ein- und ausschalten, Zeiten ändern', (tester) async {
+    final c = await pumpOeviApp(tester, prefs: routinePrefs([routine]));
+    await openRoutines(tester, c);
+    expect(
+      find.text('Keine Benachrichtigungen von 22:00 bis 06:00'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Zeiten ändern'));
+    await settle(tester);
+    await tester.tap(find.text('OK'));
+    await settle(tester);
+    await tester.tap(find.text('OK'));
+    await settle(tester);
+    expect(c.read(quietHoursProvider).enabled, isTrue);
+
+    await tester.tap(find.text('Ruhezeit'));
+    await settle(tester);
+    expect(c.read(quietHoursProvider).enabled, isFalse);
+    expect(find.text('Benachrichtigungen zu jeder Zeit'), findsOneWidget);
+    expect(find.text('Zeiten ändern'), findsNothing);
+  });
+
   testWidgets('Benachrichtigung antippen öffnet die Tafel', (tester) async {
     final notifications = FakeRoutineNotifications(launch: basel.id);
     final scheduler = FakeRoutineScheduler();

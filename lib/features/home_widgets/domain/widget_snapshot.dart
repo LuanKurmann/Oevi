@@ -63,6 +63,7 @@ Map<String, Object?> buildWidgetSnapshot({
           'days': r.weekdays.toList()..sort(),
           'start': r.startMinute,
           'end': r.endMinute,
+          'delay': r.delayThreshold,
           'pausedOn': ?r.pausedOn,
         },
       ),

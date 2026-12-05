@@ -873,4 +873,59 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get routineNotifyDenied =>
       'Les notifications sont désactivées. Tu peux les autoriser dans les réglages du système – le statut reste visible sous « Aujourd’hui ».';
+
+  @override
+  String get onboardingSkip => 'Passer';
+
+  @override
+  String get onboardingNext => 'Suivant';
+
+  @override
+  String get onboardingDone => 'C’est parti';
+
+  @override
+  String onboardingStep(int step, int total) {
+    return 'Étape $step sur $total';
+  }
+
+  @override
+  String get onboardingWelcomeTitle => 'Salut, je suis Övi !';
+
+  @override
+  String get onboardingWelcomeMessage =>
+      'Je te montre les prochains départs, t’avertis en cas de perturbation et te dis si ton tram est à l’heure. Sans compte, sans pub, sans pistage.';
+
+  @override
+  String get onboardingStopTitle => 'Où montes-tu ?';
+
+  @override
+  String get onboardingStopMessage =>
+      'Enregistre ton arrêt comme favori. Ses départs s’affichent alors directement sous « Aujourd’hui » et dans le widget – si tu veux, seulement dans ta direction.';
+
+  @override
+  String get onboardingSearch => 'Chercher un arrêt';
+
+  @override
+  String get onboardingNearby => 'À proximité';
+
+  @override
+  String get onboardingRoutineTitle => 'Övi veille sur toi';
+
+  @override
+  String get onboardingRoutineMessage =>
+      'Crée un trajet régulier, p. ex. du lu au ve à 7 h 15 direction Berne. Övi ne se manifeste que si quelque chose ne va pas. Je ne demande l’autorisation pour les notifications que lorsque tu enregistres un trajet.';
+
+  @override
+  String get routineQuietTitle => 'Heures calmes';
+
+  @override
+  String routineQuietSubtitle(String from, String until) {
+    return 'Pas de notifications de $from à $until';
+  }
+
+  @override
+  String get routineQuietOff => 'Notifications à toute heure';
+
+  @override
+  String get routineQuietChange => 'Modifier les heures';
 }

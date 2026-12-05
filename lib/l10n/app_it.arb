@@ -256,5 +256,21 @@
   "routineAlertDelay": "{trip}: {minutes} min di ritardo",
   "routineAlertQuay": "{trip} parte ora dal binario/marciapiede {quay}.",
   "notificationChannelDescription": "Soppressioni, ritardi e perturbazioni dei tuoi tragitti",
-  "routineNotifyDenied": "Le notifiche sono disattivate. Puoi consentirle nelle impostazioni di sistema – lo stato resta visibile in «Oggi»."
+  "routineNotifyDenied": "Le notifiche sono disattivate. Puoi consentirle nelle impostazioni di sistema – lo stato resta visibile in «Oggi».",
+  "onboardingSkip": "Salta",
+  "onboardingNext": "Avanti",
+  "onboardingDone": "Si parte",
+  "onboardingStep": "Passo {step} di {total}",
+  "onboardingWelcomeTitle": "Ciao, sono Övi!",
+  "onboardingWelcomeMessage": "Ti mostro le prossime partenze, ti avviso in caso di perturbazioni e ti dico se il tuo tram è puntuale. Senza account, senza pubblicità, senza tracciamento.",
+  "onboardingStopTitle": "Dove sali?",
+  "onboardingStopMessage": "Salva la tua fermata come preferita. Vedrai le sue partenze subito in «Oggi» e nel widget – se vuoi, solo nella tua direzione.",
+  "onboardingSearch": "Cerca fermata",
+  "onboardingNearby": "Nelle vicinanze",
+  "onboardingRoutineTitle": "Övi veglia su di te",
+  "onboardingRoutineMessage": "Crea un tragitto abituale, ad es. lu–ve alle 7:15 direzione Berna. Övi si fa sentire solo se qualcosa non va. Chiedo il permesso per le notifiche solo quando salvi un tragitto.",
+  "routineQuietTitle": "Ore di quiete",
+  "routineQuietSubtitle": "Nessuna notifica dalle {from} alle {until}",
+  "routineQuietOff": "Notifiche a qualsiasi ora",
+  "routineQuietChange": "Modifica orari"
 }

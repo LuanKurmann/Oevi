@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:oevi/core/providers.dart';
+import 'package:oevi/features/routines/domain/quiet_hours.dart';
 import 'package:oevi/features/routines/domain/routine.dart';
 import 'package:oevi/features/transit/data/shared_prefs_stores.dart';
 
@@ -91,4 +94,31 @@ List<Routine> watchedRoutines(
     final byPhase = rank(a).compareTo(rank(b));
     return byPhase != 0 ? byPhase : a.startMinute.compareTo(b.startMinute);
   });
+}
+
+/// Ruhezeit für Benachrichtigungen (gilt für alle Routinen).
+final quietHoursProvider = NotifierProvider<QuietHoursController, QuietHours>(
+  QuietHoursController.new,
+);
+
+class QuietHoursController extends Notifier<QuietHours> {
+  static const key = 'routines.quiet.v1';
+
+  @override
+  QuietHours build() {
+    final raw = ref.read(sharedPreferencesProvider).getString(key);
+    if (raw == null) return const QuietHours();
+    try {
+      return QuietHours.fromJson(jsonDecode(raw));
+    } on FormatException {
+      return const QuietHours();
+    }
+  }
+
+  Future<void> set(QuietHours quiet) async {
+    state = quiet;
+    await ref
+        .read(sharedPreferencesProvider)
+        .setString(key, jsonEncode(quiet.toJson()));
+  }
 }

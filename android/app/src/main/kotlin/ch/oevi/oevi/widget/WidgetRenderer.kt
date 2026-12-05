@@ -167,7 +167,7 @@ object WidgetRenderer {
         views.setTextViewText(R.id.empty, text)
     }
 
-    private fun moodDrawable(mood: Mood) = when (mood) {
+    fun moodDrawable(mood: Mood) = when (mood) {
         Mood.HAPPY -> R.drawable.widget_oevi_happy
         Mood.WORRIED -> R.drawable.widget_oevi_worried
         Mood.SAD -> R.drawable.widget_oevi_sad
@@ -175,13 +175,15 @@ object WidgetRenderer {
     }
 
     /** Tippen öffnet die Tafel der Haltestelle (Deep Link in die App). */
-    private fun openIntent(context: Context, favorite: WidgetFavorite?, requestCode: Int): PendingIntent {
+    private fun openIntent(context: Context, favorite: WidgetFavorite?, requestCode: Int): PendingIntent =
+        open(context, favorite?.let { "heute/haltestelle/" + Uri.encode(it.linkStopId) }, requestCode)
+
+    /** Öffnet die App, mit [path] (z. B. `stoerungen`) über einen Deep Link. */
+    fun open(context: Context, path: String?, requestCode: Int): PendingIntent {
         val intent = Intent(context, MainActivity::class.java).apply {
             action = Intent.ACTION_VIEW
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-            if (favorite != null) {
-                data = Uri.parse("oevi://open/heute/haltestelle/" + Uri.encode(favorite.linkStopId))
-            }
+            if (path != null) data = Uri.parse("oevi://open/$path")
         }
         return PendingIntent.getActivity(
             context,

@@ -9,3 +9,16 @@
 "widget_configure_title" = "Welche Haltestelle soll das Widget zeigen?";
 "widget_favorite" = "Lieblingshaltestelle";
 "widget_routine %@" = "%@ (Routine)";
+"widget_commute_name" = "Övi – Pendeln";
+"widget_commute_description" = "Deine laufende Pendel-Routine mit Ampel und Countdown";
+"widget_light_green" = "Alles pünktlich";
+"widget_light_yellow" = "Verspätung oder Änderung";
+"widget_light_red" = "Ausfall oder Störung";
+"widget_light_unknown" = "Keine passende Abfahrt";
+"widget_commute_until %@" = "bis %@";
+"widget_commute_next %@ %@" = "Nächste Routine: %@ %@";
+"widget_commute_none" = "Lege in Övi eine Pendel-Routine an.";
+"widget_disruptions_name" = "Övi – Störungen";
+"widget_disruptions_description" = "Störungen an deinen Lieblingshaltestellen";
+"widget_disruptions_title" = "Störungen";
+"widget_disruptions_none" = "Alles im Lot 🌞\nKeine Störungen an deinen Lieblingshaltestellen.";

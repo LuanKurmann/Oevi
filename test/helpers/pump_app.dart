@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:oevi/app/app.dart';
 import 'package:oevi/core/providers.dart';
 import 'package:oevi/features/favorites/domain/favorite.dart';
+import 'package:oevi/features/onboarding/application/onboarding_controller.dart';
 import 'package:oevi/features/routines/application/routine_providers.dart';
 import 'package:oevi/features/routines/domain/routine_ports.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
@@ -55,7 +56,11 @@ Future<ProviderContainer> pumpOeviApp(
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
-  SharedPreferences.setMockInitialValues(prefs);
+  // Onboarding nur in Tests, die es ausdrücklich wollen.
+  SharedPreferences.setMockInitialValues({
+    OnboardingController.key: true,
+    ...prefs,
+  });
   final sharedPrefs = await SharedPreferences.getInstance();
   final container = ProviderContainer(
     overrides: [

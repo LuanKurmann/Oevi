@@ -869,4 +869,59 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get routineNotifyDenied =>
       'Notifications are turned off. You can allow them in the system settings – the status still shows under “Today”.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingDone => 'Let’s go';
+
+  @override
+  String onboardingStep(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get onboardingWelcomeTitle => 'Hi, I’m Övi!';
+
+  @override
+  String get onboardingWelcomeMessage =>
+      'I show you the next departures, warn you about disruptions and tell you whether your tram is on time. No account, no ads, no tracking.';
+
+  @override
+  String get onboardingStopTitle => 'Where do you get on?';
+
+  @override
+  String get onboardingStopMessage =>
+      'Save your stop as a favourite. Its departures then show right on “Today” and in the widget – only in your direction, if you like.';
+
+  @override
+  String get onboardingSearch => 'Search a stop';
+
+  @override
+  String get onboardingNearby => 'Nearby';
+
+  @override
+  String get onboardingRoutineTitle => 'Övi looks out for you';
+
+  @override
+  String get onboardingRoutineMessage =>
+      'Set up a commute routine, e.g. Mon–Fri at 7:15 towards Bern. Övi only speaks up when something is wrong. I only ask for notification permission when you save a routine.';
+
+  @override
+  String get routineQuietTitle => 'Quiet hours';
+
+  @override
+  String routineQuietSubtitle(String from, String until) {
+    return 'No notifications from $from to $until';
+  }
+
+  @override
+  String get routineQuietOff => 'Notifications at any time';
+
+  @override
+  String get routineQuietChange => 'Change times';
 }

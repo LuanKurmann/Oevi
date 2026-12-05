@@ -9,3 +9,16 @@
 "widget_configure_title" = "Which stop should the widget show?";
 "widget_favorite" = "Favourite stop";
 "widget_routine %@" = "%@ (routine)";
+"widget_commute_name" = "Övi – Commute";
+"widget_commute_description" = "Your current commute routine with traffic light and countdown";
+"widget_light_green" = "All on time";
+"widget_light_yellow" = "Delay or change";
+"widget_light_red" = "Cancellation or disruption";
+"widget_light_unknown" = "No matching departure";
+"widget_commute_until %@" = "until %@";
+"widget_commute_next %@ %@" = "Next routine: %@ %@";
+"widget_commute_none" = "Set up a commute routine in Övi.";
+"widget_disruptions_name" = "Övi – Disruptions";
+"widget_disruptions_description" = "Disruptions at your favourite stops";
+"widget_disruptions_title" = "Disruptions";
+"widget_disruptions_none" = "All good 🌞\nNo disruptions at your favourite stops.";

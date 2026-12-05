@@ -9,3 +9,16 @@
 "widget_configure_title" = "Quel arrêt le widget doit-il afficher ?";
 "widget_favorite" = "Arrêt favori";
 "widget_routine %@" = "%@ (trajet)";
+"widget_commute_name" = "Övi – Trajets";
+"widget_commute_description" = "Ton trajet en cours avec feu et compte à rebours";
+"widget_light_green" = "Tout est à l’heure";
+"widget_light_yellow" = "Retard ou changement";
+"widget_light_red" = "Suppression ou perturbation";
+"widget_light_unknown" = "Aucun départ correspondant";
+"widget_commute_until %@" = "jusqu’à %@";
+"widget_commute_next %@ %@" = "Prochain trajet : %@ %@";
+"widget_commute_none" = "Crée un trajet régulier dans Övi.";
+"widget_disruptions_name" = "Övi – Perturbations";
+"widget_disruptions_description" = "Perturbations à tes arrêts favoris";
+"widget_disruptions_title" = "Perturbations";
+"widget_disruptions_none" = "Tout va bien 🌞\nAucune perturbation à tes arrêts favoris.";

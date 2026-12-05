@@ -82,6 +82,7 @@ data class WidgetSnapshot(
             start = o.getInt("start"),
             end = o.getInt("end"),
             pausedOn = o.optString("pausedOn").ifEmpty { null },
+            delay = o.optInt("delay", 3),
         )
 
         private fun departure(o: JSONObject) = WidgetDeparture(
@@ -148,6 +149,8 @@ data class WidgetWindow(
     val end: Int,
     /** Für diesen Tag pausiert (yyyy-mm-dd). */
     val pausedOn: String? = null,
+    /** Ab so vielen Minuten Verspätung zeigt die Ampel Gelb. */
+    val delay: Int = 3,
 ) {
     private fun local(now: Long, zone: ZoneId) = Instant.ofEpochMilli(now).atZone(zone)
 
@@ -167,6 +170,21 @@ data class WidgetWindow(
     /** Im Zeitfenster selbst. */
     fun isRunning(now: Long, zone: ZoneId): Boolean =
         isWatched(now, zone) && minuteOf(now, zone) >= start
+
+    /** Ende des Zeitfensters am Tag von [now]. */
+    fun endOn(now: Long, zone: ZoneId): Long =
+        local(now, zone).toLocalDate().atStartOfDay(zone).toInstant().toEpochMilli() +
+            end * 60_000L
+
+    /** Nächster Beginn des Zeitfensters (ohne Vorlauf) nach [now]. */
+    fun nextStart(now: Long, zone: ZoneId): Long? {
+        val today = local(now, zone).toLocalDate()
+        return (0..7L).asSequence()
+            .map { today.plusDays(it) }
+            .filter { runsOn(it) }
+            .map { it.atStartOfDay(zone).toInstant().toEpochMilli() + start * 60_000L }
+            .firstOrNull { it > now }
+    }
 
     /** Nächster Zeitpunkt, an dem das Widget wechseln muss (Beginn oder Ende). */
     fun nextChange(now: Long, zone: ZoneId): Long? {
@@ -243,3 +261,39 @@ fun nextRedraw(
         favorites.flatMap { it.upcoming(now) }.map { it.time + 30_000 } +
             favorites.mapNotNull { it.window?.nextChange(now, zone) }
         ).minOrNull()
+
+/** Ampel des Pendel-Widgets (wie die Statuskarte in der App). */
+enum class Light { GREEN, YELLOW, RED, UNKNOWN }
+
+/** Abfahrten einer Routine bis zum Ende ihres Zeitfensters (heute). */
+fun WidgetFavorite.routineDepartures(now: Long, zone: ZoneId): List<WidgetDeparture> {
+    val end = window?.endOn(now, zone) ?: return upcoming(now)
+    return upcoming(now).filter { it.planned < end }
+}
+
+/**
+ * Rot bei Ausfall oder schwerer Störung, Gelb bei Verspätung ab der
+ * Schwelle der Routine, Gleiswechsel oder Störungshinweis, sonst Grün.
+ */
+fun lightFor(favorite: WidgetFavorite, now: Long, zone: ZoneId): Light {
+    val list = favorite.routineDepartures(now, zone)
+    if (list.isEmpty()) return Light.UNKNOWN
+    val threshold = favorite.window?.delay ?: 3
+    return when {
+        list.none { !it.cancelled } || list.any { it.cancelled } || favorite.disruptionSevere -> Light.RED
+        list.any { it.delay >= threshold || it.quayChanged } || favorite.disruptionTitle != null -> Light.YELLOW
+        else -> Light.GREEN
+    }
+}
+
+/** Nächste Routine, die beginnt (für „Nächste Routine: Mo 07:15“). */
+fun WidgetSnapshot.nextRoutine(now: Long, zone: ZoneId): Pair<WidgetFavorite, Long>? =
+    favorites
+        .mapNotNull { f -> f.window?.nextStart(now, zone)?.let { f to it } }
+        .minByOrNull { it.second }
+
+/** Favoriten mit Störung, schwere zuerst (für das Störungs-Widget). */
+fun WidgetSnapshot.disrupted(): List<WidgetFavorite> =
+    favorites
+        .filter { it.window == null && it.disruptionTitle != null }
+        .sortedByDescending { it.disruptionSevere }

@@ -13,4 +13,17 @@
     <string name="widget_configure_title">Which stop should the widget show?</string>
     <string name="widget_auto">Automatic: current routine, otherwise first favourite</string>
     <string name="widget_routine">%1$s (routine)</string>
+    <string name="widget_commute_name">Övi – Commute</string>
+    <string name="widget_commute_description">Your current commute routine with traffic light and countdown</string>
+    <string name="widget_light_green">All on time</string>
+    <string name="widget_light_yellow">Delay or change</string>
+    <string name="widget_light_red">Cancellation or disruption</string>
+    <string name="widget_light_unknown">No matching departure</string>
+    <string name="widget_commute_until">until %1$s</string>
+    <string name="widget_commute_next">Next routine: %1$s %2$s</string>
+    <string name="widget_commute_none">Set up a commute routine in Övi.</string>
+    <string name="widget_disruptions_name">Övi – Disruptions</string>
+    <string name="widget_disruptions_description">Disruptions at your favourite stops</string>
+    <string name="widget_disruptions_title">Disruptions</string>
+    <string name="widget_disruptions_none">All good 🌞\nNo disruptions at your favourite stops.</string>
 </resources>

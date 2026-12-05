@@ -1219,5 +1219,85 @@
   "routineNotifyDenied": "Benachrichtigungen sind ausgeschaltet. Du kannst sie in den Systemeinstellungen erlauben – den Status siehst du trotzdem unter „Heute“.",
   "@routineNotifyDenied": {
     "description": "Hinweis: Benachrichtigungen verweigert"
+  },
+  "onboardingSkip": "Überspringen",
+  "@onboardingSkip": {
+    "description": "Onboarding: überspringen"
+  },
+  "onboardingNext": "Weiter",
+  "@onboardingNext": {
+    "description": "Onboarding: weiter"
+  },
+  "onboardingDone": "Los geht’s",
+  "@onboardingDone": {
+    "description": "Onboarding: fertig"
+  },
+  "onboardingStep": "Schritt {step} von {total}",
+  "@onboardingStep": {
+    "description": "Screenreader: Fortschritt",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingWelcomeTitle": "Hoi, ich bin Övi!",
+  "@onboardingWelcomeTitle": {
+    "description": "Onboarding 1: Titel"
+  },
+  "onboardingWelcomeMessage": "Ich zeige dir die nächsten Abfahrten, warne bei Störungen und sage dir, ob dein Tram pünktlich ist. Ohne Konto, ohne Werbung, ohne Tracking.",
+  "@onboardingWelcomeMessage": {
+    "description": "Onboarding 1: Text"
+  },
+  "onboardingStopTitle": "Wo steigst du ein?",
+  "@onboardingStopTitle": {
+    "description": "Onboarding 2: Titel"
+  },
+  "onboardingStopMessage": "Speichere deine Haltestelle als Favorit. Dann siehst du ihre Abfahrten gleich auf „Heute“ und im Widget – auf Wunsch nur in deine Richtung.",
+  "@onboardingStopMessage": {
+    "description": "Onboarding 2: Text"
+  },
+  "onboardingSearch": "Haltestelle suchen",
+  "@onboardingSearch": {
+    "description": "Onboarding 2: suchen"
+  },
+  "onboardingNearby": "In der Nähe",
+  "@onboardingNearby": {
+    "description": "Onboarding 2: in der Nähe"
+  },
+  "onboardingRoutineTitle": "Övi passt auf dich auf",
+  "@onboardingRoutineTitle": {
+    "description": "Onboarding 3: Titel"
+  },
+  "onboardingRoutineMessage": "Lege eine Pendel-Routine an, z. B. Mo–Fr um 7:15 Richtung Bern. Övi meldet sich nur, wenn etwas nicht stimmt. Um Erlaubnis für Benachrichtigungen bitte ich erst, wenn du eine Routine speicherst.",
+  "@onboardingRoutineMessage": {
+    "description": "Onboarding 3: Text"
+  },
+  "routineQuietTitle": "Ruhezeit",
+  "@routineQuietTitle": {
+    "description": "Schalter: Ruhezeit"
+  },
+  "routineQuietSubtitle": "Keine Benachrichtigungen von {from} bis {until}",
+  "@routineQuietSubtitle": {
+    "description": "Ruhezeit: Zeitraum",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "routineQuietOff": "Benachrichtigungen zu jeder Zeit",
+  "@routineQuietOff": {
+    "description": "Ruhezeit aus"
+  },
+  "routineQuietChange": "Zeiten ändern",
+  "@routineQuietChange": {
+    "description": "Knopf: Ruhezeit ändern"
   }
 }

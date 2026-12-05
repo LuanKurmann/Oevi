@@ -13,4 +13,17 @@
     <string name="widget_configure_title">Quale fermata deve mostrare il widget?</string>
     <string name="widget_auto">Automatico: tragitto in corso, altrimenti primo preferito</string>
     <string name="widget_routine">%1$s (tragitto)</string>
+    <string name="widget_commute_name">Övi – Tragitti</string>
+    <string name="widget_commute_description">Il tuo tragitto in corso con semaforo e conto alla rovescia</string>
+    <string name="widget_light_green">Tutto puntuale</string>
+    <string name="widget_light_yellow">Ritardo o modifica</string>
+    <string name="widget_light_red">Soppressione o perturbazione</string>
+    <string name="widget_light_unknown">Nessuna partenza corrispondente</string>
+    <string name="widget_commute_until">fino alle %1$s</string>
+    <string name="widget_commute_next">Prossimo tragitto: %1$s %2$s</string>
+    <string name="widget_commute_none">Crea un tragitto abituale in Övi.</string>
+    <string name="widget_disruptions_name">Övi – Perturbazioni</string>
+    <string name="widget_disruptions_description">Perturbazioni alle tue fermate preferite</string>
+    <string name="widget_disruptions_title">Perturbazioni</string>
+    <string name="widget_disruptions_none">Tutto a posto 🌞\nNessuna perturbazione alle tue fermate preferite.</string>
 </resources>

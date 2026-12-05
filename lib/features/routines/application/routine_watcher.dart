@@ -1,5 +1,6 @@
 import 'package:oevi/core/result.dart';
 import 'package:oevi/features/departures/domain/departure_board.dart';
+import 'package:oevi/features/routines/domain/quiet_hours.dart';
 import 'package:oevi/features/routines/domain/routine.dart';
 import 'package:oevi/features/routines/domain/routine_check.dart';
 import 'package:oevi/features/routines/domain/routine_ports.dart';
@@ -57,7 +58,8 @@ Duration? nextCheckDelay(List<Routine> routines, DateTime now) {
 /// mit Benachrichtigungen die Tafel holen, neue Meldungen zeigen, sich
 /// diese merken und die nächste Prüfung planen.
 ///
-/// Fragt die API nur für Routinen ab, die gerade beobachtet werden.
+/// Fragt die API nur für Routinen ab, die gerade beobachtet werden. In der
+/// [quietHours] gibt es keine Benachrichtigungen.
 /// Liefert die Zahl der gezeigten Benachrichtigungen.
 Future<int> runRoutineCheck({
   required List<Routine> routines,
@@ -67,6 +69,7 @@ Future<int> runRoutineCheck({
   required RoutineScheduler scheduler,
   required AppLocalizations l10n,
   required DateTime now,
+  QuietHours quietHours = const QuietHours(enabled: false),
 }) async {
   final local = now.toLocal();
   var shown = 0;
@@ -83,7 +86,11 @@ Future<int> runRoutineCheck({
         now,
         alreadySent: alreadySent,
       );
+      // In der Ruhezeit nichts zeigen, aber als erledigt merken: Was nachts
+      // passiert, ist am Morgen keine Neuigkeit mehr.
+      final quiet = quietHours.contains(local);
       for (final alert in alerts) {
+        if (quiet) continue;
         final text = alertText(l10n, routine, alert, _clock);
         await notifications.show(
           id: sentKey(routine, alert).hashCode & 0x7fffffff,

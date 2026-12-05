@@ -42,7 +42,7 @@ bei den Abfahrtsabfragen an den eigenen Haltestellen mitkommen
   (`ios/OeviWidgets/README.md`).
 - Beide Plattformen auf echten Geräten testen (Grössen, Dunkelmodus,
   Countdown, Deep Link, Neuzeichnen nach Abfahrten).
-- Störungs-Widget, Pendel-Widget und Sperrbildschirm-Varianten.
+- Sperrbildschirm-Varianten auf iOS (accessoryRectangular/Circular).
 - Optional Hintergrundaktualisierung (WorkManager/BackgroundTasks) – erst mit
   dem Mini-Proxy, sonst sprengt sie das API-Kontingent.
 - Wetterszene als Widget-Hintergrund (Konzept §4.2.6).
@@ -51,11 +51,11 @@ bei den Abfahrtsabfragen an den eigenen Haltestellen mitkommen
 
 - Auf echten Geräten prüfen: Erlaubnis, Hintergrundprüfung (Android
   WorkManager, iOS BGAppRefreshTask), Antippen der Mitteilung.
-- Ruhezeiten (z. B. keine Mitteilungen nachts) und Mitteilung bei neuen
-  Störungen ohne passende Abfahrt.
+- Mitteilung bei neuen Störungen ohne passende Abfahrt (Ruhezeiten sind
+  umgesetzt).
 - `workmanager_android` auf eine Version mit „Built-in Kotlin“ heben,
   sobald verfügbar (Flutter warnt beim Bauen).
-- Pendel-Widget mit Ampel (Konzept §3.1 E) und Routine-Animation (§4.2).
+- Routine-Animation beim Anlegen (Konzept §4.2: Wochentage „stempeln“).
 - Widget aus dem Hintergrund aktualisieren (eigener Kanal ist dort nicht
   registriert).
 

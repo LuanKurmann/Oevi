@@ -36,6 +36,29 @@ class WidgetRenderTest {
         TimeZone.setDefault(TimeZone.getTimeZone("Europe/Zurich"))
     }
 
+    private fun draw(name: String, views: android.widget.RemoteViews, widthDp: Int, heightDp: Int): View {
+        val density = context.resources.displayMetrics.density
+        val w = (widthDp * density).toInt()
+        val h = (heightDp * density).toInt()
+        val parent = FrameLayout(context)
+        val view = views.apply(context, parent)
+        parent.addView(view, FrameLayout.LayoutParams(w, h))
+        parent.measure(
+            View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY),
+        )
+        parent.layout(0, 0, w, h)
+        System.getenv("WIDGET_SHOTS_DIR")?.let { dir ->
+            val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            parent.draw(Canvas(bitmap))
+            File(dir).mkdirs()
+            File(dir, "$name.png").outputStream().use {
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+        }
+        return view
+    }
+
     private fun render(
         name: String,
         snapshot: WidgetSnapshot?,
@@ -156,5 +179,69 @@ class WidgetRenderTest {
         val v = render("widget_routine", WidgetSnapshot.parse(json), null, 4, 300, 190)
         assertEquals("💼 Zur Arbeit", text(v, R.id.title))
         assertEquals("S3", text(v, R.id.row0_line))
+    }
+
+    @Test
+    fun pendelnMitAmpel() {
+        val v = draw("widget_pendeln", CommuteRenderer.render(context, WidgetSnapshot.parse(json), now, 1), 180, 180)
+        assertEquals("💼 Zur Arbeit", text(v, R.id.commute_title))
+        assertEquals("Verspätung oder Änderung", text(v, R.id.commute_status))
+        assertEquals("S3", text(v, R.id.commute_line))
+        assertEquals("Wetzikon", text(v, R.id.commute_destination))
+        assertEquals(View.VISIBLE, v.findViewById<View>(R.id.commute_countdown).visibility)
+        assertEquals(true, text(v, R.id.commute_subtitle).startsWith("bis 08:15"))
+    }
+
+    @Test
+    fun pendelnOhneLaufendeRoutine() {
+        val evening = Instant.parse("2026-12-04T18:00:00Z").toEpochMilli()
+        val v = draw("widget_pendeln_naechste", CommuteRenderer.render(context, WidgetSnapshot.parse(json), evening, 1), 180, 180)
+        assertEquals(true, text(v, R.id.commute_empty).startsWith("Nächste Routine: Mo"))
+        val none = draw("widget_pendeln_leer", CommuteRenderer.render(context, null, now, 1), 180, 180)
+        assertEquals("Lege in Övi eine Pendel-Routine an.", text(none, R.id.commute_empty))
+        // Routine ohne passende Abfahrt.
+        val empty = WidgetSnapshot.parse(json)!!.let { s ->
+            s.copy(favorites = s.favorites.map { if (it.window != null) it.copy(departures = emptyList()) else it })
+        }
+        val quiet = draw("widget_pendeln_ohne", CommuteRenderer.render(context, empty, now, 1), 180, 180)
+        assertEquals("Keine passende Abfahrt", text(quiet, R.id.commute_status))
+        assertEquals(View.GONE, quiet.findViewById<View>(R.id.commute_next).visibility)
+        // Später als in einer Stunde: Uhrzeit statt Countdown.
+        val later = WidgetSnapshot.parse(json)!!.let { s ->
+            s.copy(
+                favorites = s.favorites.map { f ->
+                    if (f.window == null) f else f.copy(
+                        window = f.window!!.copy(start = 0, end = 24 * 60),
+                        departures = f.departures.map { it.copy(time = it.time + 2 * 3_600_000L, planned = it.planned + 2 * 3_600_000L, delay = 4) },
+                    )
+                },
+            )
+        }
+        val l = draw("widget_pendeln_spaeter", CommuteRenderer.render(context, later, now, 1), 180, 180)
+        assertEquals(View.VISIBLE, l.findViewById<View>(R.id.commute_time).visibility)
+        assertEquals("+4′", text(l, R.id.commute_delay))
+    }
+
+    @Test
+    fun stoerungen() {
+        val v = draw("widget_stoerungen", DisruptionsRenderer.render(context, WidgetSnapshot.parse(json), 1), 250, 180)
+        assertEquals("Störungen", text(v, R.id.dis_title))
+        assertEquals("🏠 Zuhause", text(v, R.id.dis0_name))
+        assertEquals("Umzug in der Altstadt", text(v, R.id.dis0_text))
+        val mild = WidgetSnapshot.parse(json)!!.let { s ->
+            s.copy(favorites = s.favorites.map { it.copy(disruptionSevere = false) })
+        }
+        draw("widget_stoerungen_mild", DisruptionsRenderer.render(context, mild, 1), 250, 180)
+        val calm = WidgetSnapshot.parse(json)!!.let { s ->
+            s.copy(favorites = s.favorites.map { it.copy(disruptionTitle = null, disruptionSevere = false) })
+        }
+        val ok = draw("widget_stoerungen_keine", DisruptionsRenderer.render(context, calm, 1), 250, 180)
+        assertEquals(true, text(ok, R.id.dis_empty).startsWith("Alles im Lot"))
+    }
+
+    @Test
+    @Config(qualifiers = "de-w400dp-h800dp-night-xxhdpi")
+    fun pendelnDunkel() {
+        draw("widget_pendeln_dunkel", CommuteRenderer.render(context, WidgetSnapshot.parse(json), now, 1), 180, 180)
     }
 }

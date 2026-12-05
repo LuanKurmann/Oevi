@@ -17,6 +17,7 @@ import 'package:oevi/features/nearby/application/nearby_controller.dart';
 import 'package:oevi/features/nearby/domain/location.dart';
 import 'package:oevi/features/nearby/presentation/nearby_entry.dart';
 import 'package:oevi/features/oevi_world/domain/weather.dart';
+import 'package:oevi/features/onboarding/application/onboarding_controller.dart';
 import 'package:oevi/features/routines/domain/routine.dart';
 import 'package:oevi/features/stops/domain/geo_point.dart';
 import 'package:oevi/features/stops/domain/stop.dart';
@@ -269,6 +270,37 @@ void main() {
       await tester.tap(find.text('Zur Arbeit'));
       await settle(tester);
       await shot('40_routine_bearbeiten');
+    });
+  });
+
+  group('Onboarding', () {
+    Future<void> start(WidgetTester tester) => pumpOeviApp(
+      tester,
+      size: size,
+      devicePixelRatio: dpr,
+      prefs: {OnboardingController.key: false},
+      now: DateTime(2026, 12, 3, 9),
+    );
+
+    testWidgets('43 Willkommen', (tester) async {
+      await start(tester);
+      await shot('43_onboarding_willkommen');
+    });
+
+    testWidgets('44 Erste Haltestelle', (tester) async {
+      await start(tester);
+      await tester.tap(find.text('Weiter'));
+      await settle(tester);
+      await shot('44_onboarding_haltestelle');
+    });
+
+    testWidgets('45 Routinen', (tester) async {
+      await start(tester);
+      for (var i = 0; i < 2; i++) {
+        await tester.tap(find.text('Weiter'));
+        await settle(tester);
+      }
+      await shot('45_onboarding_routinen');
     });
   });
 

@@ -1499,6 +1499,102 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Benachrichtigungen sind ausgeschaltet. Du kannst sie in den Systemeinstellungen erlauben – den Status siehst du trotzdem unter „Heute“.'**
   String get routineNotifyDenied;
+
+  /// Onboarding: überspringen
+  ///
+  /// In de, this message translates to:
+  /// **'Überspringen'**
+  String get onboardingSkip;
+
+  /// Onboarding: weiter
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get onboardingNext;
+
+  /// Onboarding: fertig
+  ///
+  /// In de, this message translates to:
+  /// **'Los geht’s'**
+  String get onboardingDone;
+
+  /// Screenreader: Fortschritt
+  ///
+  /// In de, this message translates to:
+  /// **'Schritt {step} von {total}'**
+  String onboardingStep(int step, int total);
+
+  /// Onboarding 1: Titel
+  ///
+  /// In de, this message translates to:
+  /// **'Hoi, ich bin Övi!'**
+  String get onboardingWelcomeTitle;
+
+  /// Onboarding 1: Text
+  ///
+  /// In de, this message translates to:
+  /// **'Ich zeige dir die nächsten Abfahrten, warne bei Störungen und sage dir, ob dein Tram pünktlich ist. Ohne Konto, ohne Werbung, ohne Tracking.'**
+  String get onboardingWelcomeMessage;
+
+  /// Onboarding 2: Titel
+  ///
+  /// In de, this message translates to:
+  /// **'Wo steigst du ein?'**
+  String get onboardingStopTitle;
+
+  /// Onboarding 2: Text
+  ///
+  /// In de, this message translates to:
+  /// **'Speichere deine Haltestelle als Favorit. Dann siehst du ihre Abfahrten gleich auf „Heute“ und im Widget – auf Wunsch nur in deine Richtung.'**
+  String get onboardingStopMessage;
+
+  /// Onboarding 2: suchen
+  ///
+  /// In de, this message translates to:
+  /// **'Haltestelle suchen'**
+  String get onboardingSearch;
+
+  /// Onboarding 2: in der Nähe
+  ///
+  /// In de, this message translates to:
+  /// **'In der Nähe'**
+  String get onboardingNearby;
+
+  /// Onboarding 3: Titel
+  ///
+  /// In de, this message translates to:
+  /// **'Övi passt auf dich auf'**
+  String get onboardingRoutineTitle;
+
+  /// Onboarding 3: Text
+  ///
+  /// In de, this message translates to:
+  /// **'Lege eine Pendel-Routine an, z. B. Mo–Fr um 7:15 Richtung Bern. Övi meldet sich nur, wenn etwas nicht stimmt. Um Erlaubnis für Benachrichtigungen bitte ich erst, wenn du eine Routine speicherst.'**
+  String get onboardingRoutineMessage;
+
+  /// Schalter: Ruhezeit
+  ///
+  /// In de, this message translates to:
+  /// **'Ruhezeit'**
+  String get routineQuietTitle;
+
+  /// Ruhezeit: Zeitraum
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Benachrichtigungen von {from} bis {until}'**
+  String routineQuietSubtitle(String from, String until);
+
+  /// Ruhezeit aus
+  ///
+  /// In de, this message translates to:
+  /// **'Benachrichtigungen zu jeder Zeit'**
+  String get routineQuietOff;
+
+  /// Knopf: Ruhezeit ändern
+  ///
+  /// In de, this message translates to:
+  /// **'Zeiten ändern'**
+  String get routineQuietChange;
 }
 
 class _AppLocalizationsDelegate

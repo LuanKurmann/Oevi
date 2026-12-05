@@ -38,6 +38,7 @@
               "days": { "type": "array", "maxItems": 7, "items": { "type": "integer" } },
               "start": { "type": "integer" },
               "end": { "type": "integer" },
+              "delay": { "description": "Ab so vielen Minuten Verspätung zeigt das Pendel-Widget Gelb.", "type": "integer" },
               "pausedOn": { "type": "string" }
             }
           },

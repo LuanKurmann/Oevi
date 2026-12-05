@@ -11,6 +11,7 @@ import 'package:oevi/features/departures/domain/departure_board.dart';
 import 'package:oevi/features/disruptions/domain/disruption.dart';
 import 'package:oevi/features/routines/application/routine_providers.dart';
 import 'package:oevi/features/routines/application/routine_watcher.dart';
+import 'package:oevi/features/routines/domain/quiet_hours.dart';
 import 'package:oevi/features/routines/domain/routine.dart';
 import 'package:oevi/features/routines/domain/routine_check.dart';
 import 'package:oevi/features/routines/domain/routine_ports.dart';
@@ -193,7 +194,9 @@ void main() {
       List<Routine> routines,
       DateTime now, {
       Result<DepartureBoard> Function()? board,
+      QuietHours quiet = const QuietHours(enabled: false),
     }) => runRoutineCheck(
+      quietHours: quiet,
       routines: routines,
       loadBoard: (id) async {
         loads.add(id);
@@ -218,6 +221,14 @@ void main() {
       // Zweiter Lauf: nichts Neues.
       expect(await run([_routine], _at(7, 10)), 0);
       expect(sent.keys, hasLength(2));
+    });
+
+    test('Ruhezeit: nichts zeigen, aber als erledigt merken', () async {
+      const quiet = QuietHours(startMinute: 7 * 60, endMinute: 8 * 60);
+      expect(await run([_routine], _at(7, 5), quiet: quiet), 0);
+      expect(notifications.shown, isEmpty);
+      expect(sent.keys, hasLength(2));
+      expect(scheduler.scheduled, [routineCheckInterval]);
     });
 
     test('fragt nur beobachtete Routinen mit Benachrichtigungen ab', () async {

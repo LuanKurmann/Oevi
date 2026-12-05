@@ -8,5 +8,7 @@
     <color name="widget_accent">#0E7C86</color>
     <color name="widget_warn">#9A5C00</color>
     <color name="widget_warn_container">#FFF1D6</color>
+    <!-- Ampel „pünktlich“ im Pendel-Widget. -->
+    <color name="widget_ok">#2E7D4F</color>
     <color name="widget_danger">#BE3241</color>
 </resources>

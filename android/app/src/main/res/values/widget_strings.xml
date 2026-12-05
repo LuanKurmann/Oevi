@@ -13,4 +13,17 @@
     <string name="widget_configure_title">Welche Haltestelle soll das Widget zeigen?</string>
     <string name="widget_auto">Automatisch: laufende Routine, sonst erster Favorit</string>
     <string name="widget_routine">%1$s (Routine)</string>
+    <string name="widget_commute_name">Övi – Pendeln</string>
+    <string name="widget_commute_description">Deine laufende Pendel-Routine mit Ampel und Countdown</string>
+    <string name="widget_light_green">Alles pünktlich</string>
+    <string name="widget_light_yellow">Verspätung oder Änderung</string>
+    <string name="widget_light_red">Ausfall oder Störung</string>
+    <string name="widget_light_unknown">Keine passende Abfahrt</string>
+    <string name="widget_commute_until">bis %1$s</string>
+    <string name="widget_commute_next">Nächste Routine: %1$s %2$s</string>
+    <string name="widget_commute_none">Lege in Övi eine Pendel-Routine an.</string>
+    <string name="widget_disruptions_name">Övi – Störungen</string>
+    <string name="widget_disruptions_description">Störungen an deinen Lieblingshaltestellen</string>
+    <string name="widget_disruptions_title">Störungen</string>
+    <string name="widget_disruptions_none">Alles im Lot 🌞\nKeine Störungen an deinen Lieblingshaltestellen.</string>
 </resources>

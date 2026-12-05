@@ -71,6 +71,8 @@ struct WidgetWindow: Decodable {
   let end: Int
   /// Für diesen Tag pausiert (yyyy-mm-dd).
   let pausedOn: String?
+  /// Ab so vielen Minuten Verspätung zeigt die Ampel Gelb.
+  let delay: Int?
 
   static let lead = 30
 
@@ -93,6 +95,24 @@ struct WidgetWindow: Decodable {
   }
 
   func isRunning(_ now: Date) -> Bool { isWatched(now) && minute(now) >= start }
+
+  /// Ende des Zeitfensters am Tag von `now`.
+  func end(on now: Date) -> Date {
+    Calendar.current.date(byAdding: .minute, value: end, to: Calendar.current.startOfDay(for: now))!
+  }
+
+  /// Nächster Beginn (ohne Vorlauf) nach `now`.
+  func nextStart(after now: Date) -> Date? {
+    let calendar = Calendar.current
+    let today = calendar.startOfDay(for: now)
+    for offset in 0...7 {
+      guard let day = calendar.date(byAdding: .day, value: offset, to: today), runsOn(day),
+            let t = calendar.date(byAdding: .minute, value: start, to: day), t > now
+      else { continue }
+      return t
+    }
+    return nil
+  }
 
   /// Nächster Wechsel (Beginn – 30 min oder Ende) nach `now`.
   func nextChange(after now: Date) -> Date? {
@@ -174,4 +194,49 @@ func widgetText(_ key: String, _ language: String?, _ args: CVarArg...) -> Strin
   }
   let format = bundle.localizedString(forKey: key, value: nil, table: nil)
   return args.isEmpty ? format : String(format: format, locale: Locale(identifier: language ?? "de"), arguments: args)
+}
+
+/// Ampel des Pendel-Widgets (wie Android und die Statuskarte der App).
+enum Light {
+  case green, yellow, red, unknown
+
+  static func of(_ favorite: WidgetFavorite, now: Date) -> Light {
+    let list = favorite.routineDepartures(now)
+    if list.isEmpty { return .unknown }
+    let threshold = favorite.window?.delay ?? 3
+    if !list.contains(where: { $0.cancelled != true }) || list.contains(where: { $0.cancelled == true })
+      || favorite.disruption?.severe == true {
+      return .red
+    }
+    if list.contains(where: { ($0.delay ?? 0) >= threshold || $0.quayChanged == true })
+      || favorite.disruption != nil {
+      return .yellow
+    }
+    return .green
+  }
+}
+
+extension WidgetFavorite {
+  /// Abfahrten bis zum Ende des Zeitfensters (heute).
+  func routineDepartures(_ now: Date) -> [WidgetDeparture] {
+    guard let window else { return upcoming(now) }
+    let end = window.end(on: now)
+    return upcoming(now).filter { $0.planned < end }
+  }
+}
+
+extension WidgetSnapshot {
+  /// Nächste Routine, die beginnt.
+  func nextRoutine(_ now: Date) -> (WidgetFavorite, Date)? {
+    favorites
+      .compactMap { f in f.window?.nextStart(after: now).map { (f, $0) } }
+      .min { $0.1 < $1.1 }
+  }
+
+  /// Favoriten mit Störung, schwere zuerst.
+  var disrupted: [WidgetFavorite] {
+    favorites
+      .filter { $0.window == nil && $0.disruption != nil }
+      .sorted { ($0.disruption!.severe ? 0 : 1) < ($1.disruption!.severe ? 0 : 1) }
+  }
 }

@@ -166,4 +166,42 @@ class WidgetSnapshotTest {
         assertNull(WidgetSnapshot.parse("""{"v":2,"generatedAt":"2026-12-04T06:40:00Z","favorites":[]}"""))
         assertEquals(0xFF123456.toInt(), WidgetSnapshot.color("#123456"))
     }
+
+    @Test
+    fun ampelDerRoutine() {
+        val routine = snapshot.favorites[3]
+        assertEquals(3, routine.window!!.delay)
+        // S3 mit Gleiswechsel → Gelb.
+        assertEquals(Light.YELLOW, lightFor(routine, now, zurich))
+        val s3 = routine.departures.single()
+        val calm = routine.copy(departures = listOf(s3.copy(quayChanged = false, delay = 0)))
+        assertEquals(Light.GREEN, lightFor(calm, now, zurich))
+        assertEquals(Light.YELLOW, lightFor(calm.copy(departures = listOf(s3.copy(quayChanged = false, delay = 3))), now, zurich))
+        assertEquals(Light.GREEN, lightFor(calm.copy(departures = listOf(s3.copy(quayChanged = false, delay = 2))), now, zurich))
+        assertEquals(Light.RED, lightFor(calm.copy(departures = listOf(s3.copy(cancelled = true))), now, zurich))
+        assertEquals(Light.RED, lightFor(calm.copy(disruptionSevere = true), now, zurich))
+        assertEquals(Light.YELLOW, lightFor(calm.copy(disruptionTitle = "Bauarbeiten"), now, zurich))
+        assertEquals(Light.UNKNOWN, lightFor(calm.copy(departures = emptyList()), now, zurich))
+        // Nach dem Ende des Fensters zählt die Abfahrt nicht mehr.
+        val late = calm.copy(departures = listOf(s3.copy(planned = at("2026-12-04T07:30:00Z"), time = at("2026-12-04T07:30:00Z"))))
+        assertEquals(Light.UNKNOWN, lightFor(late, now, zurich))
+        // Favorit ohne Fenster: alle kommenden Abfahrten.
+        assertEquals(2, snapshot.favorites[0].routineDepartures(now, zurich).size)
+    }
+
+    @Test
+    fun naechsteRoutineUndStoerungen() {
+        val evening = at("2026-12-04T18:00:00Z")
+        val (routine, start) = snapshot.nextRoutine(evening, zurich)!!
+        assertEquals("routine:arbeit", routine.id)
+        // Montag 07:30 in Zürich.
+        assertEquals(at("2026-12-07T06:30:00Z"), start)
+        assertEquals(at("2026-12-04T07:15:00Z"), snapshot.favorites[3].window!!.endOn(now, zurich))
+        assertNull(WidgetSnapshot(0, snapshot.favorites.take(3)).nextRoutine(now, zurich))
+        assertNull(snapshot.favorites[3].window!!.copy(days = emptySet()).nextStart(now, zurich))
+        assertEquals(listOf("Zuhause"), snapshot.disrupted().map { it.title })
+        val mild = snapshot.favorites[1].copy(disruptionTitle = "Weiche", disruptionSevere = false)
+        val both = snapshot.copy(favorites = listOf(mild) + snapshot.favorites)
+        assertEquals(listOf("Zuhause", "Zürich HB"), both.disrupted().map { it.title })
+    }
 }

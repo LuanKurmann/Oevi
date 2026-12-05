@@ -47,4 +47,9 @@ Störungsmeldungen melden, ohne Server und ohne Konto.
   prüfen (docs/TODO.md).
 - Hintergrund und Benachrichtigungen sind nur mit Tests der Logik und
   Platzhaltern geprüft, nicht auf echten Geräten.
-- Ruhezeiten und neue Störungsmeldungen ohne passende Abfahrt fehlen noch.
+- Ruhezeit (Standard 22:00–06:00, einstellbar): Meldungen in dieser Zeit
+  werden nicht gezeigt, aber als erledigt vermerkt.
+- Eigenes Pendel-Widget mit Ampel (gleiche Regeln wie die Statuskarte, die
+  Verspätungsschwelle steht im Snapshot unter `window.delay`) und ein
+  Störungs-Widget für die Lieblingshaltestellen.
+- Neue Störungsmeldungen ohne passende Abfahrt fehlen noch.

@@ -256,5 +256,21 @@
   "routineAlertDelay": "{trip} : {minutes} min de retard",
   "routineAlertQuay": "{trip} part maintenant de la voie/du quai {quay}.",
   "notificationChannelDescription": "Suppressions, retards et perturbations de tes trajets",
-  "routineNotifyDenied": "Les notifications sont désactivées. Tu peux les autoriser dans les réglages du système – le statut reste visible sous « Aujourd’hui »."
+  "routineNotifyDenied": "Les notifications sont désactivées. Tu peux les autoriser dans les réglages du système – le statut reste visible sous « Aujourd’hui ».",
+  "onboardingSkip": "Passer",
+  "onboardingNext": "Suivant",
+  "onboardingDone": "C’est parti",
+  "onboardingStep": "Étape {step} sur {total}",
+  "onboardingWelcomeTitle": "Salut, je suis Övi !",
+  "onboardingWelcomeMessage": "Je te montre les prochains départs, t’avertis en cas de perturbation et te dis si ton tram est à l’heure. Sans compte, sans pub, sans pistage.",
+  "onboardingStopTitle": "Où montes-tu ?",
+  "onboardingStopMessage": "Enregistre ton arrêt comme favori. Ses départs s’affichent alors directement sous « Aujourd’hui » et dans le widget – si tu veux, seulement dans ta direction.",
+  "onboardingSearch": "Chercher un arrêt",
+  "onboardingNearby": "À proximité",
+  "onboardingRoutineTitle": "Övi veille sur toi",
+  "onboardingRoutineMessage": "Crée un trajet régulier, p. ex. du lu au ve à 7 h 15 direction Berne. Övi ne se manifeste que si quelque chose ne va pas. Je ne demande l’autorisation pour les notifications que lorsque tu enregistres un trajet.",
+  "routineQuietTitle": "Heures calmes",
+  "routineQuietSubtitle": "Pas de notifications de {from} à {until}",
+  "routineQuietOff": "Notifications à toute heure",
+  "routineQuietChange": "Modifier les heures"
 }

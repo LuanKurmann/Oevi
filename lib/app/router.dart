@@ -9,6 +9,8 @@ import 'package:oevi/features/more/presentation/about_screen.dart';
 import 'package:oevi/features/more/presentation/more_screen.dart';
 import 'package:oevi/features/more/presentation/privacy_screen.dart';
 import 'package:oevi/features/nearby/presentation/nearby_screen.dart';
+import 'package:oevi/features/onboarding/application/onboarding_controller.dart';
+import 'package:oevi/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:oevi/features/routines/presentation/routines_screen.dart';
 import 'package:oevi/features/search/presentation/search_screen.dart';
 import 'package:oevi/features/settings/presentation/appearance_screen.dart';
@@ -20,7 +22,17 @@ import 'package:oevi/features/today/presentation/today_screen.dart';
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: Routes.today,
+    // Erster Start: zuerst das Onboarding.
+    redirect: (context, state) =>
+        !ref.read(onboardingDoneProvider) &&
+            state.matchedLocation != Routes.welcome
+        ? Routes.welcome
+        : null,
     routes: [
+      GoRoute(
+        path: Routes.welcome,
+        builder: (_, _) => const OnboardingScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => HomeShell(navigationShell: shell),
         branches: [
