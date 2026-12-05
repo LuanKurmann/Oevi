@@ -120,8 +120,14 @@ void main() {
         1,
       );
 
+      expect(f.lastStatus, {'/a': 200, '/b': 403});
       answer = (_) => throw const SocketException('weg');
       await f.refresh();
+      expect(f.situations, hasLength(2));
+      expect(f.lastStatus['/a'], 0);
+      answer = (_) => http.Response('<kaputt', 200);
+      await f.refresh();
+      expect(f.lastStatus['/a'], -1);
       expect(f.situations, hasLength(2));
     });
 

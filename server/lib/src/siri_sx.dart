@@ -188,6 +188,10 @@ final class SiriSxFeed {
   DateTime? updatedAt;
   Timer? _timer;
 
+  /// HTTP-Status der letzten Abfrage je URL (0 = keine Antwort, -1 = nicht
+  /// lesbar), für die Fehlersuche ohne Zugang zu den Logs.
+  final Map<String, int> lastStatus = {};
+
   bool get configured => apiKey.isNotEmpty && urls.isNotEmpty;
 
   List<SxSituation> get situations => _situations;
@@ -223,14 +227,23 @@ final class SiriSxFeed {
             )
             .timeout(const Duration(seconds: 30));
         _metrics.upstream('siri_sx', r.statusCode);
+        lastStatus[url.path] = r.statusCode;
         if (r.statusCode != 200) continue;
-        for (final s in parseSiriSx(utf8.decode(r.bodyBytes))) {
+        final List<SxSituation> parsed;
+        try {
+          parsed = parseSiriSx(utf8.decode(r.bodyBytes, allowMalformed: true));
+        } on FormatException {
+          lastStatus[url.path] = -1;
+          continue;
+        }
+        for (final s in parsed) {
           final known = merged[s.id];
           if (known == null || s.version >= known.version) merged[s.id] = s;
         }
         ok++;
       } on Object {
         _metrics.upstream('siri_sx', 0);
+        lastStatus[url.path] = 0;
       }
     }
     if (ok == 0) return;
@@ -260,6 +273,8 @@ final class SiriSxFeed {
     ];
     return {
       'available': configured && updatedAt != null,
+      'configured': configured,
+      'feeds': lastStatus,
       'updatedAt': ?updatedAt?.toIso8601String(),
       'situations': [for (final s in hits.take(limit)) s.toJson(lang)],
     };
