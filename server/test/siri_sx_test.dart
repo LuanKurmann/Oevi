@@ -189,7 +189,9 @@ void main() {
       expect(c.siriSxUrls.map((u) => u.host), ['a.test', 'b.test']);
       expect(c.siriSxInterval, const Duration(minutes: 5));
       final d = ServerConfig.fromEnvironment({'OJP_API_KEY': 'x'});
-      expect(d.siriSxApiKey, '');
+      // Ohne eigenen Schlüssel: derselbe wie für OJP.
+      expect(d.siriSxApiKey, 'x');
+      expect(d.siriSxInterval, const Duration(minutes: 10));
       expect(d.siriSxUrls.single.toString(), ServerConfig.defaultSiriSxUrl);
     });
   });

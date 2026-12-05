@@ -10,8 +10,8 @@ Kleiner Proxy zwischen der Övi-App und den Datenquellen:
 - `GET /healthz` → `{"status":"ok"}` für Docker und Dokploy
 - `GET /datenschutz`, `GET /impressum` → Datenschutzerklärung und Impressum als HTML (DE/FR/IT/EN, `?lang=` oder `Accept-Language`); die App verlinkt darauf, und die URL taugt für die Store-Einträge
 - `GET /disruptions?line=IC1&stop=ch:1:sloid:7000&lang=de` → Störungen
-  schweizweit aus dem SIRI-SX-Feed (nur mit `SIRI_SX_API_KEY`, sonst
-  `{"available": false}`). Der Server holt den Feed selbst alle 2 Minuten;
+  schweizweit aus dem SIRI-SX-Feed (sonst `{"available": false}`).
+  Der Server holt den Feed selbst alle 10 Minuten;
   Anfragen der App gehen nie an die API.
 - `GET /stats` (JSON) und `GET /metrics` (Prometheus) → nur mit
   `STATS_TOKEN`
@@ -105,9 +105,9 @@ laut opentransportdata.swiss), die Trefferquote des Zwischenspeichers
 | `CLIENT_PER_MINUTE` | `60` | Anfragen/min je Gerät |
 | `CACHE_DEPARTURES_SECONDS` | `20` | Abfahrten frisch halten |
 | `CACHE_LOCATIONS_SECONDS` | `3600` | Haltestellensuche |
-| `SIRI_SX_API_KEY` | leer (aus) | Schlüssel für SIRI-SX (eigenes Produkt im API-Manager) |
+| `SIRI_SX_API_KEY` | `OJP_API_KEY` | Schlüssel für SIRI-SX; nur nötig, wenn er sich vom OJP-Schlüssel unterscheidet |
 | `SIRI_SX_URLS` | `https://api.opentransportdata.swiss/la/siri-sx` | Feed-Adressen, durch Komma getrennt (z. B. geplant und ungeplant) |
-| `SIRI_SX_INTERVAL_SECONDS` | `120` | Wie oft der Feed geholt wird |
+| `SIRI_SX_INTERVAL_SECONDS` | `600` | Wie oft der Feed geholt wird |
 | `CACHE_TRIPS_SECONDS` | `60` | Verbindungen (Zeit auf die Minute genau im Schlüssel) |
 | `CACHE_WEATHER_SECONDS` | `900` | Wetter |
 | `CACHE_STALE_SECONDS` | `600` | Notreserve |

@@ -21,7 +21,7 @@ final class ServerConfig {
     this.trustProxy = true,
     this.siriSxApiKey = '',
     this.siriSxUrls = const [],
-    this.siriSxInterval = const Duration(minutes: 2),
+    this.siriSxInterval = const Duration(minutes: 10),
   });
 
   /// Liest [env] (z. B. `Platform.environment`). Fehlt `OJP_API_KEY`, wirft
@@ -75,14 +75,15 @@ final class ServerConfig {
       alertWebhook: webhook == null ? null : Uri.parse(webhook),
       alertDailyPercent: number('ALERT_DAILY_PERCENT', 80),
       trustProxy: text('TRUST_PROXY') != 'false',
-      siriSxApiKey: text('SIRI_SX_API_KEY') ?? '',
+      // Gleicher Schlüssel wie OJP, wenn beide Produkte daran hängen.
+      siriSxApiKey: text('SIRI_SX_API_KEY') ?? key,
       siriSxUrls: [
         for (final u in (text('SIRI_SX_URLS') ?? defaultSiriSxUrl).split(','))
           if (u.trim().isNotEmpty) Uri.parse(u.trim()),
       ],
       siriSxInterval: seconds(
         'SIRI_SX_INTERVAL_SECONDS',
-        const Duration(minutes: 2),
+        const Duration(minutes: 10),
       ),
     );
   }
